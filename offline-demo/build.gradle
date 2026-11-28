@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' version '8.5.0' }
+android {
+  namespace 'org.sevamithra.offlinedemo'
+  compileSdk 34
+  defaultConfig { applicationId 'org.sevamithra.offlinedemo'; minSdk 26; targetSdk 34; ndk { abiFilters 'arm64-v8a' } }
+  androidResources { noCompress += ['tflite'] }
+}
+dependencies {
+  implementation 'com.google.mlkit:text-recognition:16.0.1'
+  implementation 'com.google.ai.edge.litert:litert:1.4.2'
+  implementation 'io.github.eix128:sentencepiece4j:1.0.2'
+}

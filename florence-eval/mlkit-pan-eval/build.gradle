@@ -1,0 +1,11 @@
+plugins { id 'com.android.application' version '8.5.0' }
+android {
+    namespace 'org.sevamithra.mlkitbench'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'org.sevamithra.mlkitbench'
+        minSdk 23
+        targetSdk 34
+    }
+}
+dependencies { implementation 'com.google.mlkit:text-recognition:16.0.1' }

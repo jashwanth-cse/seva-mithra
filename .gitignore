@@ -1,0 +1,61 @@
+# IDE and local tooling
+.idea/
+.vscode/
+*.iml
+.gradle/
+**/.gradle/
+**/build/
+**/android-user/
+local.properties
+**/local.properties
+
+# Python and Node dependencies
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/node_modules/
+
+# Emulator, download, and generated evaluation data
+**/.mlkit-avd/
+**/.model-cache/
+florence-eval/results/
+florence-eval/samples/
+
+# Third-party model weights: obtain separately from the model publisher
+*.tflite
+*.onnx
+embeddinggemma-test/sentencepiece.model
+offline-demo/src/main/assets/sentencepiece.model
+
+# APKs, signing material, secrets, and local configuration
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+google-services.json
+*.env
+.env*
+secrets.properties
+keystore.properties
+
+# Device captures and runtime logs, which may contain personal data
+*.log
+*logcat*.txt
+*phone-run*.json
+*phone-results*.json
+*flight-mlkit*.json
+*flight-embedding*.json
+*offline-voices*.json
+*screen-*.png
+*phone-*.png
+*picker*.png
+*highlight*.png
+*captions*.png
+*guidance*.wav
+offline-demo/final-*.json
+offline-demo/downloads-*.png
+embeddinggemma-test/scored.json
+embeddinggemma-test/cases.json

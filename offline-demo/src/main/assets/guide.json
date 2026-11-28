@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "formId": "pan-49a-test-copy",
+  "status": "DRAFT_NOT_HUMAN_REVIEWED",
+  "sourceNote": "Draft explanations for testing field retrieval against the photographed or scanned form. Verify against the exact form version and official instructions before release. No supporting-document templates or accepted-document lists are included.",
+  "language": "en",
+  "fields": {
+    "full_name": "Write your full name here as it appears on the identity or date-of-birth document you will use. Use the separate surname, first-name, and middle-name lines below this heading. The form says initials are not permitted here.",
+    "pan_card_name": "This asks how you want your name printed on the PAN card. Look at the full name you entered above, then write the shorter printed version you want in this line. Check the form's accompanying instructions before using initials or abbreviations.",
+    "other_name": "Have you used another name before? Choose Yes or No. If you choose Yes, enter that other name in the lines just below this question.",
+    "gender": "Choose the gender option that applies to you in this section. Mark one option on the form.",
+    "date_of_birth": "For an individual, enter your date of birth in the day, month, and year boxes. Other applicant types should use the date that this form asks for them, such as incorporation or formation. Check which type of applicant you selected.",
+    "father_name": "Enter your father's full name in the surname, first-name, and middle-name lines below. This form states an exception when the mother is a single parent and the PAN application is made using her name only; check that choice in the parent section.",
+    "mother_name": "Enter your mother's full name in the lines below when this section applies. The form says this is optional except when the mother is a single parent and the application is made using her name only.",
+    "residence_address": "Enter the address where you live. Follow the separate lines for flat or door number, building or village, street, area, town, state, PIN code, and country as applicable.",
+    "office_address": "Enter your office address here if this section applies to you. Use each printed address line for the corresponding part of the address.",
+    "contact": "Enter your telephone or mobile number and email address in the printed contact fields. Read the country-code and area-code labels before filling those smaller boxes.",
+    "applicant_status": "Choose the applicant category that applies to this PAN application, such as Individual or Company. Mark the matching option shown on the form. If you are unsure of the legal category, check the form instructions before continuing.",
+    "registration_number": "If you are applying for an entity such as a company, firm, or LLP and this field applies, enter its registration number here. An individual applicant should check the instructions rather than invent a number.",
+    "aadhaar_number": "This line asks for your Aadhaar number if one has been allotted to you. The next line asks for an Aadhaar enrolment ID when a number has not been allotted. Follow the option that matches your situation and the instructions for this form version.",
+    "aadhaar_name": "Enter your name as it appears on the Aadhaar letter or card, or use the name connected to the Aadhaar enrolment ID if that is the route you are using. Copy the name carefully.",
+    "income_source": "Choose the source-of-income option or options that apply to you from the choices printed below this heading. Read all of the choices, including No income, before marking the form.",
+    "representative_assessee": "This section is for a representative assessee, when someone is applying in that capacity for the person named earlier in the form. If it applies, enter the representative's full name and address in the lines below. If unsure, check the official instructions.",
+    "proof_documents": "This section asks you to name the documents enclosed as proof of identity, proof of address, and proof of date of birth. They are three separate purposes. Use the official instructions for this exact form and your applicant type to check which documents are accepted before writing their names here. This draft guide does not contain an accepted-document list."
+  }
+}
