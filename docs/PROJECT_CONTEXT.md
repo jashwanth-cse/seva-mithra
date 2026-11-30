@@ -6,7 +6,7 @@ Updated **30 November 2026**. This is the current handoff for product, design, e
 
 **Decided — One line:** SevaMithra helps people understand and fill government application forms offline through visual highlights, multilingual voice guidance, and information read privately from their own supporting documents.
 
-**Tentative / needs validation — 30 seconds:** A person opens a form and does not know what a field means or which document has the answer. SevaMithra reads the form on their phone, highlights one question at a time, explains it in their language, and shows a reviewed checklist of required documents. The user can add their own documents. The phone proposes values and shows a filled form for the person to check and use as a guide. Forms, identity documents, OCR text, and answers stay on the phone. The document upload, value extraction, and filled preview are the new product direction; they are not built yet.
+**Decided flow :** A person opens a form and does not know what a field means or which document has the answer. SevaMithra reads the form on their phone, highlights one field at a time, explains it in their language, and shows a reviewed checklist of required documents. The user can add their own documents. The phone proposes values and shows a filled form for the person to check and use as a guide. Forms, identity documents, OCR text, and answers stay on the phone.
 
 ## 2. Problem
 
@@ -24,8 +24,8 @@ Updated **30 November 2026**. This is the current handoff for product, design, e
 
 - **Decided** — The user photographs or imports an application form. The app reads printed fields locally, highlights one field at a time, and gives simple captions and spoken guidance in the chosen language.
 - **Decided — New direction:** For supported forms, a local **human-reviewed guide** identifies required or applicable supporting documents. Users may add their own identity and other supporting documents. The app reads those documents on-device, proposes values for matching form fields, and shows a filled-form preview for user review and manual copying or completion.
-- **Decided** — The cloud/CDN catalog of dummy PAN, Aadhaar, driving-licence, and passbook illustrations is dropped from the core product. User-owned documents replace the dummy examples. The app should function without an internet connection after installation and any required offline voice setup.
-- **Decided** — User forms, document images, OCR text, extracted values, and filled previews never go to a cloud service. Local-only handling reduces cloud exposure but does not automatically make stored identity documents safe; storage and deletion need a security design.
+
+- **Decided** — User forms, document images, OCR text, extracted values, and filled previews never go to a cloud service. SevaMithra does not upload, share, or put its copies of documents in shared storage. Android app isolation protects against ordinary third-party apps on an uncompromised phone; this is not a guarantee against a rooted phone, malicious accessibility service, or an original already held by Gallery or a cloud provider.
 
 ## 5. Key features
 
@@ -80,6 +80,8 @@ flowchart TD
 
 ## 8. Technical architecture and stack
 
+The [full layered architecture diagram](SEVAMITHRA_ARCHITECTURE.svg) shows the current prototype path, planned product modules, on-device privacy boundary, and cross-cutting security controls. A [PNG copy](SEVAMITHRA_ARCHITECTURE.png) is available for pitch decks.
+
 | Layer | Status | Role and next work |
 | --- | --- | --- |
 | Android UI | **Decided:** native Android. **Built:** Java prototype. **Tentative:** Kotlin/Jetpack Compose migration. | Preserve the tested workflow while planning a product architecture. Current APK is arm64-v8a only. |
@@ -90,8 +92,8 @@ flowchart TD
 | Document extraction | **Tentative / needs validation:** on-device OCR, document-type checks, value parsing, and user confirmation. | Link each proposal to a visible source region. |
 | Filled preview | **Tentative / needs validation:** local overlay or PDF renderer with verified field geometry. | Keep values editable; leave uncertain fields blank. |
 | Speech | **Decided and built:** installed offline Android Google TTS voices plus captions. | Verba was dropped because its available form is hosted. Google voice packs belong to the device TTS engine and cannot be bundled via the TTS API. |
-| Sensitive storage | **Tentative / needs validation:** app-private encrypted storage, explicit deletion, backup exclusion, and minimal retention. | New document upload requires a security and privacy design before release. |
-| Cloud/Firebase | **Decided:** no citizen data path to cloud; current app has no internet permission. | The earlier cloud dummy-template catalog and Firebase AI fallback are not part of the core product. |
+| Sensitive storage | **Decided architecture; not yet built:** app-private credential-protected storage, AES-GCM encryption with a non-exportable Android Keystore key, explicit deletion, backup exclusion, and minimal retention. | New document intake must pass the security gates in Section 8a before release. |
+
 
 ```mermaid
 flowchart LR
@@ -106,6 +108,24 @@ flowchart LR
         H --> T["Installed offline voice"]
     end
 ```
+
+### 8a. Locked on-device security architecture
+
+**Decided architecture; implementation and device validation pending.** These controls apply to application forms, supporting documents, OCR text, extracted values, and filled previews throughout their life cycle.
+
+1. **Capture privately.** Make an in-app CameraX camera the primary path. Capture into memory or directly into private app storage; never create a copy in DCIM, Pictures, Downloads, MediaStore, or a shared temporary directory. External camera apps are not the default capture path. For existing images or PDFs, use a system picker with access only to the selected item, read it, then release access. An imported original can remain in Gallery, Downloads, or a cloud provider outside our control.
+2. **Validate untrusted input.** Check the actual file format, size, image dimensions, page count, and decode limits before processing; do not trust an extension, MIME label, or provider URI alone. Bound memory use on 4 GB phones.
+3. **Process locally and briefly.** Keep raw images, OCR text, and candidate values in memory only as long as needed. Bundled OCR and matching must not call a cloud service. Android isolates the app process and its RAM from ordinary apps through per-app UID and SELinux boundaries; do not expose sensitive buffers through IPC, logs, debug interfaces, or untrusted native libraries. Never put citizen data in Logcat, analytics, crash reports, notifications, clipboard, or third-party SDKs. Close streams and remove abandoned temporary files after success, error, and restart. Clearing Java/Kotlin references reduces retention but cannot guarantee every RAM copy is overwritten.
+4. **Encrypt retained data.** If users choose to keep documents, store encrypted files only in Android's internal, credential-protected app-specific storage. Use AES-GCM with unique nonces and a non-exportable Android Keystore key through a reviewed implementation. Use hardware-backed keys when available, with a tested fallback for low-cost phones without StrongBox. Require biometric or device credential to reopen saved documents. Lost or invalidated keys may require re-import.
+5. **Keep backups out.** Exclude documents, previews, extracted values, and encryption metadata from cloud backup and device-to-device transfer using current `dataExtractionRules` and older-version backup rules; do not rely on `allowBackup="false"` alone. Verify the behavior on the target Vivo and another phone.
+6. **Protect display and actions.** Set `FLAG_SECURE` for every app window from launch, including document and filled-preview screens, to block ordinary screenshots, screen recordings, recent-app previews, and non-secure displays. On Android 12+, hide third-party overlays; reject obscured touches on sensitive controls. Keep internal app components unexported and do not expose a document provider, share action, or clipboard copy by default. Preserve necessary accessibility features while limiting exposure of full identity numbers. These controls cannot stop a rooted OS, privileged capture, or a camera pointed at the screen.
+7. **Constrain speech and deletion.** Android's installed TTS is a separate engine service. Speak generic reviewed instructions, never extracted PAN/Aadhaar numbers or other personal values through it. Provide an explicit Delete documents action; clear in-memory references and temporary files when a session ends. For retained encrypted data, destroying its key is more reliable than assuming physical flash erasure.
+8. **Harden code and model loading.** Ship a signed, nondebuggable release; bundle executable code and model assets with the app or verify any locally installed model package cryptographically before loading. Never load scripts, native libraries, or models from shared or world-writable locations. Validate imported files and use maintained decoding/OCR libraries so malformed input cannot become a code-execution path. Audit dependencies, JNI/native code, and exported components. No app-level design can guarantee secrecy after OS compromise or a vulnerability that executes code inside our process.
+9. **Verify the release build.** Keep `INTERNET` permission absent, inspect the merged release manifest and dependencies, and test the full flow in flight mode. Test with synthetic documents for cross-app file and RAM access, screenshots, screen recording, casting, overlays, backup and transfer, Logcat leaks, malformed input, crashes, and deletion.
+
+**Current prototype gap:** The APK has no Internet permission and uses local OCR, but private CameraX capture, encrypted retained-document storage, backup exclusions, app-wide `FLAG_SECURE`, overlay defenses, and release runtime-hardening checks are not yet implemented. Do not ask people to store real identity documents until these controls are built and tested.
+
+**Primary Android references:** [app sandbox](https://source.android.com/docs/security/app-sandbox), [app-specific storage](https://developer.android.com/training/data-storage), [CameraX image capture](https://developer.android.com/media/camera/camerax/take-photo), [Android Keystore](https://developer.android.com/privacy-and-security/keystore), [Auto Backup and transfer](https://developer.android.com/identity/data/autobackup), [secure sensitive activities](https://developer.android.com/security/fraud-prevention/activities), [tapjacking](https://developer.android.com/privacy-and-security/risks/tapjacking), [dynamic code loading](https://developer.android.com/privacy-and-security/risks/dynamic-code-loading), [debuggable releases](https://developer.android.com/privacy-and-security/risks/android-debuggable), and [TTS service](https://developer.android.com/reference/android/speech/tts/TextToSpeechService).
 
 ## 9. Differentiation and competitors
 
@@ -124,6 +144,7 @@ flowchart LR
 | --- | --- |
 | 1. Reviewed form package | An exact official form/revision has approved field meanings, document rules, and source-to-field mappings. |
 | 2. Private document intake | Local import, bounded OCR, and correction work on representative clean and poor photos without data leaving the device. |
+| 2a. Security gate before real documents | Private CameraX capture, encrypted internal retention, backup exclusions, app-wide screenshot and recording protection, process hardening, minimal logs, and explicit deletion pass the tests in Section 8a. |
 | 3. Safe field proposals | Supported values have visible sources; wrong or ambiguous values remain blank in held-out tests. |
 | 4. Filled preview and guidance | The preview is correctly aligned, editable/reviewable, and synchronized with field highlights, captions, and offline speech. |
 | 5. Release validation | A physical 4 GB phone passes peak-memory, repeated-use, photo-quality, language, privacy, and form-review gates. |
@@ -132,7 +153,7 @@ flowchart LR
 
 - **Decided** — Incorrect accepted-document rules or field placement can harm users. Use versioned human review, source attribution, confidence checks, blank-on-uncertainty behavior, and final user approval.
 - **Tentative / needs validation** — Glare, blur, regional scripts, document variants, and damaged cards can break OCR. Test consented or fictional examples; never place real identity data in Git.
-- **Tentative / needs validation** — On-device data can still leak through backups, screenshots, temporary files, logs, or a compromised phone. Define retention, encryption, and deletion before shipping upload.
+- **Decided mitigation; validation pending** — Backups, screenshots, overlays, temporary files, logs, a separate TTS engine, imported originals, or a compromised phone can expose data. Apply the locked controls in Section 8a and test them before release. No app can promise protection against a compromised OS.
 - **Built and observed** — The prototype had Java-heap out-of-memory crashes. Reuse and bounded input improved stability on the Vivo, but do not prove 4 GB performance.
 - **Tentative / needs validation** — The tested Vivo lacked offline Malayalam, Kannada, and Telugu Google voices. Voice availability must be checked per device.
 - **Tentative / needs validation** — The prototype's PAN-specific filter cannot safely fill arbitrary forms.
@@ -147,6 +168,7 @@ flowchart LR
 | **Decided** | EmbeddingGemma matches known fields only. | It cannot be persona-prompted to generate guidance text. |
 | **Decided** | Use installed offline Google TTS and captions. | Hosted Verba is not a standalone offline Android voice engine. |
 | **Decided** | Show a filled preview for human review. | Silent autofill and submission are not accepted. |
+| **Decided** | Protect the full document life cycle with private capture, encrypted app storage when retained, backup exclusion, guarded display, minimal retention, and explicit deletion. | A hidden folder or missing Internet permission alone does not secure data from every leak path. |
 | **Tentative / needs validation** | Keep the Java prototype while evaluating a Kotlin/Compose migration. | Kotlin/Compose was selected earlier; the current working app is Java. |
 
 ## 14. Open questions and assumptions
@@ -154,7 +176,7 @@ flowchart LR
 - **Tentative / needs validation** — Which exact official form and revision will be the first complete supported form? Who reviews its document rules and changes?
 - **Tentative / needs validation** — Which user documents are recognized first? How are missing, conflicting, and low-confidence values handled?
 - **Tentative / needs validation** — Does “filled document” mean a preview overlay on a photo, a local editable PDF, or an answer sheet? The current requirement is a reviewable filled preview; export is undecided.
-- **Tentative / needs validation** — How long are uploaded identity documents retained? Should the default be delete-on-exit or opt-in encrypted resume? How are backup and screenshots controlled?
+- **Tentative / needs validation** — How long are identity documents retained? Should the default be delete-on-exit or opt-in encrypted resume? Backup exclusion and protected document screens are decided; implementation and device tests remain.
 - **Tentative / needs validation** — Which OCR and offline voice packages work on the target 4 GB devices for all six languages?
 - **Tentative / needs validation** — If pursuing a specific hackathon track, check its current rules separately. Do not imply the offline product meets any cloud/hybrid requirement without a tested, privacy-safe feature.
 
@@ -169,6 +191,8 @@ flowchart LR
 | **Field proposal** | A possible answer shown with its source for confirmation. |
 | **Filled preview** | A local rendering of proposed answers on the application for checking and copying. |
 | **TTS** | Text-to-speech through a voice installed in Android's speech engine. |
+| **App-private storage** | Android storage isolated from ordinary other apps; retained citizen data is also encrypted. |
+| **Android Keystore** | Android facility for using non-exportable encryption keys, with hardware protection when supported. |
 
 ## 16. Suggested pitch deck outline
 
@@ -189,3 +213,4 @@ flowchart LR
 - [ ] Use a fictional demo; do not put real identity documents in slides or Git.
 - [ ] Test extraction and field proposals before calling them working features.
 - [ ] Measure the complete flow on a physical 4 GB phone and confirm six-language offline speech.
+- [ ] Build and validate the Section 8a security gate before using real identity documents.
