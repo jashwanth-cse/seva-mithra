@@ -1,254 +1,191 @@
-# SevaMithra — Project context for the pitch team
+# SevaMithra — current project context
 
-**Decided** — The project name is **SevaMithra**. This handoff describes the product as of **27 November 2026**. A decision describes intended product behavior or a selected technology. It does not imply that the app is built or tested.
+Updated **30 November 2026**. This is the current handoff for product, design, engineering, and pitch work. The [earlier plan](archive/PROJECT_CONTEXT_2026-11-27.md) is archived because its cloud dummy-document catalog and Verba speech decision have been superseded. In this file, **Decided** means agreed product behavior, **Built and tested** means observed in the Android prototype, and **Tentative / needs validation** means planned but unproven.
 
-**Tentative / needs validation** — The project is at the planning and ideation stage. Treat the walkthrough as illustrative and performance, impact, and catalog coverage as goals. The user verified that the selected voice model runs offline. An end-to-end app result on a physical 4 GB Android phone has yet to be established.
+## 1. One-line summary and elevator pitch
 
-## 1. One-line summary and 30-second elevator pitch
+**Decided — One line:** SevaMithra helps people understand and fill government application forms offline through visual highlights, multilingual voice guidance, and information read privately from their own supporting documents.
 
-**Decided — One-line summary**
-
-> SevaMithra shows people where to find the right information on a supporting document and where to enter it on their own government form, with spoken guidance that works offline after setup.
-
-30-second pitch draft:
-
-> Imagine filling out a government form that asks for your driving licence number. Where is that number on your licence, and which box does it go in? SevaMithra highlights the number’s location on a dummy licence, highlights the box on the form you photographed, and talks you through the step in Tamil, Hindi, Malayalam, or English. We’re designing it for 4 GB Android phones and unreliable internet. After setup, the guidance works offline for supported forms, and your photo and personal details stay on your phone.
+**Tentative / needs validation — 30 seconds:** A person opens a form and does not know what a field means or which document has the answer. SevaMithra reads the form on their phone, highlights one question at a time, explains it in their language, and shows a reviewed checklist of required documents. The user can add their own documents. The phone proposes values and shows a filled form for the person to check and use as a guide. Forms, identity documents, OCR text, and answers stay on the phone. The document upload, value extraction, and filled preview are the new product direction; they are not built yet.
 
 ## 2. Problem
 
-- **Decided** — The project addresses difficulty completing government application forms in India. The initial audience includes people in rural areas with entry-level Android phones, intermittent connectivity, limited digital literacy, or difficulty reading the language of the form.
-- **Decided** — The central task is concrete. An applicant has to understand what a field asks for, find the corresponding value on a supporting document, and enter it in the correct place. Form revisions can also move fields. Incorrect guidance can lead to an incorrectly completed application.
-- **Tentative / needs validation** — The conversation framed a family member, community helper, or other person sitting beside the applicant as a way to get guidance today. General AI assistants are another alternative discussed. How often people use any of these approaches, what they struggle with most, and how much time or effort it takes are **Not yet discussed** with supporting evidence. Gather real observations before making prevalence, cost, or outcome claims.
+- **Decided** — Government forms can be hard for people facing language barriers, limited digital literacy, unfamiliar document requirements, and unreliable connectivity.
+- **Decided** — The user needs to understand each field, know which supporting documents are acceptable, locate the right value, and put it in the right place. A wrong document instruction or answer is harmful.
+- **Tentative / needs validation** — People may rely on family, community helpers, or general AI assistants. We have no measured prevalence, cost, or completion data. Do not invent statistics.
 
-## 3. Target users / customers
+## 3. Target users and customers
 
-| Status | Segment | Need |
-| --- | --- | --- |
-| **Decided** | Primary users are applicants in India, initially with a focus on people in rural areas using entry-level Android phones. | Understand unfamiliar forms and find the right information even with intermittent connectivity. |
-| **Decided** | Applicants who prefer Tamil, Hindi, Malayalam, or English for guidance. | Hear simple, friendly explanations in their chosen language. Guidance language is independent of the language printed on the form. |
-| **Decided** | Family members or community helpers assisting an applicant are secondary users. | Follow the same step-by-step instructions while the applicant controls the document and session. |
-| **Tentative / needs validation** | Paying customers, institutional buyers, and partner organizations. | **Not yet discussed.** Identify these separately from the people using the app if the deck requires an adoption or funding plan. |
+- **Decided** — Primary users are applicants in India, especially people with entry-level Android phones, intermittent connectivity, or literacy and language barriers. Target hardware is **4 GB RAM**.
+- **Decided** — App guidance languages: **Tamil, Hindi, Malayalam, English, Kannada, and Telugu**. A helper or family member can use the same workflow with the applicant.
+- **Tentative / needs validation** — Paying customers, partners, and distribution channels have **not yet been discussed**.
 
-## 4. Solution
+## 4. Solution and core value
 
-- **Decided** — SevaMithra is a native Android voice and visual guide for a reviewed catalog of government application forms. A user photographs or imports a form. The app identifies the form and revision on the device and locates the current field on the user’s own photo or imported page.
-- **Decided** — When a field needs a value from a supporting document, the app shows a clearly labeled dummy example from the catalog. It highlights the **source** on the dummy document and the **destination** on the user’s form. One natural instruction explains both. The applicant looks at their own corresponding document and enters the value themselves.
-- **Decided** — Public blank application templates, dummy examples, and reviewed instructions can be published in the cloud and cached. User photos, imported forms, text extracted from them, and entered values stay on the device. Supported guidance works offline once the required assets are available.
-- **Decided** — The core value is helping someone act on a specific field independently by combining speech with two synchronized visual cues. A supported experience is based on reviewed templates and instructions. The product guides completion and leaves eligibility decisions and application submission to the relevant authority and user.
+- **Decided** — The user photographs or imports an application form. The app reads printed fields locally, highlights one field at a time, and gives simple captions and spoken guidance in the chosen language.
+- **Decided — New direction:** For supported forms, a local **human-reviewed guide** identifies required or applicable supporting documents. Users may add their own identity and other supporting documents. The app reads those documents on-device, proposes values for matching form fields, and shows a filled-form preview for user review and manual copying or completion.
+- **Decided** — The cloud/CDN catalog of dummy PAN, Aadhaar, driving-licence, and passbook illustrations is dropped from the core product. User-owned documents replace the dummy examples. The app should function without an internet connection after installation and any required offline voice setup.
+- **Decided** — User forms, document images, OCR text, extracted values, and filled previews never go to a cloud service. Local-only handling reduces cloud exposure but does not automatically make stored identity documents safe; storage and deletion need a security design.
 
 ## 5. Key features
 
-### MVP
+### Existing prototype
 
-| Status | Feature |
-| --- | --- |
-| **Decided** | Photograph a paper form or import a locally available image or PDF. Process pages locally with bounded memory use. |
-| **Decided** | Identify a supported form and revision from its printed cues. Ask for confirmation, offer template selection, or request a retake when uncertain. |
-| **Decided** | Highlight the current destination field directly on the user's uploaded form after local page alignment. Show a labeled blank reference when the version is confirmed and the uploaded page needs adjustment. |
-| **Decided** | Show a source highlight on a dummy PAN card, Aadhaar card, driving licence, or bank passbook when that document provides the required value. The initial forms and document variants to publish still need selection. |
-| **Decided** | Speak reviewed field instructions in Tamil, Hindi, Malayalam, and English. Keep the experience usable with visible text and repeat, back, and next controls. Use reviewed audio clips as the offline fallback for live synthesis. |
-| **Decided** | Cache the relevant templates and guidance for offline use. Keep citizen documents and OCR results out of cloud inference, storage, analytics, crash reports, and logs. |
-| **Tentative / needs validation** | Add a separate public-template explanation feature using Firebase AI Logic hybrid inference for #BuildHybridAI, if we pursue the official entry. See sections 8 and 16. |
+- **Built and tested** — Native Android **Java** app with image picker and bundled blank PAN Form 49A sample pages. Bundled ML Kit **Latin** OCR returns local text and bounding boxes. EmbeddingGemma through LiteRT matches selected OCR lines to 17 PAN guide field IDs. A yellow highlight marks the current printed label. Controls and field names are localized, while longer guidance opens in a captions panel.
+- **Built and tested** — Android Google TTS speaks through an installed offline voice. The tested Vivo had offline English, Tamil, and Hindi voices; Malayalam, Kannada, and Telugu offline voices were absent. The six-language text guidance is bundled but still a **draft requiring review**.
+- **Built and tested** — The APK has no internet permission. Clean rendered PAN pages worked in flight mode. One Mother's Name line was misclassified by the model and corrected by an explicit form rule. Three repeat analyses completed after an out-of-memory fix; no physical 4 GB phone test has passed yet. See the [stability report](testing/LOCALIZATION_AND_STABILITY_REPORT.md).
 
-### Later phases or open scope
+### Next supported-form workflow
 
-- **Tentative / needs validation** — Expand to more reviewed forms, revisions, and supporting document layouts. Add regional OCR packs as the catalog requires them.
-- **Tentative / needs validation** — Decide whether users can resume private sessions across app restarts and what progress data to retain.
-- **Tentative / needs validation** — Voice questions and offline speech recognition are open product choices. The baseline uses speech output and on-screen navigation. Earlier real-time voice translation was an idea explored before the team settled on SevaMithra.
-- **Decided** — The planned scope covers reviewed forms. Arbitrary unreviewed form interpretation, eligibility decisions, and government submission are outside the MVP.
+- **Decided requirement; tentative implementation** — Identify an exact supported form and revision or ask the user to confirm/retake when uncertain.
+- **Decided requirement; tentative implementation** — Display a checklist of required or potentially applicable supporting documents from reviewed local rules. A model must never invent accepted-document lists.
+- **Decided requirement; tentative implementation** — Import supporting documents locally, read candidate values with offline OCR, and let the user inspect the source and correct mistakes.
+- **Decided requirement; tentative implementation** — Propose answers with source evidence, leave uncertain fields blank, and display a reviewable filled preview.
+- **Decided** — Keep a manual path: the user can use the preview to fill their form themselves. No silent submission or unreviewed autofill.
+
+### Later or outside scope
+
+- **Tentative / needs validation** — More form versions, more document types, regional-script OCR, editable PDF export, and resume across sessions.
+- **Decided** — Eligibility decisions, legal advice, government submission, and arbitrary unknown-form autofill are outside the current scope.
 
 ## 6. User flow
 
-1. **Decided** — The user selects a guidance language and photographs or imports the application form. The app checks whether the image is usable.
-2. **Decided** — The phone reads the printed text and looks for a matching form and revision in the installed catalog. If needed, the user compares candidate templates or retakes the photo.
-3. **Decided** — Once the version and alignment are reliable, the app highlights the destination field on the user’s uploaded page.
-4. **Decided** — For a field that needs supporting information, the app opens a dummy example and highlights the source region. The user locates the corresponding value on their own document.
-5. **Decided** — The app speaks a reviewed instruction and shows it as text. The user fills in the value, then repeats the instruction, moves back, or continues.
-
-**Decided — Illustrative driving licence walkthrough**
-
-> “டிரைவிங் லைசென்ஸ்ல இங்க ஒரு நம்பர் இருக்கும். அதுதான் உங்க லைசென்ஸ் நம்பர். அதை இந்தப் படிவத்துல காட்டுற இடத்துல எழுதுங்க.”
-
-In English, the instruction says that the number in the highlighted spot on the driving licence is the licence number, and asks the user to write it in the highlighted spot on the form. Use a fictional licence and application in pitch visuals.
+1. **Decided** — Select a language and add a form by photo or local file.
+2. **Tentative / needs validation** — The phone reads it and checks the supported form and revision. Unclear images or versions prompt confirmation or retake.
+3. **Decided requirement** — Show a reviewed list of documents relevant to that form and situation. The user chooses which documents to add.
+4. **Tentative / needs validation** — Local OCR reads each added document and displays candidate values beside their source for user correction.
+5. **Decided requirement** — Highlight each form field and explain it. Propose a value only if the source-to-field mapping is reliable.
+6. **Tentative / needs validation** — Show the proposed filled form for final review. The user checks it and can fill a paper or official form by looking at the preview.
 
 ```mermaid
 flowchart TD
-    A["Choose language and capture or import form"] --> B["Read and match form on phone"]
-    B --> C{"Version and alignment reliable?"}
-    C -->|Yes| D["Highlight destination on uploaded form"]
-    C -->|Unclear version| E["Ask user to compare likely templates"]
-    C -->|Poor image or alignment| F["Adjust or retake photo"]
-    E --> B
-    F --> B
-    D --> G{"Supporting document needed?"}
-    G -->|Yes| H["Highlight source on dummy document"]
-    G -->|No| I["Speak and display the step"]
-    H --> I
-    I --> J["User fills field, repeats, or moves on"]
+    A["Choose language and add application form"] --> B["On-device OCR and form match"]
+    B --> C{"Form/revision certain?"}
+    C -->|No| R["Confirm or retake"]
+    R --> B
+    C -->|Yes| D["Reviewed local document checklist"]
+    D --> E["User adds supporting documents on phone"]
+    E --> F["Local OCR extracts candidate values"]
+    F --> G["Map values to fields with confidence checks"]
+    G --> H["Highlight and explain each field"]
+    H --> I["User reviews filled preview"]
 ```
 
-## 7. How it works
+## 7. How it works, in plain language
 
-- **Decided** — The catalog holds two kinds of templates. A **blank application template** tells the app where each destination field belongs. A **dummy supporting document** shows where a number or other value usually appears on a card, licence, or passbook. Reviewers link the two locations when preparing a field.
-- **Decided** — The phone reads the photo’s printed text, checks it against known forms, and checks how the reviewed page lines up with the photograph. This lets the app draw the right box even when the two pages appear at different sizes. Where alignment or identification is unreliable, the guide asks for help from the user.
-- **Decided** — A single step controls the two highlights, the on-screen words, and the voice. The app reads reviewed instructions with the selected offline voice model. The choice of spoken language can differ from the printed language.
-- **Decided** — The cloud publishes shared reference material. The phone downloads the packs it needs ahead of time and handles the applicant’s form privately during the session.
-- **Tentative / needs validation** — A separate optional explanation could use Firebase AI Logic with a term from a public blank template as input. This would complement the reviewed instructions while preserving the same privacy boundary.
+- **Decided** — A reviewed guide for each supported form version holds field meanings, applicability, supporting-document rules, and source-to-answer mappings. That guide is the authority. OCR reads text; EmbeddingGemma helps match a printed question to a known field. Neither determines legal document requirements.
+- **Decided** — If the user adds a supporting document, the app reads it locally and shows a candidate answer with its source. The user can confirm, edit, or leave it blank. Wrong or uncertain values should not be placed automatically.
+- **Tentative / needs validation** — A filled preview needs reliable page geometry or digital PDF fields. If a photographed form cannot be aligned safely, show guidance and candidate answers without placing them on the page.
+- **Decided** — The yellow highlight must leave printed text legible. Longer explanation text belongs in the captions view so the form remains visible.
 
-## 8. Technical architecture & tech stack
+## 8. Technical architecture and stack
 
-The Android app uses independently testable modules with clear handoffs. Separately operated cloud components can support catalog preparation and publishing where useful. The citizen flow runs locally after setup.
-
-| Layer | Status and technology | Purpose and rationale |
+| Layer | Status | Role and next work |
 | --- | --- | --- |
-| App and UI | **Decided** — Kotlin, native Android, Jetpack Compose. **Tentative / needs validation** — Android 6.0 / API 23 is the proposed floor. | The project selected a native Android stack and later chose Compose over Android Views. Compose renders the page, field overlays, and playback controls. Confirm the full dependency set against the proposed Android floor. |
-| Capture and import | **Decided** — CameraX, Android Photo Picker, Storage Access Framework, and `PdfRenderer` are the documented baseline. **Tentative / needs validation** — ML Kit Document Scanner is optional. | CameraX supports the local still-photo path. The picker and document framework provide access to selected files. Render one PDF page at a time. The scanner can improve capture where its Play services assets are available. |
-| OCR | **Decided** — Bundled ML Kit Text Recognition v2 Latin and Devanagari for printed English and Hindi as the baseline. **Tentative / needs validation** — Tamil `ta_PP-OCRv5_mobile_rec` versus Tesseract `tessdata_fast`, and Tesseract `mal` for Malayalam. | Bundled OCR keeps recognition available after installation. Paddle’s Tamil recognizer is listed at 7.5 MB before detector and runtime. Its documented ONNX Runtime Android demo uses API 26, so verify compatibility with the app floor before adopting it. Printed-script support depends on actual form benchmarks. |
-| Form matching | **Decided** — Exact form codes and version signals, local title matching, and an uncertainty path. **Tentative / needs validation** — EmbeddingGemma 2 Text (270M) via LiteRT-LM on CPU. | Read OCR text and rank known local templates when simple matching needs help. The published model file is 165 MB. Precompute public catalog vectors if the model passes testing. A similarity score suggests candidates. Exact evidence or user verification is still needed for ambiguous revisions. |
-| Alignment and highlights | **Decided** — Use reviewed field coordinates and draw the destination overlay on the upload in Compose. **Tentative / needs validation** — Local alignment method. OpenCV feature matching and homography are candidates from earlier planning. | Map boxes from a confirmed reference page to the photographed page, accounting for rotation, scale, and camera angle. Source boxes are annotations on dummy examples. Test overlay error and memory use on 4 GB phones. |
-| Catalog and storage | **Decided** — Versioned cloud catalog with local packs. **Tentative / needs validation** — GCS for admin source assets, static HTTPS delivery, and Room/SQLite for local metadata or progress. | Publish only approved public or dummy content. Use revision IDs, field links, and integrity checks. Pick a publishing and rollback workflow. The citizen app can open the installed catalog without a login or live sync. |
-| Guidance | **Decided** — Reviewed scripts and predictable local navigation. | The app can advance or repeat a field without calling a text generator. A reviewed field ID connects the destination, any supporting document source region, and the instruction. |
-| Speech | **Decided** — SuryaTK’s Verba-TTS-Indic-Zero for offline synthesis, with reviewed compressed audio fallback. **Tentative / needs validation** — Android runtime, packaging and distribution terms, device performance, and voice quality. | Covers all four guidance languages. The author reports 1.8 million parameters, a 7.6 MB model, 24 voices overall, and 16 kHz output. The owner confirmed offline operation. Storage size alone does not establish Android latency or RAM use. [Author’s project page](https://suryatk.in/work/verba-tts) |
-| Firebase and publishing assistance | **Decided** — Firebase AI Logic is allowed for public catalog content. **Tentative / needs validation** — Demonstrate an optional public-template explanation using Gemini Nano 4 on a supported Android device with Gemini cloud fallback for the same public prompt. | EmbeddingGemma runs separately through LiteRT-LM. The Firebase hybrid feature uses the SDK’s supported local model. Using the cloud catalog or a cloud-only call by itself leaves the competition’s hybrid requirement unaddressed. [Firebase Android hybrid guide](https://firebase.google.com/docs/ai-logic/hybrid/android/get-started) |
-| Evaluation and diagnostics | **Decided** — Check the private flow on physical 4 GB Android hardware in airplane mode. **Tentative / needs validation** — Numerical release gates and whether to use limited remote reporting. | Measure correctness, time, peak memory, and storage. Verify that app requests, logs, backups, and diagnostics exclude private session content. An emulator can help with functional checks. |
-
-**Decided — Private and public data paths.** Dashed arrows show the **Tentative / needs validation** hackathon feature.
+| Android UI | **Decided:** native Android. **Built:** Java prototype. **Tentative:** Kotlin/Jetpack Compose migration. | Preserve the tested workflow while planning a product architecture. Current APK is arm64-v8a only. |
+| Form intake | **Built:** local image picker and sample pages. **Tentative:** CameraX, PDF rendering, and document picker. | Bound photo and page size to protect memory. |
+| OCR | **Built:** bundled ML Kit Latin OCR, offline. **Tentative:** regional-script OCR. | Six-language UI does not imply six-script OCR support. |
+| Matching | **Built:** EmbeddingGemma 300M sequence-256 mixed-precision TFLite via LiteRT, plus PAN-specific phrase rules. | It outputs numeric embeddings, not conversational explanations. Add confidence calibration and no-match behavior. |
+| Form guide | **Built:** local 17-field PAN guide and draft text. **Tentative:** reviewed, versioned document rules and field mappings. | Required-document lists must come from approved local data. Bundle guides with app releases if full offline installation is required. |
+| Document extraction | **Tentative / needs validation:** on-device OCR, document-type checks, value parsing, and user confirmation. | Link each proposal to a visible source region. |
+| Filled preview | **Tentative / needs validation:** local overlay or PDF renderer with verified field geometry. | Keep values editable; leave uncertain fields blank. |
+| Speech | **Decided and built:** installed offline Android Google TTS voices plus captions. | Verba was dropped because its available form is hosted. Google voice packs belong to the device TTS engine and cannot be bundled via the TTS API. |
+| Sensitive storage | **Tentative / needs validation:** app-private encrypted storage, explicit deletion, backup exclusion, and minimal retention. | New document upload requires a security and privacy design before release. |
+| Cloud/Firebase | **Decided:** no citizen data path to cloud; current app has no internet permission. | The earlier cloud dummy-template catalog and Firebase AI fallback are not part of the core product. |
 
 ```mermaid
-flowchart TB
-    subgraph Cloud["Cloud — public and dummy assets"]
-        P["Blank forms and dummy supporting documents"] --> R["Human review and versioned field annotations"]
-        R --> CAT["Published template packs and reviewed scripts"]
-        F["Firebase AI Logic cloud inference for public prompts"]
+flowchart LR
+    subgraph Phone["Android phone — private offline workflow"]
+        A["User's application form"] --> O["Local OCR"]
+        S["User's supporting documents"] --> O
+        O --> M["Local matching"]
+        R["Reviewed bundled rules"] --> M
+        M --> P["Proposed field values"]
+        P --> V["User review and filled preview"]
+        M --> H["Highlights and captions"]
+        H --> T["Installed offline voice"]
     end
-    subgraph Phone["Android phone — private form processing"]
-        U["User photo or imported form"] --> O["Local image or PDF processing and OCR"]
-        O --> M["Local form and version matching"]
-        M --> L["Local page alignment"]
-        C["Cached template packs and field maps"] --> M
-        C --> L
-        L --> H["Compose destination highlight on user form"]
-        C --> S["Compose source highlight on dummy example"]
-        H --> G["Current field guidance"]
-        S --> G
-        G --> V["Offline Verba speech or reviewed audio"]
-        C -.-> N["Optional public-template explanation"]
-        N -.-> A["Gemini Nano 4 via Firebase AI Logic on supported devices"]
-    end
-    CAT -->|"Download reviewed packs"| C
-    N -.->|"Public template content only"| F
 ```
 
-### Florence-2 on Android evaluation
+## 9. Differentiation and competitors
 
-**Tentative / needs validation (28 November 2026)** — Evaluate Microsoft `Florence-2-base` with an INT8 ONNX export as an optional on-device OCR and text localization engine. The model supports `OCR_WITH_REGION`, which produces recognized text and quadrilateral regions. Use that output to propose printed-text anchors for form matching or alignment. Keep exact revision checks and reviewed template coordinates for blank destination fields. [Microsoft model card](https://huggingface.co/microsoft/Florence-2-base) · [Florence-2 task documentation](https://huggingface.co/docs/transformers/model_doc/florence2)
+- **Decided** — The comparison previously discussed was general AI chatbots and **Live with Gemini**. The intended distinction is a form-specific workflow with reviewed rules, local processing of private documents, and field-by-field visual and spoken help.
+- **Tentative / needs validation** — No competitor survey or comparative study has been done. Do not make unsupported claims about competitors' privacy or offline behavior.
 
-- **Tentative / needs validation** — Start with ONNX Runtime Mobile on CPU. The community INT8 vision encoder, text encoder, token embeddings, and merged decoder total about 275 MB on disk before the runtime and tokenizer. Verify the exact artifact and quantization scheme. An INT8 filename does not establish that the export uses static, calibration-based quantization. Compare static INT8 with the available INT8 export only if useful. Include image preprocessing, sequence decoding, and region parsing in the Android test. [Community exports](https://huggingface.co/onnx-community/Florence-2-base/tree/main/onnx) · [ONNX Runtime quantization](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html)
-- **Decided benchmark approach** — Treat NNAPI as an optional comparison. It requires API 27 and Android deprecated it in Android 15. Check which operators it actually runs and measure total latency, since graph partitions may still run on CPU. The app's proposed API 23 baseline needs a working local path. [Android NNAPI guide](https://developer.android.com/ndk/guides/neuralnetworks/) · [ONNX Runtime mobile guide](https://onnxruntime.ai/docs/tutorials/mobile/)
-- **Tentative / needs validation** — Compare against the existing local OCR baseline on the same public blank or synthetic English, Hindi, Tamil, Malayalam, and mixed-script forms. Measure cold load, capture-to-highlight latency, peak process RAM, installed size, exact form and revision matches, text region accuracy, and final overlay error. Include blur, skew, and ambiguous revisions on a physical 4 GB phone in airplane mode. Use the Vivo T3 5G for an additional test. Keep the existing OCR baseline until the new engine demonstrates a useful improvement.
+## 10. Business model and monetization
 
-**Desktop smoke test passed** — The community all-INT8 export recognized the expected title, form ID, revision and field label on a synthetic English form using cached weights and CPU inference. Native Android and multilingual tests are pending. See [the standalone evaluation guide](florence-eval/README.md).
+**Tentative / needs validation — Not yet discussed.** No price, paying customer, partner, or distribution plan has been chosen. The cost of reviewing and maintaining form rules should be considered.
 
-## 9. Differentiation / competitors
+## 11. Roadmap and implementation plan
 
-- **Decided** — The comparison discussed was with general AI chatbots and **Live with Gemini**, which the conversation used as an example of general visual AI assistance. SevaMithra’s pitch is the specific form workflow with reviewed field mappings, two visual highlights tied to one spoken instruction, and private offline operation after setup.
-- **Tentative / needs validation** — Comparative performance, a named competitor survey, and alternatives used by actual applicants are **Not yet discussed** beyond those examples and human help. The deck should explain the product difference without making unsupported claims about competitors’ features or privacy.
+**Tentative / needs validation** — No agreed phase durations. The target is a complete, reliable product, not a deadline-shortened demo.
 
-## 10. Business model & monetization
+| Phase | Done when |
+| --- | --- |
+| 1. Reviewed form package | An exact official form/revision has approved field meanings, document rules, and source-to-field mappings. |
+| 2. Private document intake | Local import, bounded OCR, and correction work on representative clean and poor photos without data leaving the device. |
+| 3. Safe field proposals | Supported values have visible sources; wrong or ambiguous values remain blank in held-out tests. |
+| 4. Filled preview and guidance | The preview is correctly aligned, editable/reviewable, and synchronized with field highlights, captions, and offline speech. |
+| 5. Release validation | A physical 4 GB phone passes peak-memory, repeated-use, photo-quality, language, privacy, and form-review gates. |
 
-**Tentative / needs validation** — **Not yet discussed.** No pricing, revenue model, or paying customer has been selected. If the deck needs a business slide, frame distribution, funding, and the cost of reviewing additional forms as questions to investigate. No cost-per-1,000-users figure has been validated. The linked Devpost event calls for the project to be available free of charge for its submission. [Devpost requirements](https://firebasehybridaihackathon.devpost.com/)
+## 12. Risks and challenges
 
-## 11. Roadmap & implementation plan
-
-**Tentative / needs validation** — Phase durations are **Not yet discussed** as agreed estimates. The sequence below is proposed for a solo developer or small team. The build was explicitly scoped as a full functional product rather than shortened to fit the hackathon deadline. Estimate each phase after the first supported form, the device matrix, and integration effort are known.
-
-| Phase | Modules | Milestone and done check |
-| --- | --- | --- |
-| 1. Define content and walkthrough | 02, 03, 04 | Approve a sample narrative for the pitch. Later, choose the first official form and revision, annotate it and its dummy source examples, and review the four scripts. Done when each applicable field has a verified source-to-destination link. |
-| 2. Build the private intake path | 01, 02 | Connect capture or import, local OCR, and form/version matching. Done when representative clean, skewed, and unclear fixtures produce correct results or safe uncertainty. |
-| 3. Build the complete guided session | 02, 04, 05, 06 | Add local page alignment, both highlights, voice, navigation, and local packs. Done when an applicant can follow a supported form in airplane mode on a physical 4 GB phone and both highlights stay synchronized with the spoken step. |
-| 4. Publish and evaluate | 03, 06, 07 | Publish reviewed packs, test updates and rollback, and verify privacy, accessibility, and performance. Done when release checks pass on the target hardware and content reviewers approve the supported forms. |
-| 5. Grow coverage | 03–07 | Test with first-time applicants and native speakers. Expand the reviewed catalog and consider saved progress or voice questions as evidence warrants. |
-| Hackathon integration, if pursued | 03, 04, 07 | Build and demonstrate the separate public-data Firebase hybrid feature. Verify on-device Gemini Nano 4 on supported hardware and the cloud branch, and prepare the official demo and repository. |
-
-**Decided — Build reporting.** Implementation begins after approval. After each build phase, report files changed, exact run and test commands, pass or fail against the done check, and assumptions or open questions.
-
-## 12. Risks & challenges
-
-| Status | Risk | Mitigation or validation |
-| --- | --- | --- |
-| **Decided** | Wrong form revision, wrong destination, or outdated source layout could mislead the user. | Review and version assets. Require reliable local matching and alignment. Ask for a retake or version confirmation where needed. Test similar revisions and supporting-document variants. |
-| **Decided** | Blurry photos, cropped pages, low light, or skew can degrade OCR and alignment. | Check image quality, process one bounded page at a time, and offer adjustment or capture again. |
-| **Decided** | Private information could leak through cloud prompts, logs, crash reports, analytics, temp files, or backup. | Keep private processing on the device, avoid logging or retaining sensitive values, remove app-owned temporary data, and test the data boundaries. Privacy law obligations for public release still need review. |
-| **Tentative / needs validation** | Four GB phones can run out of memory when OCR, rendering, models, and speech overlap. | Test peak memory and latency on real hardware. Use exact matching first, make the model conditional, and profile the entire offline flow. |
-| **Tentative / needs validation** | Speech may sound robotic or mispronounce numbers and mixed-language terms. | Have native speakers review warmth, exact meaning, dates, digits, acronyms, and required versus optional wording. Keep reviewed audio available. |
-| **Tentative / needs validation** | Model redistribution and native runtime support may affect shipping. | Record the exact Verba build, integration details, and distribution terms. Verify candidate OCR and embedding runtimes on the supported device tiers. |
-| **Tentative / needs validation** | User demand and ease of completion have yet to be demonstrated. Catalog creation may take meaningful reviewer effort. | Observe first-time applicants using sample forms. Measure completion, time or help needed, voice comprehension, and the effort to publish a new reviewed form. |
-| **Tentative / needs validation** | A deck or separate cloud-only Firebase feature may miss the linked hackathon’s submission requirements. | Confirm which ideation brief applies. For an official entry, demonstrate Firebase AI Logic hybrid behavior with public inputs and prepare the working-project deliverables. |
+- **Decided** — Incorrect accepted-document rules or field placement can harm users. Use versioned human review, source attribution, confidence checks, blank-on-uncertainty behavior, and final user approval.
+- **Tentative / needs validation** — Glare, blur, regional scripts, document variants, and damaged cards can break OCR. Test consented or fictional examples; never place real identity data in Git.
+- **Tentative / needs validation** — On-device data can still leak through backups, screenshots, temporary files, logs, or a compromised phone. Define retention, encryption, and deletion before shipping upload.
+- **Built and observed** — The prototype had Java-heap out-of-memory crashes. Reuse and bounded input improved stability on the Vivo, but do not prove 4 GB performance.
+- **Tentative / needs validation** — The tested Vivo lacked offline Malayalam, Kannada, and Telugu Google voices. Voice availability must be checked per device.
+- **Tentative / needs validation** — The prototype's PAN-specific filter cannot safely fill arbitrary forms.
 
 ## 13. Decisions log
 
-| Status | Decision | Alternatives and rationale |
+| Status | Decision | Superseded option or reason |
 | --- | --- | --- |
-| **Decided** | Focus on voice and visual form guidance. | Real-time voice translation was explored earlier. The chosen problem is helping someone complete an application field by field. |
-| **Decided** | Native Kotlin and Jetpack Compose on a physical 4 GB Android target. | TypeScript and Android Views were discussed earlier. The selected platform is native Android. Firebase or Nano eligibility is a separate requirement from platform choice. |
-| **Decided** | Keep citizen scans, OCR, and answers on the device. | Cloud fallback for scan identification was discussed and the local scan workflow was confirmed. The cloud is available for public templates. |
-| **Decided** | Review field mappings once per version and publish them. | Live extraction from every template or unknown citizen form would increase runtime cost and the risk of wrong instructions. |
-| **Decided** | Highlight the destination on the user’s uploaded form and the source on a dummy document. | An earlier plan treated the uploaded-page overlay as optional and used the clean template for guidance. The two-highlight walkthrough supersedes it. |
-| **Decided** | Use Verba-TTS-Indic-Zero as the primary speech model. | Android system TTS was discussed earlier. Verba was locked after the owner verified offline operation, with reviewed clips available as fallback. |
-| **Tentative / needs validation** | Benchmark a small text embedding model for difficult matches. | Gemma 4 E2B was removed from the required 4 GB path because the published model file is 2.58 GB and the cited memory results were from stronger hardware. EmbeddingGemma 2 Text fits ranking better and still needs testing. |
-| **Tentative / needs validation** | Keep PaddleOCR-VL (0.9B) as a potential tool for preparing public templates. | Its original checkpoint is 1.92 GB, official 4 GB Android performance was unverified, and the original published language list did not include Malayalam. PP-OCRv5 Mobile is a separate, smaller Tamil OCR candidate. |
-| **Decided** | Cloud catalog with downloadable local packs. | The core citizen journey uses an installed pack for offline use. Firebase storage, authentication, and live sync are optional tools for a demonstrated need. |
+| **Decided** | Private form and document processing stays on the phone. | Cloud inference or upload of citizen documents is outside the core flow. |
+| **Decided** | Use user-provided supporting documents for proposals. | The dummy-document cloud/CDN catalog was dropped. |
+| **Decided** | Use reviewed local rules for document requirements. | A model must not invent accepted-document lists. |
+| **Decided** | EmbeddingGemma matches known fields only. | It cannot be persona-prompted to generate guidance text. |
+| **Decided** | Use installed offline Google TTS and captions. | Hosted Verba is not a standalone offline Android voice engine. |
+| **Decided** | Show a filled preview for human review. | Silent autofill and submission are not accepted. |
+| **Tentative / needs validation** | Keep the Java prototype while evaluating a Kotlin/Compose migration. | Kotlin/Compose was selected earlier; the current working app is Java. |
 
-## 14. Open questions & assumptions
+## 14. Open questions and assumptions
 
-- **Tentative / needs validation** — Choose the first official form, exact revision, source, and required supporting document layouts when implementation planning needs them. The user deferred this decision for the ideation deck.
-- **Tentative / needs validation** — Choose the local alignment method and when to stop, retry, or ask for confirmation. Define how the catalog handles new revisions and variations across issuers.
-- **Tentative / needs validation** — Confirm Tamil and Malayalam OCR per supported form, EmbeddingGemma performance, the Android minimum, and the 4 GB device matrix. The Vivo T3 5G on Android 16 is an available additional test device from the discussion.
-- **Tentative / needs validation** — Confirm Verba’s exact runtime and redistribution terms, pronunciation acceptance, and package readiness without internet.
-- **Tentative / needs validation** — Decide what ships with the app versus downloads later, the publishing and rollback mechanism, and whether to retain any private progress.
-- **Tentative / needs validation** — Confirm whether users need spoken questions, the pilot and measurement plan, team names and roles, and any distinct ideation-round format.
-- **Tentative / needs validation** — Confirm the Firebase hybrid feature and availability of supported Android hardware for official judging if entering #BuildHybridAI. Citizen matching remains private regardless of the competition path.
+- **Tentative / needs validation** — Which exact official form and revision will be the first complete supported form? Who reviews its document rules and changes?
+- **Tentative / needs validation** — Which user documents are recognized first? How are missing, conflicting, and low-confidence values handled?
+- **Tentative / needs validation** — Does “filled document” mean a preview overlay on a photo, a local editable PDF, or an answer sheet? The current requirement is a reviewable filled preview; export is undecided.
+- **Tentative / needs validation** — How long are uploaded identity documents retained? Should the default be delete-on-exit or opt-in encrypted resume? How are backup and screenshots controlled?
+- **Tentative / needs validation** — Which OCR and offline voice packages work on the target 4 GB devices for all six languages?
+- **Tentative / needs validation** — If pursuing a specific hackathon track, check its current rules separately. Do not imply the offline product meets any cloud/hybrid requirement without a tested, privacy-safe feature.
 
 ## 15. Glossary
 
-**Decided — Terms used in this project**
-
 | Term | Meaning |
 | --- | --- |
-| **OCR** | Optical character recognition. It reads printed text from a photo or rendered PDF page and can return the text’s position. |
-| **Blank application template** | A reviewed reference version of a form with field identifiers and destination coordinates. |
-| **Dummy supporting document** | A labeled illustration with fictional data that shows where to look on a PAN card, Aadhaar card, driving licence, or passbook. |
-| **Source / destination** | The location where the applicant finds the value and the box on their own application where they enter it. |
-| **Page alignment** | Mapping the reviewed template positions to the corresponding positions on the user's photographed or imported page. |
-| **On-device / offline after setup** | Private processing runs locally. Supported guidance works without a connection once the required packs are installed. |
-| **TTS** | Text-to-speech. It turns the reviewed instruction into audio. |
-| **Embedding / EmbeddingGemma** | A numeric representation of text used to compare similarities. The candidate model ranks known templates based on locally read text. |
-| **GCS** | Google Cloud Storage. Proposed storage for catalog source assets. |
-| **Firebase AI Logic / hybrid inference** | An SDK for supported on-device and cloud AI models. For SevaMithra’s proposed competition feature, its prompt content comes from a public template. |
-| **MVP / API level** | Minimum viable product, the first complete product scope. Android API level identifies the operating system capabilities the app can depend on. |
+| **OCR** | On-device recognition of printed text and its position. |
+| **EmbeddingGemma** | On-device numeric text embedding model used to match known fields; it does not write explanations. |
+| **Reviewed form guide** | Versioned local field meanings, document rules, source mappings, and guidance approved by people. |
+| **Supporting document** | A user-provided identity or other document that may contain a form answer. |
+| **Field proposal** | A possible answer shown with its source for confirmation. |
+| **Filled preview** | A local rendering of proposed answers on the application for checking and copying. |
+| **TTS** | Text-to-speech through a voice installed in Android's speech engine. |
 
 ## 16. Suggested pitch deck outline
 
-**Tentative / needs validation — Adapt the outline to the organizer’s format.** The visual notes describe concepts the deck team can mock up.
-
-| Slide | Story and section references | Suggested visual |
+| Slide | Message | Visual |
 | --- | --- | --- |
-| 1. SevaMithra | Present the one-line promise and introduce the two highlights. Sections 1 and 4. | Dummy driving licence with the number region highlighted beside an illustrative application with its destination box highlighted. |
-| 2. Who gets stuck and why | Tell the story of an applicant with an unfamiliar form, limited connectivity, or a language barrier. Sections 2–3. | One clearly labeled example of a confusing field and a short applicant scenario. |
-| 3. One field with SevaMithra | Show capture, confirmation, two highlights, and spoken guidance. Sections 5–6. | Three or four phone frames plus the Tamil quote and English translation. |
-| 4. Why this design helps | Show how the app links the correct source to the exact destination, and what happens with an unclear scan. Sections 4 and 9. | Two highlighted regions connected by a line and a small retake or confirm frame. |
-| 5. What stays private | Explain what happens locally and what comes from the catalog. Sections 7–8. | Simplified architecture diagram with a visible phone boundary and the one-way download of public template packs. |
-| 6. Firebase hybrid feature | For #BuildHybridAI, show the proposed public-template explanation and its local and cloud branches. Sections 8, 12, and 14. | Public sample input and two runtime paths. Label the feature proposed until demonstrated. |
-| 7. Feasibility and impact | Show the plan for an airplane-mode 4 GB test and the outcomes to measure. Sections 11–12. | Mock walkthrough or verified demo stills, with planned measures for accuracy, time or help needed, and voice comprehension. |
-| 8. Roadmap and team | Show the first end-to-end flow, review and test, and catalog expansion. Add actual team roles when supplied. Sections 10–11 and 14. | Milestone strip and team names or roles. Add commercial information only if the round asks for it and the team has decided it. |
-
-**Tentative / needs validation — Which event requirements apply.** The public #BuildHybridAI Devpost pages reviewed for this project list a working-project submission and initial eligibility screening. No separate deck-only ideation round was found there. If this is a separate round, use its brief, slide limit, rubric, and deadline. For the official Android submission, Devpost specifies Gemini Nano 4 through Firebase AI Logic, App Check, an English description, a public open-source repository with a runtime Firebase AI Logic call, and a public YouTube demo showing working functionality. Only the first three minutes may be evaluated. The official deadline listed is **30 November 2026, 2:00 p.m. PST**, equivalent to **1 December 2026, 3:30 a.m. IST**. The judging criteria are implementation, design, potential impact, and quality of the idea. [Devpost overview](https://firebasehybridaihackathon.devpost.com/) · [Official rules](https://firebasehybridaihackathon.devpost.com/rules)
+| 1. Promise | The one-line summary and primary user. | Phone, form, and voice cue. |
+| 2. Problem | Confusing field, document uncertainty, and language barrier. | One example field. |
+| 3. Tested prototype | Form upload, yellow highlight, captions, and offline speech. | Real app screenshots; label tested scope. |
+| 4. Planned document flow | Reviewed checklist, private scan, field proposal, filled preview. | The user-flow diagram above; label planned. |
+| 5. Privacy boundary | Citizen content remains on phone. | The architecture diagram above. |
+| 6. Safety | Reviewed rules, source evidence, uncertainty, and user confirmation. | Source → proposal → review. |
+| 7. Roadmap | What has passed and what needs 4 GB/photo/language validation. | Milestone strip. |
 
 ## Gaps to fill before pitching
 
-- [ ] **Tentative / needs validation** — Confirm the organizer’s round, deck format, and rubric, and add team names and roles.
-- [ ] **Tentative / needs validation** — Prepare the fictional form and dummy driving licence visuals. Make both highlights and the spoken prompt easy to follow.
-- [ ] **Tentative / needs validation** — Add a real user observation or sourced evidence if available. Label illustrative scenarios and planned results clearly.
-- [ ] **Tentative / needs validation** — State the project stage accurately. Mark the 4 GB benchmark, OCR and alignment checks, and four-language voice quality as pending until measured.
-- [ ] **Tentative / needs validation** — For the official Devpost entry, confirm the Firebase hybrid demonstration and supporting submission artifacts.
+- [ ] Choose and review the first official form and accepted-document rules.
+- [ ] Decide first supported source documents and filled-preview format.
+- [ ] Use a fictional demo; do not put real identity documents in slides or Git.
+- [ ] Test extraction and field proposals before calling them working features.
+- [ ] Measure the complete flow on a physical 4 GB phone and confirm six-language offline speech.

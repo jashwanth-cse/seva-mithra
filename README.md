@@ -4,6 +4,8 @@ SevaMithra helps people fill government application forms with visual and multil
 
 This repository contains the Android prototype, a field-matching experiment, a Florence-2 evaluation, and project documentation. The current app demonstrates a **PAN Form 49A** flow: local ML Kit OCR reads a form image, on-device EmbeddingGemma matches selected printed labels to a bundled guide, the app highlights one field, and Android's installed offline text-to-speech voice reads its guidance. Form images and OCR text stay on the phone; the app does not request internet permission.
 
+**Planned product expansion:** A reviewed local guide will identify supporting documents required for a supported form. Users will be able to add their own documents for on-device value extraction, review proposed answers, and view a filled-form preview. This is the [current product direction](docs/PROJECT_CONTEXT.md); document extraction and filling are not implemented yet. The earlier cloud catalog of dummy supporting-document images has been dropped from the core flow.
+
 > **Prototype status:** The app recognizes 17 selected PAN Form 49A fields. The six-language guidance is draft text and needs native-speaker and form-expert review. It has not been validated on a 4 GB phone or on varied camera photos. See [test reports](docs/testing/) for measured results and limitations.
 
 ## Repository layout
