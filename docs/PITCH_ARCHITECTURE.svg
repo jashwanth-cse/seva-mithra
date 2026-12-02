@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Pitch-level SevaMithra architecture showing local form recognition, reviewed guidance, and a future document-based answer workflow">
+  <defs>
+    <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M1 1 L10 5.5 L1 10" fill="none" stroke="#5B6781" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: Arial, 'Segoe UI', sans-serif; fill: #18253D; }
+      .title { font-size: 50px; font-weight: 800; }
+      .subtitle { font-size: 23px; fill: #57667C; }
+      .lane { font-size: 21px; font-weight: 800; letter-spacing: 1px; }
+      .head { font-size: 25px; font-weight: 750; }
+      .body { font-size: 19px; fill: #4B5B73; }
+      .small { font-size: 16px; fill: #52647B; }
+      .num { font-size: 18px; font-weight: 800; fill: white; }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#F8FAFD"/>
+  <text x="76" y="82" class="title">How SevaMithra works</text>
+  <text x="78" y="124" class="subtitle">A private, offline guide for government forms</text>
+
+  <rect x="60" y="155" width="1480" height="657" rx="31" fill="white" stroke="#89A9C6" stroke-width="3"/>
+  <rect x="83" y="175" width="392" height="45" rx="22" fill="#E6F6EE"/>
+  <text x="105" y="204" font-size="20" font-weight="800" fill="#116448">ANDROID PHONE · LOCAL PROCESSING</text>
+  <text x="1515" y="205" font-size="18" font-weight="700" text-anchor="end" fill="#326C59">No app Internet permission</text>
+
+  <text x="98" y="263" class="lane" fill="#245F9D">WORKING PAN FORM PROTOTYPE</text>
+
+  <g>
+    <rect x="98" y="287" width="302" height="166" rx="19" fill="#EAF4FF" stroke="#99C6F0" stroke-width="2"/>
+    <circle cx="130" cy="319" r="18" fill="#286DA8"/><text x="130" y="326" class="num" text-anchor="middle">1</text>
+    <text x="120" y="369" class="head">Select form image</text>
+    <text x="120" y="404" class="body">PAN form imported locally</text>
+    <text x="120" y="431" class="small">Private camera: next phase</text>
+  </g>
+  <path d="M403 370 H454" stroke="#5B6781" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="464" y="287" width="302" height="166" rx="19" fill="#EAF6F7" stroke="#91D0D1" stroke-width="2"/>
+    <circle cx="496" cy="319" r="18" fill="#158080"/><text x="496" y="326" class="num" text-anchor="middle">2</text>
+    <text x="486" y="369" class="head">On-device OCR</text>
+    <text x="486" y="404" class="body">ML Kit reads printed text</text>
+    <text x="486" y="431" class="small">and returns its location</text>
+  </g>
+  <path d="M769 370 H820" stroke="#5B6781" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="830" y="287" width="302" height="166" rx="19" fill="#F2EDFD" stroke="#C9B4EF" stroke-width="2"/>
+    <circle cx="862" cy="319" r="18" fill="#7D56B0"/><text x="862" y="326" class="num" text-anchor="middle">3</text>
+    <text x="852" y="369" class="head">Match known field</text>
+    <text x="852" y="404" class="body">EmbeddingGemma selects</text>
+    <text x="852" y="431" class="small">a local guide entry</text>
+  </g>
+  <path d="M1135 370 H1186" stroke="#5B6781" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="1196" y="287" width="302" height="166" rx="19" fill="#FFF4E4" stroke="#EBC385" stroke-width="2"/>
+    <circle cx="1228" cy="319" r="18" fill="#B96F20"/><text x="1228" y="326" class="num" text-anchor="middle">4</text>
+    <text x="1218" y="369" class="head">Guide one field</text>
+    <text x="1218" y="404" class="body">Highlight + captions</text>
+    <text x="1218" y="431" class="small">+ installed offline TTS voice</text>
+  </g>
+
+  <rect x="789" y="481" width="385" height="71" rx="16" fill="#F8F7FC" stroke="#CDBBE8" stroke-width="2"/>
+  <text x="982" y="510" font-size="20" font-weight="750" text-anchor="middle">Local PAN guide · draft</text>
+  <text x="982" y="537" class="small" text-anchor="middle">Field IDs + explanations; expert review needed</text>
+  <path d="M981 481 V462" stroke="#7D56B0" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <path d="M95 579 H1505" stroke="#D6DEE9" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="98" y="617" class="lane" fill="#A9661E">NEXT PHASE · DOCUMENT-BASED ANSWER HELP</text>
+
+  <rect x="98" y="642" width="302" height="105" rx="17" fill="#FFF9EF" stroke="#E9CF9D" stroke-width="2"/>
+  <text x="120" y="683" class="head" font-size="22">Add own documents</text>
+  <text x="120" y="716" class="small">Private capture or selected file</text>
+  <path d="M403 694 H454" stroke="#A87939" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="464" y="642" width="302" height="105" rx="17" fill="#FFF9EF" stroke="#E9CF9D" stroke-width="2"/>
+  <text x="486" y="683" class="head" font-size="22">Extract locally</text>
+  <text x="486" y="716" class="small">OCR + validated value parsers</text>
+  <path d="M769 694 H820" stroke="#A87939" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="830" y="642" width="302" height="105" rx="17" fill="#FFF9EF" stroke="#E9CF9D" stroke-width="2"/>
+  <text x="852" y="683" class="head" font-size="22">Suggest with source</text>
+  <text x="852" y="716" class="small">Uncertain answers stay blank</text>
+  <path d="M1135 694 H1186" stroke="#A87939" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="1196" y="642" width="302" height="105" rx="17" fill="#FFF9EF" stroke="#E9CF9D" stroke-width="2"/>
+  <text x="1218" y="683" class="head" font-size="22">Review filled preview</text>
+  <text x="1218" y="716" class="small">Person confirms every answer</text>
+
+  <text x="81" y="852" font-size="18" font-weight="700" fill="#52647B">App copies stay on the phone · Document rules require human review · No automatic submission</text>
+</svg>

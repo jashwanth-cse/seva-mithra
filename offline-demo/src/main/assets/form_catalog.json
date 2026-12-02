@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "editorialStatus": "DRAFT_FIELD_GUIDANCE_REQUIRES_FORM_EXPERT_AND_NATIVE_SPEAKER_REVIEW",
+  "forms": [
+    {
+      "id": "eci-form-6-en",
+      "title": "Voter Form 6 — New voter registration",
+      "source": "https://voters.eci.gov.in/formspdf/Form_6_English.pdf",
+      "anchors": ["form 6", "application form for new voters", "election commission of india"],
+      "fields": [
+        {"id":"eci6_name","page":1,"aliases":["name in english in block letters","name in official language of state"]},
+        {"id":"eci6_relative","page":1,"aliases":["name and surname in english in block letters of the relative","name and surname in official language of state of any one of the relatives"]},
+        {"id":"eci6_mobile","page":1,"aliases":["mobile no of self if available","mobile no of self"]},
+        {"id":"eci6_aadhaar","page":1,"aliases":["aadhaar details please tick the appropriate box","aadhaar number"]},
+        {"id":"eci6_gender","page":1,"aliases":["gender male female third gender","gender"]},
+        {"id":"eci6_dob","page":1,"aliases":["date of birth d d m m y y y y","date of birth"]},
+        {"id":"eci6_age_proof","page":1,"aliases":["self attested copy of document supporting age proof attached","document for proof of date of birth"]},
+        {"id":"eci6_address","page":1,"aliases":["present ordinary residence full address","present ordinary residence","full address"]},
+        {"id":"eci6_address_proof","page":2,"aliases":["self attested copy of address proof","document for proof of residence"]}
+      ]
+    },
+    {
+      "id": "eci-form-8-en",
+      "title": "Voter Form 8 — Correction or address change",
+      "source": "https://voters.eci.gov.in/formspdf/Form_8_English.pdf",
+      "anchors": ["form 8", "voter application form for shifting of residence", "election commission of india"],
+      "fields": [
+        {"id":"eci8_name","page":1,"aliases":["name of the applicant"]},
+        {"id":"eci8_epic","page":1,"aliases":["epic no"]},
+        {"id":"eci8_aadhaar","page":1,"aliases":["aadhaar details please tick the appropriate box","aadhaar number"]},
+        {"id":"eci8_mobile","page":1,"aliases":["mobile no of self"]},
+        {"id":"eci8_purpose","page":1,"aliases":["i submit application for tick any one of the following","shifting of residence or"]},
+        {"id":"eci8_address","page":1,"aliases":["present ordinary residence full address","present ordinary residence","full address"]},
+        {"id":"eci8_address_proof","page":1,"aliases":["self attested copy of address proof either in the name of applicant","self attested copy of address proof"]},
+        {"id":"eci8_correction","page":2,"aliases":["application for correction of entries in existing electoral roll"]},
+        {"id":"eci8_replacement","page":2,"aliases":["application for issue of replacement epic without correction"]}
+      ]
+    },
+    {
+      "id": "uidai-form-1-adult-en",
+      "title": "Aadhaar Form 1 — Adult enrolment or update",
+      "source": "https://uidai.gov.in/images/Form_1_Eng.pdf",
+      "anchors": ["form 1 aadhaar enrolment and update", "resident status", "basis of enrolment update"],
+      "fields": [
+        {"id":"uidai1_purpose","page":1,"aliases":["purpose enrolment or update","purpose"]},
+        {"id":"uidai1_resident","page":1,"aliases":["resident status resident indian or non resident indian","resident status"]},
+        {"id":"uidai1_name","page":1,"aliases":["a name","name"]},
+        {"id":"uidai1_gender","page":1,"aliases":["b gender female","gender female"]},
+        {"id":"uidai1_dob","page":1,"aliases":["c date of birth","date of birth"]},
+        {"id":"uidai1_mobile","page":1,"aliases":["mobile number"]},
+        {"id":"uidai1_address","page":1,"aliases":["a address","address"]},
+        {"id":"uidai1_aadhaar","page":1,"aliases":["aadhaar number of applicant"]}
+      ]
+    }
+  ],
+  "knownButUnsupported": [
+    {"id":"pan-49a-legacy","anchors":["form no 49a","permanent account number"]},
+    {"id":"pan-form-93","anchors":["form no 93","permanent account number"]}
+  ]
+}

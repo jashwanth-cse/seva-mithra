@@ -2,6 +2,16 @@ plugins { id 'com.android.application' version '8.5.0' }
 android {
   namespace 'org.sevamithra.offlinedemo'
   compileSdk 34
+  if (file('android-user/debug.keystore').exists()) {
+    signingConfigs {
+      debug {
+        storeFile file('android-user/debug.keystore')
+        storePassword 'android'
+        keyAlias 'androiddebugkey'
+        keyPassword 'android'
+      }
+    }
+  }
   defaultConfig { applicationId 'org.sevamithra.offlinedemo'; minSdk 26; targetSdk 34; ndk { abiFilters 'arm64-v8a' } }
   androidResources { noCompress += ['tflite'] }
 }
