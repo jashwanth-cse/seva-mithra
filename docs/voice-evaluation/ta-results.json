@@ -1,0 +1,49 @@
+{
+  "language": "tamil",
+  "code": "ta",
+  "model_revision": "39997481d9297ea3fb0ae2d417fe6b91f17cf1d7",
+  "runtime": "onnxruntime-cpu",
+  "threads": 4,
+  "sample_rate": 24000,
+  "load_ms": 448,
+  "baseline_rss_mib": 47.8,
+  "sampled_peak_rss_mib": 284.3,
+  "samples": [
+    {
+      "kind": "female-name",
+      "text": "முதலில் உங்கள் முழுப் பெயரைப் பார்ப்போம். நீங்கள் பயன்படுத்தும் அடையாள ஆவணத்தில் பெயர் எப்படி இருக்கிறதோ அதைப் பார்த்து, குடும்பப் பெயர், முதல் பெயர், நடுப் பெயர் ஆகியவற்றை தனித்தனி வரிகளில் எழுதுங்கள்.",
+      "file": "docs/voice-evaluation/samples/ta-female-name.wav",
+      "duration_s": 12.85,
+      "synthesis_ms": 1273,
+      "real_time_factor": 0.099,
+      "rms": 0.0545,
+      "peak_amplitude": 0.4433,
+      "bytes": 617036,
+      "sha256": "9105ed253066a79e42c93233dc75440545dc3b3d28bfb8572eabca2749de1dc4"
+    },
+    {
+      "kind": "male-name",
+      "text": "முதலில் உங்கள் முழுப் பெயரைப் பார்ப்போம். நீங்கள் பயன்படுத்தும் அடையாள ஆவணத்தில் பெயர் எப்படி இருக்கிறதோ அதைப் பார்த்து, குடும்பப் பெயர், முதல் பெயர், நடுப் பெயர் ஆகியவற்றை தனித்தனி வரிகளில் எழுதுங்கள்.",
+      "file": "docs/voice-evaluation/samples/ta-male-name.wav",
+      "duration_s": 12.53,
+      "synthesis_ms": 4783,
+      "real_time_factor": 0.382,
+      "rms": 0.0409,
+      "peak_amplitude": 0.6083,
+      "bytes": 601676,
+      "sha256": "d630f7365320240ed55a30635814a3fbd1a6c9d3efafaa2de552b12ab7df6831"
+    },
+    {
+      "kind": "female-aadhaar",
+      "text": "இந்த வரியில், உங்களுக்கு ஆதார் எண் வழங்கப்பட்டிருந்தால் அதை எழுதச் சொல்கிறார்கள். எண்ணை கவனமாகப் பார்த்து எழுதுங்கள்.",
+      "file": "docs/voice-evaluation/samples/ta-female-aadhaar.wav",
+      "duration_s": 7.49,
+      "synthesis_ms": 7419,
+      "real_time_factor": 0.991,
+      "rms": 0.0474,
+      "peak_amplitude": 0.4028,
+      "bytes": 359500,
+      "sha256": "d1764a382a6bd6ed25b00bae72af97cd810d10279697b1aaccfce62d358ceb0f"
+    }
+  ]
+}

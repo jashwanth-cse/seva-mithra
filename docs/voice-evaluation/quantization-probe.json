@@ -1,0 +1,33 @@
+{
+  "graphs": {
+    "text_encoder": {
+      "original_mib": 16.87,
+      "probe_mib": 5.06,
+      "status": "quantized",
+      "quantization_ms": 2599
+    },
+    "flow_decoder": {
+      "original_mib": 18.28,
+      "probe_mib": 18.28,
+      "status": "failed: InferenceError: [ShapeInferenceError] Inferred shape and existing shape differ in dimension 0: (312) vs (640)",
+      "quantization_ms": 2413
+    },
+    "vocoder": {
+      "original_mib": 51.64,
+      "probe_mib": 13.05,
+      "status": "quantized",
+      "quantization_ms": 3347
+    }
+  },
+  "outputs": {
+    "original": {
+      "status": "ok",
+      "synthesis_ms": 1182,
+      "duration_s": 4.04,
+      "rms": 0.0565
+    },
+    "int8_probe": {
+      "status": "failed: NotImplemented: [ONNXRuntimeError] : 9 : NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name 'node_conv1d_quant'"
+    }
+  }
+}

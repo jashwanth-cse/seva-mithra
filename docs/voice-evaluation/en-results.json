@@ -1,0 +1,49 @@
+{
+  "language": "english",
+  "code": "en",
+  "model_revision": "bc79a9779ec01a1679e9245cf59296a4630dfcdd",
+  "runtime": "onnxruntime-cpu",
+  "threads": 4,
+  "sample_rate": 24000,
+  "load_ms": 616,
+  "baseline_rss_mib": 54.1,
+  "sampled_peak_rss_mib": 217.7,
+  "samples": [
+    {
+      "kind": "female-name",
+      "text": "Let's start with your full name. Look at the name on the identity document you plan to use.",
+      "file": "docs/voice-evaluation/samples/en-female-name.wav",
+      "duration_s": 6.3,
+      "synthesis_ms": 525,
+      "real_time_factor": 0.083,
+      "rms": 0.1612,
+      "peak_amplitude": 1.0,
+      "bytes": 302668,
+      "sha256": "652a2a91c191c6ec851c3602fe28db4e2a70e9293c4b1f853eae32bb02bffdbf"
+    },
+    {
+      "kind": "male-name",
+      "text": "Let's start with your full name. Look at the name on the identity document you plan to use.",
+      "file": "docs/voice-evaluation/samples/en-male-name.wav",
+      "duration_s": 5.93,
+      "synthesis_ms": 3386,
+      "real_time_factor": 0.571,
+      "rms": 0.1483,
+      "peak_amplitude": 1.0,
+      "bytes": 284748,
+      "sha256": "71818dd9f9fe51e71b71a0164c8a0be4f5080169cdff4f9a358f049936624a46"
+    },
+    {
+      "kind": "female-aadhaar",
+      "text": "Look at this line: it asks for your Aadhaar number if you have been allotted one. Copy the number carefully.",
+      "file": "docs/voice-evaluation/samples/en-female-aadhaar.wav",
+      "duration_s": 7.4,
+      "synthesis_ms": 8513,
+      "real_time_factor": 1.15,
+      "rms": 0.1453,
+      "peak_amplitude": 1.0,
+      "bytes": 355404,
+      "sha256": "67c386f2cfbf1312f50c0ffe6576f5e7b2155116c8733662fd9ca88c173f4c17"
+    }
+  ]
+}

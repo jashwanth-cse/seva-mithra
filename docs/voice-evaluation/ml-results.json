@@ -1,0 +1,49 @@
+{
+  "language": "malayalam",
+  "code": "ml",
+  "model_revision": "9069008871542a03f7a737da99f4bc91af5f76bb",
+  "runtime": "onnxruntime-cpu",
+  "threads": 4,
+  "sample_rate": 24000,
+  "load_ms": 714,
+  "baseline_rss_mib": 54.1,
+  "sampled_peak_rss_mib": 215.8,
+  "samples": [
+    {
+      "kind": "female-name",
+      "text": "ആദ്യം നിങ്ങളുടെ മുഴുവൻ പേര് എഴുതാം. നിങ്ങൾ ഉപയോഗിക്കുന്ന തിരിച്ചറിയൽ രേഖയിൽ പേര് എങ്ങനെയുണ്ടെന്ന് നോക്കൂ.",
+      "file": "docs/voice-evaluation/samples/ml-female-name.wav",
+      "duration_s": 6.87,
+      "synthesis_ms": 3555,
+      "real_time_factor": 0.517,
+      "rms": 0.0659,
+      "peak_amplitude": 0.3385,
+      "bytes": 329804,
+      "sha256": "505e943937c6400361869422af66c384a7eb200037707db7d2916e97f70dadc7"
+    },
+    {
+      "kind": "male-name",
+      "text": "ആദ്യം നിങ്ങളുടെ മുഴുവൻ പേര് എഴുതാം. നിങ്ങൾ ഉപയോഗിക്കുന്ന തിരിച്ചറിയൽ രേഖയിൽ പേര് എങ്ങനെയുണ്ടെന്ന് നോക്കൂ.",
+      "file": "docs/voice-evaluation/samples/ml-male-name.wav",
+      "duration_s": 5.78,
+      "synthesis_ms": 6354,
+      "real_time_factor": 1.099,
+      "rms": 0.0888,
+      "peak_amplitude": 0.6305,
+      "bytes": 277580,
+      "sha256": "9c6a22d67d1d34c9ca91a278ca844fb2208eab0086c7047be64b1064b878b891"
+    },
+    {
+      "kind": "female-aadhaar",
+      "text": "ഈ വരിയിൽ, നിങ്ങൾക്ക് ആധാർ നമ്പർ ലഭിച്ചിട്ടുണ്ടെങ്കിൽ അത് എഴുതാൻ പറയുന്നു. നമ്പർ ശ്രദ്ധിച്ച് പകർത്തൂ.",
+      "file": "docs/voice-evaluation/samples/ml-female-aadhaar.wav",
+      "duration_s": 6.61,
+      "synthesis_ms": 7450,
+      "real_time_factor": 1.126,
+      "rms": 0.061,
+      "peak_amplitude": 0.3951,
+      "bytes": 317516,
+      "sha256": "db4d7fbc122c23efb3fe4fc098ef82971f324ccaeb8fe7de0c139cc7851663d4"
+    }
+  ]
+}

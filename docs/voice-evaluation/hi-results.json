@@ -1,0 +1,49 @@
+{
+  "language": "hindi",
+  "code": "hi",
+  "model_revision": "ccd6b151e33eddc3a2d0afc6bdf582d63a83b0b7",
+  "runtime": "onnxruntime-cpu",
+  "threads": 4,
+  "sample_rate": 24000,
+  "load_ms": 694,
+  "baseline_rss_mib": 55.0,
+  "sampled_peak_rss_mib": 221.3,
+  "samples": [
+    {
+      "kind": "female-name",
+      "text": "चलिए, पहले आपका पूरा नाम भरते हैं। जिस पहचान पत्र का उपयोग करेंगे, उस पर लिखा नाम देखें।",
+      "file": "docs/voice-evaluation/samples/hi-female-name.wav",
+      "duration_s": 7.64,
+      "synthesis_ms": 3664,
+      "real_time_factor": 0.48,
+      "rms": 0.0721,
+      "peak_amplitude": 0.5449,
+      "bytes": 366668,
+      "sha256": "66b0970b1cd4ea167108cea046ab4dbd574eb832741a86ab3cbf96871f7a954b"
+    },
+    {
+      "kind": "male-name",
+      "text": "चलिए, पहले आपका पूरा नाम भरते हैं। जिस पहचान पत्र का उपयोग करेंगे, उस पर लिखा नाम देखें।",
+      "file": "docs/voice-evaluation/samples/hi-male-name.wav",
+      "duration_s": 7.19,
+      "synthesis_ms": 8139,
+      "real_time_factor": 1.132,
+      "rms": 0.1114,
+      "peak_amplitude": 0.6538,
+      "bytes": 345164,
+      "sha256": "5ed8983914aff36e12b19f2e63ee04c06eeee2f032c71cbcdca5fb0293d2529b"
+    },
+    {
+      "kind": "female-aadhaar",
+      "text": "इस पंक्ति में आपका आधार नंबर माँगा है, अगर आपको नंबर मिल चुका है। नंबर ध्यान से देखकर लिखें।",
+      "file": "docs/voice-evaluation/samples/hi-female-aadhaar.wav",
+      "duration_s": 7.87,
+      "synthesis_ms": 6991,
+      "real_time_factor": 0.888,
+      "rms": 0.0818,
+      "peak_amplitude": 0.6918,
+      "bytes": 377932,
+      "sha256": "a12259cb89b4e7cce0d04cbefd2599cca6353d71c0a601ac9a6794f9e4d965b9"
+    }
+  ]
+}

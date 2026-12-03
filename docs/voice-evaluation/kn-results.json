@@ -1,0 +1,49 @@
+{
+  "language": "kannada",
+  "code": "kn",
+  "model_revision": "c9081b69626e8803236e55bae2012563684944f5",
+  "runtime": "onnxruntime-cpu",
+  "threads": 4,
+  "sample_rate": 24000,
+  "load_ms": 655,
+  "baseline_rss_mib": 55.0,
+  "sampled_peak_rss_mib": 226.2,
+  "samples": [
+    {
+      "kind": "female-name",
+      "text": "ಮೊದಲು ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ಬರೆಯೋಣ. ನೀವು ಬಳಸುವ ಗುರುತಿನ ದಾಖಲೆಯಲ್ಲಿ ಹೆಸರು ಹೇಗಿದೆಯೋ ನೋಡಿ.",
+      "file": "docs/voice-evaluation/samples/kn-female-name.wav",
+      "duration_s": 8.5,
+      "synthesis_ms": 4534,
+      "real_time_factor": 0.533,
+      "rms": 0.026,
+      "peak_amplitude": 0.1137,
+      "bytes": 408140,
+      "sha256": "f97caab0a882c2be42ed59dc6e2d9f43c34e536f388f71fa9938cb5322ff6d77"
+    },
+    {
+      "kind": "male-name",
+      "text": "ಮೊದಲು ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ಬರೆಯೋಣ. ನೀವು ಬಳಸುವ ಗುರುತಿನ ದಾಖಲೆಯಲ್ಲಿ ಹೆಸರು ಹೇಗಿದೆಯೋ ನೋಡಿ.",
+      "file": "docs/voice-evaluation/samples/kn-male-name.wav",
+      "duration_s": 5.71,
+      "synthesis_ms": 511,
+      "real_time_factor": 0.09,
+      "rms": 0.0726,
+      "peak_amplitude": 0.4825,
+      "bytes": 273996,
+      "sha256": "8b7e343e800a94c345d4f394ebd310151439add878b30343d97aa46a8a2bcdb7"
+    },
+    {
+      "kind": "female-aadhaar",
+      "text": "ಈ ಸಾಲಿನಲ್ಲಿ ನಿಮಗೆ ಆಧಾರ್ ಸಂಖ್ಯೆ ಸಿಕ್ಕಿದ್ದರೆ ಅದನ್ನು ಬರೆಯಲು ಕೇಳಿದ್ದಾರೆ. ಸಂಖ್ಯೆಯನ್ನು ಗಮನವಾಗಿ ನೋಡಿ ಬರೆಯಿರಿ.",
+      "file": "docs/voice-evaluation/samples/kn-female-aadhaar.wav",
+      "duration_s": 9.91,
+      "synthesis_ms": 5285,
+      "real_time_factor": 0.533,
+      "rms": 0.0278,
+      "peak_amplitude": 0.1269,
+      "bytes": 475724,
+      "sha256": "211d46343f7f036d52631bd44d1f7d33da0ae390435109f71ba4b43cfdd2dcf5"
+    }
+  ]
+}

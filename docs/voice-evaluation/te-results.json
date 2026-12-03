@@ -1,0 +1,49 @@
+{
+  "language": "telugu",
+  "code": "te",
+  "model_revision": "fa3137cc55e4be4bb318a59c1528696bc17db045",
+  "runtime": "onnxruntime-cpu",
+  "threads": 4,
+  "sample_rate": 24000,
+  "load_ms": 722,
+  "baseline_rss_mib": 55.1,
+  "sampled_peak_rss_mib": 217.1,
+  "samples": [
+    {
+      "kind": "female-name",
+      "text": "ముందుగా మీ పూర్తి పేరు రాద్దాం. మీరు ఉపయోగించే గుర్తింపు పత్రంలో పేరు ఎలా ఉందో చూడండి.",
+      "file": "docs/voice-evaluation/samples/te-female-name.wav",
+      "duration_s": 7.02,
+      "synthesis_ms": 5735,
+      "real_time_factor": 0.817,
+      "rms": 0.0254,
+      "peak_amplitude": 0.3443,
+      "bytes": 336972,
+      "sha256": "3ba05e5ea7976417241b45dfdb001eaf8b535633fef9463ff06a36ee27ea3035"
+    },
+    {
+      "kind": "male-name",
+      "text": "ముందుగా మీ పూర్తి పేరు రాద్దాం. మీరు ఉపయోగించే గుర్తింపు పత్రంలో పేరు ఎలా ఉందో చూడండి.",
+      "file": "docs/voice-evaluation/samples/te-male-name.wav",
+      "duration_s": 5.88,
+      "synthesis_ms": 4412,
+      "real_time_factor": 0.751,
+      "rms": 0.0518,
+      "peak_amplitude": 0.2686,
+      "bytes": 282188,
+      "sha256": "86693b98d19688cdbd788b186ff0b6cf1c35d5ec14c748df48c667f8b438a9cf"
+    },
+    {
+      "kind": "female-aadhaar",
+      "text": "ఈ వరుసలో మీకు ఆధార్ సంఖ్య కేటాయించి ఉంటే దాన్ని రాయమంటున్నారు. సంఖ్యను జాగ్రత్తగా చూసి రాయండి.",
+      "file": "docs/voice-evaluation/samples/te-female-aadhaar.wav",
+      "duration_s": 7.95,
+      "synthesis_ms": 688,
+      "real_time_factor": 0.087,
+      "rms": 0.0208,
+      "peak_amplitude": 0.2106,
+      "bytes": 381516,
+      "sha256": "7826e81843e85d493b552fb91c31178859ec8ed65eadb5d43d86acaca48312d2"
+    }
+  ]
+}
