@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_AUDIT_NOT_APP_GUIDE",
+  "audit": "FIVE_FORM_FIELD_AUDIT_2026-12-03.md",
+  "forms": [
+    {
+      "id": "eci-form-6-en-supplied",
+      "file": "test forms/Form_6_Voter ID.pdf",
+      "sha256": "2d89e57e2e530989e628872a19c1334a0d968e081ffb542c55e9336ca714a179",
+      "pages": 2,
+      "catalogStatus": "PARTIAL",
+      "branchQuestions": ["has_aadhaar", "listed_age_proof", "listed_address_proof", "disability_details", "co_resident_registered_voter"],
+      "officeOnly": ["form_number", "acknowledgement_receipt"]
+    },
+    {
+      "id": "eci-form-8-en-supplied",
+      "file": "test forms/Voter ID Correction.pdf",
+      "sha256": "0d13376771469c665a10913e4d27cddd137d1a138078f1be9fd434f6c6be3fc7",
+      "pages": 2,
+      "catalogStatus": "PARTIAL",
+      "branchQuestions": ["purpose_shifting_correction_replacement_pwd", "has_aadhaar", "replacement_reason", "corrected_field_choices"],
+      "officeOnly": ["form_number", "acknowledgement_receipt"]
+    },
+    {
+      "id": "pan-form-93-individual-en-supplied",
+      "file": "test forms/Form-93 New PAN.pdf",
+      "sha256": "3d49eb78ae8c26d1559db40fdb821b3f4c4e04d42caf1a52d68e506e6b85f16b",
+      "pages": 5,
+      "entryPages": [1, 2],
+      "referencePages": [3, 4, 5],
+      "catalogStatus": "UNSUPPORTED",
+      "branchQuestions": ["aadhaar_exemption", "sole_proprietor", "residential_status", "single_parent", "representative_assessee_required", "communication_address"],
+      "unverifiedExternalRules": ["Annexure A-1 proof of identity", "Annexure A-2 proof of address", "Annexure A-3 proof of date of birth"]
+    },
+    {
+      "id": "kerala-ign-old-age-pension-ml-supplied",
+      "file": "test forms/Indira Gandhi National Old Age Pension.pdf",
+      "sha256": "766f5362b14f8857f8bc1d513645dcbb16ee3346f9a63f76ba377865f9990255",
+      "pages": 2,
+      "catalogStatus": "UNSUPPORTED",
+      "requiresMalayalamReview": true,
+      "branchQuestions": ["bank_payment", "age_proof_type", "disability_certificate", "income_certificate", "bpl_status"],
+      "officeOnly": ["application_number", "pension_code", "office_date"]
+    },
+    {
+      "id": "kerala-agricultural-labour-pension-ml-supplied",
+      "file": "test forms/Agricultural Labour Pension form.pdf",
+      "sha256": "c2d1f3cf301ff124668c56402acf33506d253a2cb49004cf82c5589e7674c8df",
+      "pages": 2,
+      "catalogStatus": "UNSUPPORTED",
+      "requiresMalayalamReview": true,
+      "branchQuestions": ["bank_payment", "age_proof_type", "disability_certificate", "income_certificate", "bpl_status", "welfare_fund_registered", "farm_labour_certificate"],
+      "officeOnly": ["application_number", "pension_code", "office_date"]
+    }
+  ]
+}
