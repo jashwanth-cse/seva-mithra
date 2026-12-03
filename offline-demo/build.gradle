@@ -19,4 +19,19 @@ dependencies {
   implementation 'com.google.mlkit:text-recognition:16.0.1'
   implementation 'com.google.ai.edge.litert:litert:1.4.2'
   implementation 'io.github.eix128:sentencepiece4j:1.0.2'
+  implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.23.2'
+  implementation 'com.github.wendykierp:JTransforms:3.1'
 }
+
+tasks.register('verifyBundledVoiceAssets') {
+  doLast {
+    def voiceFiles = ['shared/vocoder.onnx'] + ['en', 'hi', 'ta'].collectMany { lang ->
+      ["${lang}/text_encoder.onnx", "${lang}/flow_decoder.onnx"]
+    }
+    def missing = voiceFiles.findAll { !file("src/main/assets/tts/${it}").isFile() }
+    if (!missing.isEmpty()) throw new GradleException(
+      "Missing bundled voice models: ${missing.join(', ')}. Run python tools/voice_eval/fetch_bundled_voice_assets.py from the repository root."
+    )
+  }
+}
+tasks.named('preBuild') { dependsOn tasks.named('verifyBundledVoiceAssets') }

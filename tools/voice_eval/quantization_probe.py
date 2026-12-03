@@ -13,7 +13,7 @@ from onnxruntime.quantization import QuantType, quantize_dynamic
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / ".model-cache/indic-tiny-tamil"
-TARGET = ROOT / ".model-cache/indic-tiny-tamil-int8"
+TARGET = ROOT / ".model-cache/indic-tiny-tamil-int8-v2"
 TARGET.mkdir(parents=True, exist_ok=True)
 (TARGET / "onnx").mkdir(exist_ok=True)
 for item in ("config.json",):
@@ -59,6 +59,26 @@ for kind, folder in (("original", SOURCE), ("int8_probe", TARGET)):
         outputs[kind] = {"status": f"failed: {type(exc).__name__}: {exc}"}
 
 result = {"graphs": graphs, "outputs": outputs}
+hybrid = ROOT / ".model-cache/indic-tiny-tamil-int8-encoder"
+(hybrid / "onnx").mkdir(parents=True, exist_ok=True)
+shutil.copy2(SOURCE / "config.json", hybrid / "config.json")
+shutil.copy2(SOURCE / "onnx/onnx_manifest.json", hybrid / "onnx/onnx_manifest.json")
+shutil.copy2(TARGET / "onnx/text_encoder.onnx", hybrid / "onnx/text_encoder.onnx")
+for name in ("flow_decoder", "vocoder"):
+    shutil.copy2(SOURCE / "onnx" / f"{name}.onnx", hybrid / "onnx" / f"{name}.onnx")
+try:
+    tts = TinyTTSOnnx.from_pretrained(str(hybrid), threads=4)
+    started = time.perf_counter()
+    audio = tts.synthesize(text, voice="female", seed=0)
+    outputs["int8_encoder_only"] = {
+        "status": "ok",
+        "synthesis_ms": round((time.perf_counter() - started) * 1000),
+        "duration_s": round(len(audio) / tts.sample_rate, 2),
+        "rms": round(float(np.sqrt(np.mean(np.square(audio, dtype=np.float64)))), 4),
+    }
+    tts.save_wav(audio, str(TARGET / "int8_encoder_only.wav"))
+except Exception as exc:
+    outputs["int8_encoder_only"] = {"status": f"failed: {type(exc).__name__}: {exc}"}
 (ROOT / "docs/voice-evaluation/quantization-probe.json").write_text(
     json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
 )

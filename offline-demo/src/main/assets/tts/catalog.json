@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "vocoder": {
+    "bytes": 54150036,
+    "sha256": "44d36238a761750447038895ab194e2378f6f4ba2c2d089a4766fa52810ef353"
+  },
+  "languages": {
+    "en": {
+      "bundled": true,
+      "revision": "bc79a9779ec01a1679e9245cf59296a4630dfcdd",
+      "repo": "sulabhkatiyar/indic-tiny-tts-english",
+      "language_id": 0,
+      "speaker_id": 0,
+      "style_id": 0,
+      "length_scale": 1.0319,
+      "temperature": 0.667,
+      "timesteps": 4,
+      "mel_mean": -0.6874043567306062,
+      "mel_std": 1.8015918237255453,
+      "pause_s": 0.15,
+      "files": {
+        "text_encoder": {
+          "bytes": 17692766,
+          "sha256": "e2e6f4cac08a0b4f8a39e4306df42066930b90fbce27a70453aaa68f91c74873"
+        },
+        "flow_decoder": {
+          "bytes": 19169253,
+          "sha256": "5b6a911751f8dfd8e01feb05ae281c4bfde7cb6df2e90ae7870b3685dc582d05"
+        }
+      }
+    },
+    "hi": {
+      "bundled": true,
+      "revision": "ccd6b151e33eddc3a2d0afc6bdf582d63a83b0b7",
+      "repo": "sulabhkatiyar/indic-tiny-tts-hindi",
+      "language_id": 1,
+      "speaker_id": 2,
+      "style_id": 0,
+      "length_scale": 1.0,
+      "temperature": 0.667,
+      "timesteps": 4,
+      "mel_mean": -1.73840439356988,
+      "mel_std": 2.352135264770519,
+      "pause_s": 0.15,
+      "files": {
+        "text_encoder": {
+          "bytes": 17695838,
+          "sha256": "38df505ea822800d91a13bdc4a670f81ee964e9e0fe24a705590859fe7cfd08f"
+        },
+        "flow_decoder": {
+          "bytes": 19169253,
+          "sha256": "923a0472ec4d4c05c43bfc8ea512f8f762cf447b9f6ce1f01043144e1f6d1252"
+        }
+      }
+    },
+    "ta": {
+      "bundled": true,
+      "revision": "39997481d9297ea3fb0ae2d417fe6b91f17cf1d7",
+      "repo": "sulabhkatiyar/indic-tiny-tts-tamil",
+      "language_id": 7,
+      "speaker_id": 14,
+      "style_id": 0,
+      "length_scale": 0.9596,
+      "temperature": 0.667,
+      "timesteps": 4,
+      "mel_mean": -2.4862446149917647,
+      "mel_std": 2.3162229296031733,
+      "pause_s": 0.15,
+      "files": {
+        "text_encoder": {
+          "bytes": 17687134,
+          "sha256": "913df02b6f584c6725ee74c955d7c55544ae5aab62bf66e3f8eb422612f41b67"
+        },
+        "flow_decoder": {
+          "bytes": 19169253,
+          "sha256": "0cd773b1069dae3a79b9925026a9529a2bb2c4277f219ff76d469a7fcab1eabe"
+        }
+      }
+    },
+    "ml": {
+      "bundled": false,
+      "revision": "9069008871542a03f7a737da99f4bc91af5f76bb",
+      "repo": "sulabhkatiyar/indic-tiny-tts-malayalam",
+      "language_id": 5,
+      "speaker_id": 10,
+      "style_id": 0,
+      "length_scale": 0.9895,
+      "temperature": 0.667,
+      "timesteps": 4,
+      "mel_mean": -1.7664214486373322,
+      "mel_std": 2.3462507692161387,
+      "pause_s": 0.15,
+      "files": {
+        "text_encoder": {
+          "bytes": 17697886,
+          "sha256": "0effe5e255503c531b4fdc53d7f77ce1e8d03055f5d99e1b8db9d98a335b2c75"
+        },
+        "flow_decoder": {
+          "bytes": 19169253,
+          "sha256": "b8bed09b9c34d9dc8495e05a3b85ca1f8ad1fa0c8828cd8d6c0269a4d4b86ae8"
+        }
+      }
+    },
+    "te": {
+      "bundled": false,
+      "revision": "fa3137cc55e4be4bb318a59c1528696bc17db045",
+      "repo": "sulabhkatiyar/indic-tiny-tts-telugu",
+      "language_id": 6,
+      "speaker_id": 12,
+      "style_id": 0,
+      "length_scale": 0.9942,
+      "temperature": 0.667,
+      "timesteps": 4,
+      "mel_mean": -2.425986101096874,
+      "mel_std": 2.3824615950834365,
+      "pause_s": 0.15,
+      "files": {
+        "text_encoder": {
+          "bytes": 17692254,
+          "sha256": "728d9c2529e00d30de480c598369fad24919f83cd0ac44994a64724bbd3e3839"
+        },
+        "flow_decoder": {
+          "bytes": 19169253,
+          "sha256": "a523c39fe6b5df3a8cc76953fce9572ea6b7d3b8677d9232a4d5968fec75c40d"
+        }
+      }
+    },
+    "kn": {
+      "bundled": false,
+      "revision": "c9081b69626e8803236e55bae2012563684944f5",
+      "repo": "sulabhkatiyar/indic-tiny-tts-kannada",
+      "language_id": 8,
+      "speaker_id": 16,
+      "style_id": 0,
+      "length_scale": 1.032,
+      "temperature": 0.667,
+      "timesteps": 4,
+      "mel_mean": -2.159295592194583,
+      "mel_std": 2.2031721771644506,
+      "pause_s": 0.15,
+      "files": {
+        "text_encoder": {
+          "bytes": 17696862,
+          "sha256": "e730135421376088175852c081a6288ee70520fa7a162917cca7a5cd5573c668"
+        },
+        "flow_decoder": {
+          "bytes": 19169253,
+          "sha256": "0d9d29de65f443c07e3f415537651145ed827c440a81bed8ce6c207570fb522c"
+        }
+      }
+    }
+  }
+}

@@ -17,7 +17,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.content.res.ColorStateList;
 import android.text.TextUtils;
 import android.widget.*;
-import android.speech.tts.TextToSpeech;
 import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.text.Text;
 import com.google.mlkit.vision.text.TextRecognition;
@@ -55,13 +54,13 @@ public class MainActivity extends Activity {
   ArrayList<Match> matches=new ArrayList<>();
   final Map<Integer,ArrayList<Match>> pageCache=new HashMap<>();
   int cursor=0;
-  TextToSpeech tts;
+  IndicVoiceEngine voiceEngine;
   JSONObject guide;
   JSONObject guidanceByLanguage;
   JSONObject uiStrings, fieldNames;
   JSONObject officialText;
   String language="en";
-  boolean ttsReady=false;
+  static final boolean ALLOW_DEMO_CAPTURE=true;
   boolean languageReturnToGuide=false;
   boolean homeVisible=false;
   volatile boolean busy=false;
@@ -72,16 +71,17 @@ public class MainActivity extends Activity {
   static class Match { String id,text,guidance; Rect box; double score,ms; }
   @Override public void onCreate(Bundle b) {
     super.onCreate(b);
-    getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+    if(!ALLOW_DEMO_CAPTURE)getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
     getWindow().setStatusBarColor(FOREST);getWindow().setNavigationBarColor(INK);
     root=new LinearLayout(this); root.setOrientation(1);root.setBackgroundColor(CREAM);setContentView(root);
     try{guide=new JSONObject(new String(getAssets().open("guide.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");guidanceByLanguage=new JSONObject(new String(getAssets().open("guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");uiStrings=new JSONObject(new String(getAssets().open("ui_strings.json").readAllBytes(),StandardCharsets.UTF_8));fieldNames=new JSONObject(new String(getAssets().open("field_names.json").readAllBytes(),StandardCharsets.UTF_8));officialText=new JSONObject(new String(getAssets().open("official_field_text.json").readAllBytes(),StandardCharsets.UTF_8));catalog=new FormCatalog(getAssets());}catch(Exception e){android.util.Log.e("SevaMithra","Cannot load guide",e);}
+    try{voiceEngine=new IndicVoiceEngine(this);}catch(Exception e){android.util.Log.e("SevaMithra","Cannot initialize offline voice",e);}
     language=getPreferences(MODE_PRIVATE).getString("language","");
-    if(language.isEmpty())showLanguageScreen();else showHomeScreen();
-    tts=new TextToSpeech(this,code->{ttsReady=code==TextToSpeech.SUCCESS;if(ttsReady)saveVoiceReport();});
+    if(language.isEmpty())showLanguageScreen();else selectLanguage(language);
   }
   void showLanguageScreen(){
     homeVisible=false;
+    if(voiceEngine!=null)voiceEngine.stop();
     root.removeAllViews();root.setPadding(dp(20),dp(24),dp(20),dp(12));
     LinearLayout brandRow=new LinearLayout(this);brandRow.setGravity(Gravity.CENTER_VERTICAL);ImageView mark=new ImageView(this);mark.setImageResource(R.drawable.ic_document);brandRow.addView(mark,new LinearLayout.LayoutParams(dp(40),dp(48)));TextView brand=label("SevaMithra",24,FOREST,true);brand.setPadding(dp(10),0,0,0);brandRow.addView(brand);root.addView(brandRow);
     TextView title=label("Choose your language\nஉங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",25,INK,true);
@@ -90,7 +90,26 @@ public class MainActivity extends Activity {
     ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
     LinearLayout list=new LinearLayout(this);list.setOrientation(1);list.setPadding(0,dp(18),0,0);scroll.addView(list);
     String[][] options={{"en","English"},{"ta","தமிழ்"},{"hi","हिन्दी"},{"ml","മലയാളം"},{"kn","ಕನ್ನಡ"},{"te","తెలుగు"}};
-    for(String[] option:options){Button button=button(option[1]+"  ›",false);LinearLayout.LayoutParams row=new LinearLayout.LayoutParams(-1,dp(64));row.bottomMargin=dp(10);list.addView(button,row);button.setContentDescription(option[1]);button.setOnClickListener(v->{language=option[0];getPreferences(MODE_PRIVATE).edit().putString("language",language).apply();if(languageReturnToGuide&&bitmap!=null&&!matches.isEmpty())showAppScreen();else showHomeScreen();});}
+    for(String[] option:options){boolean ready=option[0].equals("en")||option[0].equals("hi")||option[0].equals("ta")||(voiceEngine!=null&&voiceEngine.isInstalled(option[0]));Button button=button(option[1]+(ready?"  ✓":"  ↓ 35 MB"),false);LinearLayout.LayoutParams row=new LinearLayout.LayoutParams(-1,dp(64));row.bottomMargin=dp(10);list.addView(button,row);button.setContentDescription(option[1]);button.setOnClickListener(v->selectLanguage(option[0]));}
+  }
+  String voiceDownloadPrompt(String code){switch(code){case "ta":return "இந்த மொழியின் குரலை முதலில் ஒருமுறை பதிவிறக்க வேண்டும் (சுமார் 35 MB). தொடரவா?";case "hi":return "इस भाषा की आवाज़ एक बार डाउनलोड करनी होगी (लगभग 35 MB)। जारी रखें?";case "ml":return "ഈ ഭാഷയുടെ ശബ്ദം ഒരിക്കൽ ഡൗൺലോഡ് ചെയ്യണം (ഏകദേശം 35 MB). തുടരണോ?";case "kn":return "ಈ ಭಾಷೆಯ ಧ್ವನಿಯನ್ನು ಒಮ್ಮೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಕು (ಸುಮಾರು 35 MB). ಮುಂದುವರಿಸಬೇಕೆ?";case "te":return "ఈ భాష వాయిస్‌ను ఒక్కసారి డౌన్‌లోడ్ చేయాలి (సుమారు 35 MB). కొనసాగించాలా?";default:return "Download this language's voice once (about 35 MB)?";}}
+  void selectLanguage(String selected){selectLanguage(selected,false);}
+  void selectLanguage(String selected,boolean confirmed){
+    if(voiceEngine==null){new android.app.AlertDialog.Builder(this).setMessage("Offline voice is unavailable. Please reinstall the app.").setPositiveButton("OK",(d,w)->showLanguageScreen()).show();return;}
+    if(!confirmed&&!selected.equals("en")&&!selected.equals("hi")&&!selected.equals("ta")&&!voiceEngine.isInstalled(selected)){
+      new android.app.AlertDialog.Builder(this).setMessage(voiceDownloadPrompt(selected)).setNegativeButton(android.R.string.cancel,null).setPositiveButton(android.R.string.ok,(d,w)->selectLanguage(selected,true)).show();return;
+    }
+    voiceEngine.stop();
+    final boolean backToGuide=languageReturnToGuide&&bitmap!=null&&!matches.isEmpty();
+    root.removeAllViews();root.setPadding(dp(24),dp(24),dp(24),dp(24));
+    TextView title=label("Preparing "+selected+" voice",23,FOREST,true);root.addView(title);
+    ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);bar.setMax(100);LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,dp(14));params.topMargin=dp(24);root.addView(bar,params);
+    TextView detail=label("This happens once. Your documents stay on this phone.",18,INK,false);detail.setPadding(0,dp(18),0,0);root.addView(detail);
+    voiceEngine.prepare(selected,(message,percent)->runOnUiThread(()->{title.setText(message);bar.setProgress(percent);}),
+      (success,error)->runOnUiThread(()->{
+        if(success){voiceEngine.stop();language=selected;getPreferences(MODE_PRIVATE).edit().putString("language",language).apply();if(backToGuide)showAppScreen();else showHomeScreen();}
+        else{showLanguageScreen();new android.app.AlertDialog.Builder(this).setTitle("Voice download needed").setMessage(error+"\nConnect once and choose the language again. Bundled languages work offline.").setPositiveButton("OK",null).show();}
+      }));
   }
   int dp(float n){return (int)(n*getResources().getDisplayMetrics().density+0.5f);}
   GradientDrawable shape(int fill,int stroke){GradientDrawable d=new GradientDrawable();d.setColor(fill);d.setCornerRadius(dp(16));if(stroke!=0)d.setStroke(dp(1),stroke);return d;}
@@ -98,6 +117,7 @@ public class MainActivity extends Activity {
   Button button(String value,boolean primary){Button b=new Button(this);b.setAllCaps(false);b.setText(value);b.setTextSize(16);b.setTypeface(null,Typeface.BOLD);b.setTextColor(primary?Color.WHITE:FOREST);b.setBackground(shape(primary?FOREST:CREAM,primary?0:FOREST));b.setElevation(0);b.setStateListAnimator(null);b.setMinHeight(dp(56));b.setPadding(dp(8),dp(5),dp(8),dp(5));return b;}
   void pickForm(){if(busy)return;Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"image/*","application/pdf"});i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,PICK);}
   String languageName(){switch(language){case "ta":return "தமிழ்";case "hi":return "हिन्दी";case "ml":return "മലയാളം";case "kn":return "ಕನ್ನಡ";case "te":return "తెలుగు";default:return "English";}}
+  String voiceCreditsLabel(){switch(language){case "ta":return "குரல் மாதிரி உரிமங்கள்";case "hi":return "आवाज़ मॉडल के लाइसेंस";case "ml":return "ശബ്ദ മോഡൽ ലൈസൻസുകൾ";case "kn":return "ಧ್ವನಿ ಮಾದರಿ ಪರವಾನಗಿಗಳು";case "te":return "వాయిస్ మోడల్ లైసెన్సులు";default:return "Voice model licences";}}
   void addHeader(boolean back){LinearLayout bar=new LinearLayout(this);bar.setGravity(Gravity.CENTER_VERTICAL);bar.setPadding(dp(18),dp(10),dp(18),dp(8));root.addView(bar);
     if(back){Button backButton=button("‹",false);backButton.setContentDescription(tr("back_home"));bar.addView(backButton,new LinearLayout.LayoutParams(dp(56),dp(56)));backButton.setOnClickListener(v->{if(!busy)showHomeScreen();});}
     ImageView mark=new ImageView(this);mark.setImageResource(R.drawable.ic_document);mark.setContentDescription(null);bar.addView(mark,new LinearLayout.LayoutParams(dp(32),dp(44)));
@@ -106,7 +126,7 @@ public class MainActivity extends Activity {
   }
   void showHomeScreen(){
     homeVisible=true;
-    if(tts!=null)tts.stop();
+    if(voiceEngine!=null)voiceEngine.stop();
     closePdf();if(bitmap!=null&&!bitmap.isRecycled())bitmap.recycle();bitmap=null;matches.clear();pageCache.clear();activeForm=null;pageNumber=0;pageCount=1;
     root.removeAllViews();root.setPadding(0,0,0,0);addHeader(false);
     LinearLayout body=new LinearLayout(this);body.setOrientation(1);body.setGravity(Gravity.CENTER);body.setPadding(dp(22),dp(16),dp(22),dp(22));root.addView(body,new LinearLayout.LayoutParams(-1,0,1));
@@ -114,6 +134,7 @@ public class MainActivity extends Activity {
     TextView title=label(tr("home_title"),24,INK,true);title.setGravity(Gravity.CENTER);title.setPadding(0,dp(22),0,dp(8));body.addView(title);
     TextView hint=label(tr("home_hint"),18,INK,false);hint.setGravity(Gravity.CENTER);body.addView(hint);
     Button add=button(tr("add_form")+"  →",true);android.graphics.drawable.Drawable doc=getDrawable(R.drawable.ic_document).mutate();doc.setTint(Color.WHITE);doc.setBounds(0,0,dp(26),dp(26));add.setCompoundDrawables(doc,null,null,null);add.setCompoundDrawablePadding(dp(8));LinearLayout.LayoutParams action=new LinearLayout.LayoutParams(-1,dp(64));action.topMargin=dp(32);body.addView(add,action);add.setOnClickListener(v->pickForm());
+    TextView credits=label(voiceCreditsLabel(),14,FOREST,false);credits.setGravity(Gravity.CENTER);credits.setPadding(0,dp(16),0,0);body.addView(credits);credits.setOnClickListener(v->new android.app.AlertDialog.Builder(this).setTitle(voiceCreditsLabel()).setMessage("Indic Tiny TTS acoustic models by Sulabh Katiyar — CC BY 4.0. Training data: Rasa by AI4Bharat — CC BY 4.0. Vocos vocoder by Charactr — MIT. ONNX Runtime by Microsoft — MIT. See the model licence files and SevaMithra README for attribution details.").setPositiveButton(tr("close"),null).show());
     TextView offline=label("◉  "+tr("offline_private"),16,FOREST,true);offline.setGravity(Gravity.CENTER);offline.setPadding(dp(12),dp(12),dp(12),dp(12));offline.setBackground(shape(SOFT,0));offline.setMinHeight(dp(72));root.addView(offline,new LinearLayout.LayoutParams(-1,-2));
   }
   void showNoticeScreen(String reason){
@@ -272,26 +293,22 @@ public class MainActivity extends Activity {
     float[][] output=new float[1][768];model.run(input,output);return output[0];
   }
   double cos(float[] a,float[] b){double sum=0,aa=0,bb=0;for(int i=0;i<a.length;i++){sum+=a[i]*b[i];aa+=a[i]*a[i];bb+=b[i]*b[i];}return sum/Math.sqrt(aa*bb);}
-  void showMatch(){if(matches.isEmpty())return;Match m=matches.get(cursor);fieldTitle.setText(name(m.id)+"  ·  "+(cursor+1)+"/"+matches.size());guidanceText.setText(m.guidance);guidanceText.setContentDescription(name(m.id)+". "+m.guidance);pageView.invalidate();setBusy(false);}
+  void showMatch(){if(matches.isEmpty())return;if(voiceEngine!=null)voiceEngine.stop();Match m=matches.get(cursor);fieldTitle.setText(name(m.id)+"  ·  "+(cursor+1)+"/"+matches.size());guidanceText.setText(m.guidance);guidanceText.setContentDescription(name(m.id)+". "+m.guidance);pageView.invalidate();setBusy(false);}
   void showGuidanceSheet(){if(matches.isEmpty())return;Match m=matches.get(cursor);LinearLayout content=new LinearLayout(this);content.setOrientation(1);content.setPadding(dp(24),dp(20),dp(24),dp(20));content.setBackgroundColor(CREAM);TextView heading=label(name(m.id),24,FOREST,true);content.addView(heading);TextView explanation=label(m.guidance,20,INK,false);explanation.setPadding(0,dp(18),0,dp(14));content.addView(explanation);new android.app.AlertDialog.Builder(this).setView(content).setPositiveButton(tr("close"),(d,w)->d.dismiss()).show();}
   void showCaptions(){if(matches.isEmpty())return;Match m=matches.get(cursor);android.app.Dialog dialog=new android.app.Dialog(this);LinearLayout panel=new LinearLayout(this);panel.setOrientation(1);panel.setPadding(28,28,28,32);GradientDrawable background=new GradientDrawable();background.setColor(0xFF18202B);background.setCornerRadii(new float[]{32,32,32,32,0,0,0,0});panel.setBackground(background);TextView heading=new TextView(this);heading.setText(name(m.id));heading.setTextColor(Color.WHITE);heading.setTextSize(22);panel.addView(heading);ScrollView scroll=new ScrollView(this);TextView lines=new TextView(this);lines.setText(m.guidance);lines.setTextColor(0xFFFFF5CC);lines.setTextSize(24);lines.setLineSpacing(12,1);lines.setPadding(0,24,0,24);scroll.addView(lines);panel.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));Button close=new Button(this);close.setText(tr("close"));close.setOnClickListener(v->dialog.dismiss());panel.addView(close);dialog.setContentView(panel);android.view.Window window=dialog.getWindow();if(window!=null){window.setBackgroundDrawableResource(android.R.color.transparent);window.setLayout(-1,(int)(getResources().getDisplayMetrics().heightPixels*0.67));window.setGravity(Gravity.BOTTOM);}dialog.show();window=dialog.getWindow();if(window!=null){window.setLayout(-1,(int)(getResources().getDisplayMetrics().heightPixels*0.67));window.setGravity(Gravity.BOTTOM);}}
   void speak(){
-    if(tts==null||!ttsReady||matches.isEmpty()){message(tr("voice_wait"));return;}
-    android.speech.tts.Voice offline=null;
-    Set<android.speech.tts.Voice> voices=tts.getVoices();
-    if(voices!=null)for(android.speech.tts.Voice voice:voices)
-      if(!voice.isNetworkConnectionRequired()&&voice.getLocale().getLanguage().equals(language)&&!voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)){offline=voice;break;}
-    if(offline==null){message(tr("voice_missing"));return;}
-    tts.setVoice(offline);
-    String text=matches.get(cursor).guidance;
-    tts.speak(text,TextToSpeech.QUEUE_FLUSH,null,"guidance-speak");
-    message("");
+    if(voiceEngine==null||matches.isEmpty()){message(tr("voice_wait"));return;}
+    message(tr("working"));speak.setEnabled(false);
+    String field=matches.get(cursor).id;
+    voiceEngine.speak(language,field,(success,error)->runOnUiThread(()->{
+      speak.setEnabled(true);message(success?"":error);
+      android.util.Log.i("SevaMithraVoice",voiceEngine.metrics()+" language="+language+" field="+field);
+    }));
   }
   void saveError(Throwable e){try{log.put("status","error");log.put("errorType",e.getClass().getSimpleName());saveLog();}catch(Exception ignored){}}
-  void saveVoiceReport(){try{JSONObject report=new JSONObject();Set<android.speech.tts.Voice> voices=tts.getVoices();for(String lang:new String[]{"en","ta","hi","ml","kn","te"}){JSONArray installed=new JSONArray();if(voices!=null)for(android.speech.tts.Voice voice:voices)if(voice.getLocale().getLanguage().equals(lang)&&!voice.isNetworkConnectionRequired()&&!voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))installed.put(voice.getName());report.put(lang,installed);}try(FileOutputStream f=openFileOutput("offline-voices.json",MODE_PRIVATE)){f.write(report.toString(2).getBytes(StandardCharsets.UTF_8));}}catch(Exception ignored){}}
   void saveLog(){try(FileOutputStream f=openFileOutput("offline-run.json",MODE_PRIVATE)){f.write(log.toString(2).getBytes(StandardCharsets.UTF_8));}catch(Exception ignored){}}
   @Override public void onBackPressed(){if(busy)return;if(!homeVisible&&!language.isEmpty())showHomeScreen();else super.onBackPressed();}
-  @Override protected void onDestroy(){closePdf();if(tts!=null){tts.stop();tts.shutdown();}super.onDestroy();}
+  @Override protected void onDestroy(){closePdf();if(voiceEngine!=null)voiceEngine.release();super.onDestroy();}
   class PageView extends View {
     Paint paint=new Paint(3);ScaleGestureDetector detector;float zoom=1,panX=0,panY=0,lastX,lastY;
     PageView(){super(MainActivity.this);detector=new ScaleGestureDetector(MainActivity.this,new ScaleGestureDetector.SimpleOnScaleGestureListener(){@Override public boolean onScale(ScaleGestureDetector d){zoom=Math.max(1,Math.min(5,zoom*d.getScaleFactor()));invalidate();return true;}});}

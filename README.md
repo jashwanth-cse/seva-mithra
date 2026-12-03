@@ -16,7 +16,7 @@
 
 Government forms can be difficult when a field is unfamiliar, the user prefers another language, or the right supporting document is unclear. SevaMithra is designed to guide the person through a form one field at a time. It highlights the printed field, explains what it asks in simple language, and speaks the guidance aloud. Its intended document workflow reads a person's supporting documents **on their phone**, proposes answers with visible source evidence, and lets the person review a filled-form preview.
 
-> **Current state:** This repository contains a working PAN Form 49A *prototype*, not a finished identity-document product. The app currently matches 17 selected printed fields. Supporting-document extraction, filled preview, and the full security controls in the architecture are still to be implemented and validated. See the [project context](docs/PROJECT_CONTEXT.md) for exact decisions and status.
+> **Current state:** This repository contains an Android form-guidance prototype, not a finished identity-document product. The active catalog supports selected fields on official ECI Form 6, ECI Form 8, and UIDAI Form 1. The legacy PAN Form 49A is deliberately flagged as unsupported until its guide is reviewed. Supporting-document extraction, filled preview, and the full security controls in the architecture are still to be implemented and validated. See the [project context](docs/PROJECT_CONTEXT.md) for exact decisions and status.
 
 ## Product flow
 
@@ -40,7 +40,7 @@ The guide, rather than an AI-generated answer, is the authority for field meanin
 
 [Open the editable SVG diagram](docs/SEVAMITHRA_ARCHITECTURE.svg) · [Read the security and product decisions](docs/PROJECT_CONTEXT.md)
 
-The target design keeps citizen forms, document images, OCR text, extracted values, and filled previews on the phone. It uses private capture and storage, Android process isolation, encrypted retention when needed, backup exclusions, protected screens, and explicit deletion. `FLAG_SECURE` is intended across the app to block ordinary screenshots and recordings. These controls reduce exposure on an uncompromised Android device; they cannot defeat a rooted operating system, privileged capture, or an external camera. The current APK has **no Internet permission**, but the full target security design has not yet been implemented.
+The target design keeps citizen forms, document images, OCR text, extracted values, and filled previews on the phone. Voice models alone may be downloaded on first selection; the app never uploads a document or OCR result. The current APK requests `INTERNET` for these optional model downloads. Demo capture is enabled so screenshots and video can be recorded; restore screen protection before handling real identity documents. These controls reduce exposure on an uncompromised Android device; they cannot defeat a rooted operating system, privileged capture, or an external camera. The full security design has not yet been implemented.
 
 ## Technology and implementation status
 
@@ -51,14 +51,14 @@ The target design keeps citizen forms, document images, OCR text, extracted valu
 | Text recognition | Bundled ML Kit **Latin** OCR; text plus bounding boxes | Validate other scripts and document types on target devices |
 | Field matching | EmbeddingGemma 300M TFLite through LiteRT, with PAN-specific phrase rules | Calibrated matching against reviewed, versioned form guides |
 | Guidance | Draft text in Tamil, Hindi, Malayalam, English, Kannada, and Telugu | Form-expert and native-speaker reviewed scripts |
-| Speech | Android's installed offline TTS voice | Verify offline voice availability in each language and never speak extracted ID values through an external engine |
+| Speech | Indic Tiny TTS ONNX voices with a shared vocoder; English, Hindi, and Tamil bundled, three more installed on first selection | Review pronunciation and timing on 4 GB phones; speak only reviewed guidance, never extracted ID values |
 | Private documents | No identity-document retention feature yet | Encrypted app-private retention, user review, deletion, and security tests |
 
-The prototype has been tested in flight mode with clean rendered PAN sample pages. The tested Vivo had offline English, Tamil, and Hindi TTS voices; offline Malayalam, Kannada, and Telugu voices were not available on that device. Real camera photos, the complete six-language voice experience, and peak memory on a physical 4 GB phone remain validation work. [Read the test reports](docs/testing/).
+The current voice integration was tested on a Vivo T3 5G with all six language packs installed in app-private storage. The first-audio and storage measurements are in the [voice integration report](docs/testing/VOICE_INTEGRATION_REPORT.md). App text remains draft guidance requiring expert and native-speaker review. Real camera photos and full privacy release tests remain validation work.
 
 ## Build and run the prototype
 
-You need Android Studio, Android SDK 34, JDK 17, and an `arm64-v8a` Android device or emulator. The included Gradle wrapper uses Gradle 8.9. Dependencies resolve from Google's Maven repository and Maven Central during the build; the installed app itself does not request Internet access.
+You need Android Studio, Android SDK 34, JDK 17, Python 3, and an `arm64-v8a` Android device or emulator. The included Gradle wrapper uses Gradle 8.9. Dependencies resolve from Google's Maven repository and Maven Central during the build. The installed app uses network access only to download optional voice models chosen by the user; forms and OCR text remain local.
 
 Model weights are **not committed**. Obtain the EmbeddingGemma 300M sequence-256 mixed-precision TFLite model and its matching SentencePiece tokenizer from the publisher under its terms, then place them at:
 
@@ -70,17 +70,20 @@ offline-demo/src/main/assets/sentencepiece.model
 From the repository root, run:
 
 ```powershell
+python .\tools\voice_eval\fetch_bundled_voice_assets.py
 Set-Location .\offline-demo
 .\gradlew.bat assembleDebug
 adb install -r .\build\outputs\apk\debug\sevamithra-offline-demo-debug.apk
 ```
 
-The debug APK is for evaluation. A signed release build, real-photo testing, and the security checks below are required before asking people to use real identity documents. Offline TTS voice data belongs to the installed Android speech engine; the app cannot bundle those Google voice packs through the TTS API.
+The voice-fetch script verifies pinned SHA-256 hashes; model weights are gitignored. The debug APK is for evaluation. The three optional voice packs download from pinned Hugging Face revisions when selected, are verified, and are stored in app-private files. After installation, those packs work offline. A signed release build, real-photo testing, and the security checks below are required before asking people to use real identity documents.
+
+**Voice attribution:** Indic Tiny TTS acoustic models by Sulabh Katiyar are [CC BY 4.0](https://huggingface.co/sulabhkatiyar/indic-tiny-tts-tamil/blob/main/LICENSE.md); Rasa training data is by AI4Bharat (CC BY 4.0); the shared Vocos vocoder by Charactr is MIT licensed. ONNX Runtime is MIT licensed. The app also displays these credits.
 
 ## Privacy and release gates
 
 - Keep personal documents and OCR output out of Git, logs, analytics, crash reports, clipboard, and shared storage.
-- Complete private CameraX capture, encrypted app-specific storage, backup and transfer exclusions, app-wide screen protection, overlay defense, and explicit deletion.
+- Complete private CameraX capture, encrypted app-specific storage, backup and transfer exclusions, app-wide screen protection for sensitive release builds, overlay defense, and explicit deletion. The current demo build intentionally permits capture.
 - Ship a signed nondebuggable build; load only trusted app code and model files. Test hostile files, cross-app access, screenshots, recording, casting, and backup behavior.
 - Have form experts review accepted-document rules and field mappings. Test unknown revisions and reject uncertain matches.
 - Test repeated processing, peak RAM, camera-photo quality, and offline TTS on physical 4 GB devices.
@@ -89,7 +92,7 @@ The debug APK is for evaluation. A signed release build, real-photo testing, and
 
 | Path | Contents |
 | --- | --- |
-| [`offline-demo/`](offline-demo/) | Android prototype (Java, ML Kit, LiteRT, Android TTS) |
+| [`offline-demo/`](offline-demo/) | Android prototype (Java, ML Kit, LiteRT, Indic Tiny TTS ONNX) |
 | [`embeddinggemma-test/`](embeddinggemma-test/) | Independent matching experiment and phone runner |
 | [`florence-eval/`](florence-eval/) | Earlier Florence-2 and OCR evaluation |
 | [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md) | Product scope, decisions, risk, security architecture |

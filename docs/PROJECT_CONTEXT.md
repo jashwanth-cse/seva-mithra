@@ -1,6 +1,6 @@
 # SevaMithra — current project context
 
-Updated **30 November 2026**. This is the current handoff for product, design, engineering, and pitch work. The [earlier plan](archive/PROJECT_CONTEXT_2026-11-27.md) is archived because its cloud dummy-document catalog and Verba speech decision have been superseded. In this file, **Decided** means agreed product behavior, **Built and tested** means observed in the Android prototype, and **Tentative / needs validation** means planned but unproven.
+Updated **3 December 2026**. This is the current handoff for product, design, engineering, and pitch work. The [earlier plan](archive/PROJECT_CONTEXT_2026-11-27.md) is archived because its cloud dummy-document catalog and Verba speech decision have been superseded. In this file, **Decided** means agreed product behavior, **Built and tested** means observed in the Android prototype, and **Tentative / needs validation** means planned but unproven.
 
 ## 1. One-line summary and elevator pitch
 
@@ -31,9 +31,9 @@ Updated **30 November 2026**. This is the current handoff for product, design, e
 
 ### Existing prototype
 
-- **Built and tested** — Native Android **Java** app with image picker and bundled blank PAN Form 49A sample pages. Bundled ML Kit **Latin** OCR returns local text and bounding boxes. EmbeddingGemma through LiteRT matches selected OCR lines to 17 PAN guide field IDs. A yellow highlight marks the current printed label. Controls and field names are localized, while longer guidance opens in a captions panel.
-- **Built and tested** — Android Google TTS speaks through an installed offline voice. The tested Vivo had offline English, Tamil, and Hindi voices; Malayalam, Kannada, and Telugu offline voices were absent. The six-language text guidance is bundled but still a **draft requiring review**.
-- **Built and tested** — The APK has no internet permission. Clean rendered PAN pages worked in flight mode. One Mother's Name line was misclassified by the model and corrected by an explicit form rule. Three repeat analyses completed after an out-of-memory fix; no physical 4 GB phone test has passed yet. See the [stability report](testing/LOCALIZATION_AND_STABILITY_REPORT.md).
+- **Built and tested** — Native Android **Java** app with image/PDF picker. Bundled ML Kit **Latin** OCR returns local text and bounding boxes. EmbeddingGemma through LiteRT matches printed lines to supported form guide field IDs. A yellow highlight marks the current printed label. Controls and field names are localized, while longer guidance opens in a captions panel. The bundled blank PAN pages remain historical test assets, not an actively supported form.
+- **Built and tested** — Indic Tiny TTS ONNX speech now works on the tested Vivo for all six guidance languages. English, Hindi, and Tamil models are bundled; Malayalam, Kannada, and Telugu are downloaded on first selection into app-private storage. A single vocoder is shared. The six-language text guidance remains a **draft requiring review**. See the [voice integration report](testing/VOICE_INTEGRATION_REPORT.md).
+- **Built and tested** — The APK has Internet permission solely for optional first-use model downloads; speech inference and form guidance run locally after provisioning. The active catalog supports ECI Form 6, ECI Form 8, and UIDAI Form 1; legacy PAN Form 49A is explicitly unsupported pending review. Earlier PAN tests remain historical prototype results. See the [stability report](testing/LOCALIZATION_AND_STABILITY_REPORT.md).
 
 ### Next supported-form workflow
 
@@ -87,11 +87,11 @@ The [full layered architecture diagram](SEVAMITHRA_ARCHITECTURE.svg) shows the c
 | Android UI | **Decided:** native Android. **Built:** Java prototype. **Tentative:** Kotlin/Jetpack Compose migration. | Preserve the tested workflow while planning a product architecture. Current APK is arm64-v8a only. |
 | Form intake | **Built:** local image picker and sample pages. **Tentative:** CameraX, PDF rendering, and document picker. | Bound photo and page size to protect memory. |
 | OCR | **Built:** bundled ML Kit Latin OCR, offline. **Tentative:** regional-script OCR. | Six-language UI does not imply six-script OCR support. |
-| Matching | **Built:** EmbeddingGemma 300M sequence-256 mixed-precision TFLite via LiteRT, plus PAN-specific phrase rules. | It outputs numeric embeddings, not conversational explanations. Add confidence calibration and no-match behavior. |
-| Form guide | **Built:** local 17-field PAN guide and draft text. **Tentative:** reviewed, versioned document rules and field mappings. | Required-document lists must come from approved local data. Bundle guides with app releases if full offline installation is required. |
+| Matching | **Built:** EmbeddingGemma 300M sequence-256 mixed-precision TFLite via LiteRT, plus form-specific phrase rules. | It outputs numeric embeddings, not conversational explanations. Add confidence calibration and no-match behavior. |
+| Form guide | **Built:** local guides for ECI Form 6, ECI Form 8, and UIDAI Form 1, with draft multilingual guidance. **Tentative:** expert-reviewed, versioned document rules and field mappings. | Required-document lists must come from approved local data. Legacy PAN guidance remains archived test data, not active support. |
 | Document extraction | **Tentative / needs validation:** on-device OCR, document-type checks, value parsing, and user confirmation. | Link each proposal to a visible source region. |
 | Filled preview | **Tentative / needs validation:** local overlay or PDF renderer with verified field geometry. | Keep values editable; leave uncertain fields blank. |
-| Speech | **Decided and built:** installed offline Android Google TTS voices plus captions. | Verba was dropped because its available form is hosted. Google voice packs belong to the device TTS engine and cannot be bundled via the TTS API. |
+| Speech | **Decided and built:** Indic Tiny TTS ONNX models through ONNX Runtime Android, with captions. | Three languages bundled, three optional model downloads, one shared vocoder, app-private storage, and local synthesis. Verba and device-dependent Google TTS were dropped. |
 | Sensitive storage | **Decided architecture; not yet built:** app-private credential-protected storage, AES-GCM encryption with a non-exportable Android Keystore key, explicit deletion, backup exclusion, and minimal retention. | New document intake must pass the security gates in Section 8a before release. |
 
 
@@ -105,7 +105,7 @@ flowchart LR
         M --> P["Proposed field values"]
         P --> V["User review and filled preview"]
         M --> H["Highlights and captions"]
-        H --> T["Installed offline voice"]
+        H --> T["Indic Tiny TTS local voice"]
     end
 ```
 
@@ -118,12 +118,12 @@ flowchart LR
 3. **Process locally and briefly.** Keep raw images, OCR text, and candidate values in memory only as long as needed. Bundled OCR and matching must not call a cloud service. Android isolates the app process and its RAM from ordinary apps through per-app UID and SELinux boundaries; do not expose sensitive buffers through IPC, logs, debug interfaces, or untrusted native libraries. Never put citizen data in Logcat, analytics, crash reports, notifications, clipboard, or third-party SDKs. Close streams and remove abandoned temporary files after success, error, and restart. Clearing Java/Kotlin references reduces retention but cannot guarantee every RAM copy is overwritten.
 4. **Encrypt retained data.** If users choose to keep documents, store encrypted files only in Android's internal, credential-protected app-specific storage. Use AES-GCM with unique nonces and a non-exportable Android Keystore key through a reviewed implementation. Use hardware-backed keys when available, with a tested fallback for low-cost phones without StrongBox. Require biometric or device credential to reopen saved documents. Lost or invalidated keys may require re-import.
 5. **Keep backups out.** Exclude documents, previews, extracted values, and encryption metadata from cloud backup and device-to-device transfer using current `dataExtractionRules` and older-version backup rules; do not rely on `allowBackup="false"` alone. Verify the behavior on the target Vivo and another phone.
-6. **Protect display and actions.** Set `FLAG_SECURE` for every app window from launch, including document and filled-preview screens, to block ordinary screenshots, screen recordings, recent-app previews, and non-secure displays. On Android 12+, hide third-party overlays; reject obscured touches on sensitive controls. Keep internal app components unexported and do not expose a document provider, share action, or clipboard copy by default. Preserve necessary accessibility features while limiting exposure of full identity numbers. These controls cannot stop a rooted OS, privileged capture, or a camera pointed at the screen.
-7. **Constrain speech and deletion.** Android's installed TTS is a separate engine service. Speak generic reviewed instructions, never extracted PAN/Aadhaar numbers or other personal values through it. Provide an explicit Delete documents action; clear in-memory references and temporary files when a session ends. For retained encrypted data, destroying its key is more reliable than assuming physical flash erasure.
+6. **Protect display and actions.** Set `FLAG_SECURE` for sensitive release builds, including document and filled-preview screens, to block ordinary screenshots, screen recordings, recent-app previews, and non-secure displays. The current demo build deliberately enables screenshots and recording; use blank test forms only. On Android 12+, hide third-party overlays; reject obscured touches on sensitive controls. Keep internal app components unexported and do not expose a document provider, share action, or clipboard copy by default. Preserve necessary accessibility features while limiting exposure of full identity numbers. These controls cannot stop a rooted OS, privileged capture, or a camera pointed at the screen.
+7. **Constrain speech and deletion.** Indic Tiny TTS runs locally inside the app, using app-private model files. Speak only guide instructions, never extracted PAN/Aadhaar numbers or other personal values. Current guide wording is still a draft and needs human review. Provide an explicit Delete documents action; clear in-memory references and temporary files when a session ends. For retained encrypted data, destroying its key is more reliable than assuming physical flash erasure.
 8. **Harden code and model loading.** Ship a signed, nondebuggable release; bundle executable code and model assets with the app or verify any locally installed model package cryptographically before loading. Never load scripts, native libraries, or models from shared or world-writable locations. Validate imported files and use maintained decoding/OCR libraries so malformed input cannot become a code-execution path. Audit dependencies, JNI/native code, and exported components. No app-level design can guarantee secrecy after OS compromise or a vulnerability that executes code inside our process.
-9. **Verify the release build.** Keep `INTERNET` permission absent, inspect the merged release manifest and dependencies, and test the full flow in flight mode. Test with synthetic documents for cross-app file and RAM access, screenshots, screen recording, casting, overlays, backup and transfer, Logcat leaks, malformed input, crashes, and deletion.
+9. **Verify the release build.** The app now requests `INTERNET` only to install optional first-use voice packs; check that network calls carry no form, OCR, or identity data. Inspect the merged release manifest and dependencies, and test the full flow offline after voice provisioning. Test with synthetic documents for cross-app file and RAM access, screenshots, screen recording, casting, overlays, backup and transfer, Logcat leaks, malformed input, crashes, and deletion.
 
-**Current prototype gap:** The APK has no Internet permission and uses local OCR, but private CameraX capture, encrypted retained-document storage, backup exclusions, app-wide `FLAG_SECURE`, overlay defenses, and release runtime-hardening checks are not yet implemented. Do not ask people to store real identity documents until these controls are built and tested.
+**Current prototype gap:** The app uses local OCR and speech but can download voice models. Private CameraX capture, encrypted retained-document storage, backup exclusions, release screen protection, overlay defenses, and runtime-hardening checks are not yet implemented. Do not ask people to store real identity documents until these controls are built and tested.
 
 **Primary Android references:** [app sandbox](https://source.android.com/docs/security/app-sandbox), [app-specific storage](https://developer.android.com/training/data-storage), [CameraX image capture](https://developer.android.com/media/camera/camerax/take-photo), [Android Keystore](https://developer.android.com/privacy-and-security/keystore), [Auto Backup and transfer](https://developer.android.com/identity/data/autobackup), [secure sensitive activities](https://developer.android.com/security/fraud-prevention/activities), [tapjacking](https://developer.android.com/privacy-and-security/risks/tapjacking), [dynamic code loading](https://developer.android.com/privacy-and-security/risks/dynamic-code-loading), [debuggable releases](https://developer.android.com/privacy-and-security/risks/android-debuggable), and [TTS service](https://developer.android.com/reference/android/speech/tts/TextToSpeechService).
 
@@ -153,10 +153,10 @@ flowchart LR
 
 - **Decided** — Incorrect accepted-document rules or field placement can harm users. Use versioned human review, source attribution, confidence checks, blank-on-uncertainty behavior, and final user approval.
 - **Tentative / needs validation** — Glare, blur, regional scripts, document variants, and damaged cards can break OCR. Test consented or fictional examples; never place real identity data in Git.
-- **Decided mitigation; validation pending** — Backups, screenshots, overlays, temporary files, logs, a separate TTS engine, imported originals, or a compromised phone can expose data. Apply the locked controls in Section 8a and test them before release. No app can promise protection against a compromised OS.
+- **Decided mitigation; validation pending** — Backups, screenshots, overlays, temporary files, logs, imported originals, or a compromised phone can expose data. Apply the locked controls in Section 8a and test them before release. The current demo build intentionally allows screenshots. No app can promise protection against a compromised OS.
 - **Built and observed** — The prototype had Java-heap out-of-memory crashes. Reuse and bounded input improved stability on the Vivo, but do not prove 4 GB performance.
-- **Tentative / needs validation** — The tested Vivo lacked offline Malayalam, Kannada, and Telugu Google voices. Voice availability must be checked per device.
-- **Tentative / needs validation** — The prototype's PAN-specific filter cannot safely fill arbitrary forms.
+- **Built and tested; further validation needed** — All six Indic Tiny TTS voices played on the tested Vivo. Native-speaker listening, repeated load/stop tests, and more 4 GB phones are still needed.
+- **Tentative / needs validation** — The current supported-form catalog cannot safely fill arbitrary or outdated forms.
 
 ## 13. Decisions log
 
@@ -166,7 +166,7 @@ flowchart LR
 | **Decided** | Use user-provided supporting documents for proposals. | The dummy-document cloud/CDN catalog was dropped. |
 | **Decided** | Use reviewed local rules for document requirements. | A model must not invent accepted-document lists. |
 | **Decided** | EmbeddingGemma matches known fields only. | It cannot be persona-prompted to generate guidance text. |
-| **Decided** | Use installed offline Google TTS and captions. | Hosted Verba is not a standalone offline Android voice engine. |
+| **Decided** | Use Indic Tiny TTS ONNX voices and captions, with first-use installation for three languages. | Hosted Verba is not a standalone offline Android voice engine; Google TTS voice availability varied by device. |
 | **Decided** | Show a filled preview for human review. | Silent autofill and submission are not accepted. |
 | **Decided** | Protect the full document life cycle with private capture, encrypted app storage when retained, backup exclusion, guarded display, minimal retention, and explicit deletion. | A hidden folder or missing Internet permission alone does not secure data from every leak path. |
 | **Tentative / needs validation** | Keep the Java prototype while evaluating a Kotlin/Compose migration. | Kotlin/Compose was selected earlier; the current working app is Java. |
@@ -177,7 +177,7 @@ flowchart LR
 - **Tentative / needs validation** — Which user documents are recognized first? How are missing, conflicting, and low-confidence values handled?
 - **Tentative / needs validation** — Does “filled document” mean a preview overlay on a photo, a local editable PDF, or an answer sheet? The current requirement is a reviewable filled preview; export is undecided.
 - **Tentative / needs validation** — How long are identity documents retained? Should the default be delete-on-exit or opt-in encrypted resume? Backup exclusion and protected document screens are decided; implementation and device tests remain.
-- **Tentative / needs validation** — Which OCR and offline voice packages work on the target 4 GB devices for all six languages?
+- **Tentative / needs validation** — How do six-language TTS quality, peak memory, and battery use compare across several 4 GB Android devices and varied guidance text?
 - **Tentative / needs validation** — If pursuing a specific hackathon track, check its current rules separately. Do not imply the offline product meets any cloud/hybrid requirement without a tested, privacy-safe feature.
 
 ## 15. Glossary
@@ -190,7 +190,7 @@ flowchart LR
 | **Supporting document** | A user-provided identity or other document that may contain a form answer. |
 | **Field proposal** | A possible answer shown with its source for confirmation. |
 | **Filled preview** | A local rendering of proposed answers on the application for checking and copying. |
-| **TTS** | Text-to-speech through a voice installed in Android's speech engine. |
+| **TTS** | Text-to-speech synthesized locally with Indic Tiny TTS ONNX models inside the app. |
 | **App-private storage** | Android storage isolated from ordinary other apps; retained citizen data is also encrypted. |
 | **Android Keystore** | Android facility for using non-exportable encryption keys, with hardware protection when supported. |
 
