@@ -74,7 +74,7 @@ public class MainActivity extends Activity {
     if(!ALLOW_DEMO_CAPTURE)getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
     getWindow().setStatusBarColor(FOREST);getWindow().setNavigationBarColor(INK);
     root=new LinearLayout(this); root.setOrientation(1);root.setBackgroundColor(CREAM);setContentView(root);
-    try{guide=new JSONObject(new String(getAssets().open("guide.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");guidanceByLanguage=new JSONObject(new String(getAssets().open("guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");uiStrings=new JSONObject(new String(getAssets().open("ui_strings.json").readAllBytes(),StandardCharsets.UTF_8));fieldNames=new JSONObject(new String(getAssets().open("field_names.json").readAllBytes(),StandardCharsets.UTF_8));officialText=new JSONObject(new String(getAssets().open("official_field_text.json").readAllBytes(),StandardCharsets.UTF_8));catalog=new FormCatalog(getAssets());}catch(Exception e){android.util.Log.e("SevaMithra","Cannot load guide",e);}
+    try{guide=new JSONObject(new String(getAssets().open("guide.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");guidanceByLanguage=new JSONObject(new String(getAssets().open("active_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");uiStrings=new JSONObject(new String(getAssets().open("ui_strings.json").readAllBytes(),StandardCharsets.UTF_8));fieldNames=new JSONObject(new String(getAssets().open("field_names.json").readAllBytes(),StandardCharsets.UTF_8));officialText=new JSONObject(new String(getAssets().open("official_field_text.json").readAllBytes(),StandardCharsets.UTF_8));catalog=new FormCatalog(getAssets());}catch(Exception e){android.util.Log.e("SevaMithra","Cannot load guide",e);}
     try{voiceEngine=new IndicVoiceEngine(this);}catch(Exception e){android.util.Log.e("SevaMithra","Cannot initialize offline voice",e);}
     language=getPreferences(MODE_PRIVATE).getString("language","");
     if(language.isEmpty())showLanguageScreen();else selectLanguage(language);
@@ -157,8 +157,9 @@ public class MainActivity extends Activity {
   }
   String tr(String key){try{return uiStrings.getJSONObject(language).getString(key);}catch(Exception e){return key;}}
   String name(String id){try{return fieldNames.getJSONObject(id).getString(language);}catch(Exception ignored){}try{String type=officialText.getJSONObject("fields").getJSONObject(id).getString("type");return officialText.getJSONObject("types").getJSONObject(type).getString(language);}catch(Exception e){return id.replace('_',' ');}}
-  String guidance(String id){try{return guidanceByLanguage.getJSONObject(id).getString(language);}catch(Exception ignored){}try{JSONObject field=officialText.getJSONObject("fields").getJSONObject(id);if(language.equals("en"))return field.getString("en");}catch(Exception ignored){}return genericGuidance(id);}
-  String genericGuidance(String id){String label=name(id);switch(language){case "ta":return "இது "+label+" பற்றிய பகுதி. படிவத்தில் உள்ள குறிப்பைப் பார்த்து சரியான தகவலை எழுதுங்கள். உறுதி இல்லையெனில் காலியாக வையுங்கள்.";case "hi":return "यह "+label+" वाला भाग है। फ़ॉर्म का निर्देश पढ़कर सही जानकारी भरें। निश्चित न हों तो खाली छोड़ दें।";case "ml":return "ഇത് "+label+" സംബന്ധിച്ച ഭാഗമാണ്. ഫോമിലെ നിർദ്ദേശം വായിച്ച് ശരിയായ വിവരം എഴുതൂ. ഉറപ്പില്ലെങ്കിൽ ഒഴിവാക്കൂ.";case "kn":return "ಇದು "+label+" ಭಾಗ. ಫಾರ್ಮಿನ ಸೂಚನೆ ಓದಿ ಸರಿಯಾದ ಮಾಹಿತಿ ಬರೆಯಿರಿ. ಖಚಿತವಿಲ್ಲದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ.";case "te":return "ఇది "+label+" భాగం. ఫారమ్ సూచన చదివి సరైన సమాచారం రాయండి. ఖచ్చితంగా తెలియకపోతే ఖాళీగా ఉంచండి.";default:return "This is the "+label+" field. Follow the printed instruction and enter the matching information. If you are unsure, leave it blank and check the official form guide.";}}
+  String guidance(String id){try{if(language.equals("en"))return officialText.getJSONObject("fields").getJSONObject(id).getString("en");return guidanceByLanguage.getJSONObject(id).getString(language);}catch(Exception ignored){}return guidanceUnavailable();}
+  String guidanceUnavailable(){switch(language){case "ta":return "இந்தப் பகுதிக்கான வழிகாட்டுதல் இன்னும் சரிபார்க்கப்படவில்லை. ஊகித்து நிரப்ப வேண்டாம்.";case "hi":return "इस हिस्से की मदद अभी जाँची नहीं गई है। अनुमान से न भरें।";case "ml":return "ഈ ഭാഗത്തിനുള്ള മാർഗനിർദേശം ഇനിയും പരിശോധിച്ചിട്ടില്ല. ഊഹിച്ച് പൂരിപ്പിക്കരുത്.";case "kn":return "ಈ ಭಾಗದ ಮಾರ್ಗದರ್ಶನ ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ. ಊಹಿಸಿ ತುಂಬಬೇಡಿ.";case "te":return "ఈ భాగానికి మార్గదర్శకం ఇంకా పరిశీలించలేదు. ఊహించి నింపవద్దు.";default:return "Guidance for this field has not been reviewed. Please do not guess.";}}
+  String voiceRetryMessage(){switch(language){case "ta":return "குரல் நடுவில் நின்றுவிட்டது. மீண்டும் கேளுங்கள்.";case "hi":return "आवाज़ बीच में रुक गई। फिर से सुनें।";case "ml":return "ശബ്ദം ഇടയിൽ നിന്നു. വീണ്ടും കേൾക്കൂ.";case "kn":return "ಧ್ವನಿ ಮಧ್ಯದಲ್ಲಿ ನಿಂತಿತು. ಮತ್ತೆ ಕೇಳಿ.";case "te":return "వాయిస్ మధ్యలో ఆగింది. మళ్లీ వినండి.";default:return "The voice stopped early. Tap Listen to try again.";}}
   void message(String text){if(status!=null)status.setText(text);}
   void setBusy(boolean value){busy=value;if(progress!=null)progress.setVisibility(value?View.VISIBLE:View.GONE);if(next!=null)next.setEnabled(!value&&!matches.isEmpty());if(previous!=null)previous.setEnabled(!value&&(cursor>0||pageNumber>0));if(speak!=null)speak.setEnabled(!value&&!matches.isEmpty());if(captions!=null)captions.setEnabled(!value&&!matches.isEmpty());if(pagePrevious!=null){pagePrevious.setVisibility(pageCount>1?View.VISIBLE:View.GONE);pagePrevious.setEnabled(!value&&pageNumber>0);}if(pageNext!=null){pageNext.setVisibility(pageCount>1?View.VISIBLE:View.GONE);pageNext.setEnabled(!value&&pageNumber+1<pageCount);}}
   void showAppScreen(){
@@ -300,9 +301,10 @@ public class MainActivity extends Activity {
     if(voiceEngine==null||matches.isEmpty()){message(tr("voice_wait"));return;}
     message(tr("working"));speak.setEnabled(false);
     String field=matches.get(cursor).id;
-    voiceEngine.speak(language,field,(success,error)->runOnUiThread(()->{
-      speak.setEnabled(true);message(success?"":error);
-      android.util.Log.i("SevaMithraVoice",voiceEngine.metrics()+" language="+language+" field="+field);
+    voiceEngine.speak(language,field,matches.get(cursor).guidance,(success,error)->runOnUiThread(()->{
+      speak.setEnabled(true);message(success?"":voiceRetryMessage());
+      if(success)android.util.Log.i("SevaMithraVoice",voiceEngine.metrics()+" language="+language+" field="+field);
+      else android.util.Log.e("SevaMithraVoice","Playback failed: "+error);
     }));
   }
   void saveError(Throwable e){try{log.put("status","error");log.put("errorType",e.getClass().getSimpleName());saveLog();}catch(Exception ignored){}}

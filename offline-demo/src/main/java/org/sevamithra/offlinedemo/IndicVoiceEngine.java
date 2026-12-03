@@ -32,6 +32,7 @@ final class IndicVoiceEngine {
   interface Progress { void update(String message, int percent); }
   interface Result { void done(boolean success, String message); }
   private static final int SAMPLE_RATE=24000, FFT=1024, HOP=256;
+  private static final int OUTPUT_TAIL_MS=700;
   private final Context context;
   private final JSONObject catalog, tokens;
   private final ExecutorService worker=Executors.newSingleThreadExecutor();
@@ -105,18 +106,23 @@ final class IndicVoiceEngine {
     callback.update("Voice ready",100);
   }
 
-  void speak(String code,String field,Result result){
+  void speak(String code,String field,String visibleText,Result result){
     final int request=++generation;AudioTrack old=track;if(old!=null){try{old.pause();old.flush();}catch(Exception ignored){}}
     worker.execute(()->{
       try {
         if(request!=generation)return;
         JSONObject langTokens=tokens.getJSONObject("languages").getJSONObject(code);
         if(!langTokens.has(field))throw new IllegalArgumentException("No voice guidance for this field");
+        JSONObject entry=langTokens.getJSONObject(field);
+        MessageDigest digest=MessageDigest.getInstance("SHA-256");
+        StringBuilder textHash=new StringBuilder();
+        for(byte b:digest.digest(visibleText.getBytes(java.nio.charset.StandardCharsets.UTF_8)))textHash.append(String.format(java.util.Locale.US,"%02x",b&255));
+        if(!textHash.toString().equals(entry.getString("sha256")))throw new java.io.IOException("Voice text is out of date. Please reinstall the latest app.");
         ensureFiles(code,(message,percent)->{});
         load(code);
         JSONObject info=languageInfo(code);
-        JSONArray chunks=langTokens.getJSONArray(field);
-        long start=System.nanoTime(),computeNs=0,submittedSamples=0;boolean first=true;
+        JSONArray chunks=entry.getJSONArray("chunks");
+        long start=System.nanoTime(),computeNs=0,submittedSamples=0;boolean first=true;int completedChunks=0;
         AudioTrack player=new AudioTrack.Builder()
           .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
           .setAudioFormat(new AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(SAMPLE_RATE).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
@@ -130,16 +136,35 @@ final class IndicVoiceEngine {
             if(request!=generation)break;
             if(first){lastFirstAudioMs=(System.nanoTime()-start)/1000000;first=false;}
             short[] pcm=new short[audio.length];for(int j=0;j<audio.length;j++)pcm[j]=(short)(Math.max(-1,Math.min(1,audio[j]))*32767);
-            int offset=0;while(offset<pcm.length&&request==generation){int n=player.write(pcm,offset,Math.min(8192,pcm.length-offset));if(n<=0)break;offset+=n;submittedSamples+=n;}
-            if(i+1<chunks.length()&&request==generation){short[] pause=new short[(int)(info.optDouble("pause_s",0.15)*SAMPLE_RATE)];int n=player.write(pause,0,pause.length);if(n>0)submittedSamples+=n;}
+            submittedSamples+=writeFully(player,pcm,request);
+            if(request!=generation)return;
+            completedChunks++;
+            if(i+1<chunks.length())submittedSamples+=writeFully(player,new short[(int)(info.optDouble("pause_s",0.15)*SAMPLE_RATE)],request);
           }
-          long deadline=System.currentTimeMillis()+Math.max(2000,submittedSamples*1000/SAMPLE_RATE+2000);
+          if(request!=generation)return;
+          if(completedChunks!=chunks.length()||completedChunks==0)throw new java.io.IOException("Voice stopped before all guidance was generated");
+          submittedSamples+=writeFully(player,new short[SAMPLE_RATE*OUTPUT_TAIL_MS/1000],request);
+          if(request!=generation)return;
+          long deadline=System.currentTimeMillis()+Math.max(3000,submittedSamples*1000/SAMPLE_RATE+3000);
           while(request==generation&&(player.getPlaybackHeadPosition()&0xffffffffL)<submittedSamples&&System.currentTimeMillis()<deadline)Thread.sleep(20);
+          if(request!=generation)return;
+          if((player.getPlaybackHeadPosition()&0xffffffffL)<submittedSamples)throw new java.io.IOException("Audio output ended before guidance finished");
           lastSynthesisMs=computeNs/1000000;lastPlaybackMs=(System.nanoTime()-start)/1000000;lastAudioDurationMs=submittedSamples*1000/SAMPLE_RATE;
         }finally {if(track==player)track=null;try{player.stop();}catch(Exception ignored){}player.release();}
         if(request==generation)result.done(true,"");
       }catch(Exception e){if(request==generation)result.done(false,e.getMessage()==null?e.getClass().getSimpleName():e.getMessage());}
     });
+  }
+
+  private int writeFully(AudioTrack player,short[] samples,int request) throws Exception {
+    int offset=0,stalls=0;
+    while(offset<samples.length&&request==generation){
+      int n=player.write(samples,offset,Math.min(8192,samples.length-offset),AudioTrack.WRITE_BLOCKING);
+      if(n<0)throw new java.io.IOException("Audio output write failed: "+n);
+      if(n==0){if(++stalls>100)throw new java.io.IOException("Audio output stalled");Thread.sleep(10);continue;}
+      stalls=0;offset+=n;
+    }
+    return offset;
   }
 
   private void load(String code) throws Exception {

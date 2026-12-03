@@ -21,17 +21,8 @@ REVISIONS = {
     "te": "fa3137cc55e4be4bb318a59c1528696bc17db045",
     "kn": "c9081b69626e8803236e55bae2012563684944f5",
 }
-GUIDE = json.loads((ROOT / "offline-demo/src/main/assets/guidance_multilingual.json").read_text(encoding="utf-8"))["fields"]
-NAMES = json.loads((ROOT / "offline-demo/src/main/assets/field_names.json").read_text(encoding="utf-8"))
+GUIDE = json.loads((ROOT / "offline-demo/src/main/assets/active_guidance_multilingual.json").read_text(encoding="utf-8"))["fields"]
 OFFICIAL = json.loads((ROOT / "offline-demo/src/main/assets/official_field_text.json").read_text(encoding="utf-8"))
-GENERIC = {
-    "en": "This is the {label} field. Follow the printed instruction and enter the matching information. If you are unsure, leave it blank and check the official form guide.",
-    "hi": "यह {label} वाला भाग है। फ़ॉर्म का निर्देश पढ़कर सही जानकारी भरें। निश्चित न हों तो खाली छोड़ दें।",
-    "ta": "இது {label} பற்றிய பகுதி. படிவத்தில் உள்ள குறிப்பைப் பார்த்து சரியான தகவலை எழுதுங்கள். உறுதி இல்லையெனில் காலியாக வையுங்கள்.",
-    "ml": "ഇത് {label} സംബന്ധിച്ച ഭാഗമാണ്. ഫോമിലെ നിർദ്ദേശം വായിച്ച് ശരിയായ വിവരം എഴുതൂ. ഉറപ്പില്ലെങ്കിൽ ഒഴിവാക്കൂ.",
-    "te": "ఇది {label} భాగం. ఫారమ్‌లోని సూచన చదివి సరైన సమాచారం రాయండి. ఖచ్చితంగా తెలియకపోతే ఖాళీగా ఉంచండి.",
-    "kn": "ಇದು {label} ಭಾಗ. ಫಾರ್ಮಿನ ಸೂಚನೆ ಓದಿ ಸರಿಯಾದ ಮಾಹಿತಿ ಬರೆಯಿರಿ. ಖಚಿತವಿಲ್ಲದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ.",
-}
 
 
 def digest(path: Path) -> dict:
@@ -77,17 +68,12 @@ def main() -> None:
             "files": files,
         }
         entries = {}
-        for field_id in set(GUIDE) | set(OFFICIAL["fields"]):
-            text = GUIDE.get(field_id, {}).get(code)
-            if not text:
-                label = NAMES.get(field_id, {}).get(code)
-                if not label:
-                    type_id = OFFICIAL["fields"].get(field_id, {}).get("type")
-                    label = OFFICIAL["types"].get(type_id, {}).get(code, field_id.replace("_", " "))
-                text = GENERIC[code].format(label=label)
+        for field_id in OFFICIAL["fields"]:
+            text = OFFICIAL["fields"][field_id]["en"] if code == "en" else GUIDE[field_id][code]
             chunks = [tts._ids(chunk) for chunk in tts._chunks(tts.normalize(text))]
-            if chunks:
-                entries[field_id] = chunks
+            if not chunks:
+                raise ValueError(f"No speech tokens for {code}/{field_id}")
+            entries[field_id] = {"sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "chunks": chunks}
         tokens["languages"][code] = entries
         sys.path.pop(0)
         for key in tuple(sys.modules):

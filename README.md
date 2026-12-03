@@ -50,11 +50,11 @@ The target design keeps citizen forms, document images, OCR text, extracted valu
 | Form intake | Android image picker and bundled blank PAN pages | Private CameraX capture, bounded image/PDF import |
 | Text recognition | Bundled ML Kit **Latin** OCR; text plus bounding boxes | Validate other scripts and document types on target devices |
 | Field matching | EmbeddingGemma 300M TFLite through LiteRT, with PAN-specific phrase rules | Calibrated matching against reviewed, versioned form guides |
-| Guidance | Draft text in Tamil, Hindi, Malayalam, English, Kannada, and Telugu | Form-expert and native-speaker reviewed scripts |
+| Guidance | Field-specific draft text for all 26 supported fields in Tamil, Hindi, Malayalam, English, Kannada, and Telugu | Form-expert and native-speaker reviewed scripts with document-specific branching |
 | Speech | Indic Tiny TTS ONNX voices with a shared vocoder; English, Hindi, and Tamil bundled, three more installed on first selection | Review pronunciation and timing on 4 GB phones; speak only reviewed guidance, never extracted ID values |
 | Private documents | No identity-document retention feature yet | Encrypted app-private retention, user review, deletion, and security tests |
 
-The current voice integration was tested on a Vivo T3 5G with all six language packs installed in app-private storage. The first-audio and storage measurements are in the [voice integration report](docs/testing/VOICE_INTEGRATION_REPORT.md). App text remains draft guidance requiring expert and native-speaker review. Real camera photos and full privacy release tests remain validation work.
+The initial voice integration was tested on a Vivo T3 5G with all six language packs installed in app-private storage. The first-audio and storage measurements are in the [voice integration report](docs/testing/VOICE_INTEGRATION_REPORT.md). A later [voice cutoff and guidance fix](docs/testing/VOICE_AND_GUIDANCE_FIX_2026-12-03.md) adds field-specific multilingual text and stricter playback completion; that final change still needs a phone listening check. App text remains draft guidance requiring expert and native-speaker review. Real camera photos and full privacy release tests remain validation work.
 
 ## Build and run the prototype
 
