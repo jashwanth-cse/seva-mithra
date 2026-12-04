@@ -14,13 +14,15 @@ import java.util.Map;
 final class FixedFormReference {
   static final class Field {
     final String id,label,titleTa,tamil,rule,source;
+    final JSONObject titles;
     final int page,branch;
     final boolean skip;
     final double x0,y0,x1,y1;
     Field(JSONObject data)throws Exception{
-      id=data.getString("id");label=data.getString("label");titleTa=data.getString("titleTa");tamil=data.getString("ta");rule=data.getString("rule");source=data.getString("source");page=data.getInt("page");branch=data.optInt("branch",0);skip=data.getBoolean("skip");
+      id=data.getString("id");label=data.getString("label");titleTa=data.getString("titleTa");titles=data.getJSONObject("titles");tamil=data.getString("ta");rule=data.getString("rule");source=data.getString("source");page=data.getInt("page");branch=data.optInt("branch",0);skip=data.getBoolean("skip");
       JSONArray box=data.getJSONArray("box");x0=box.getDouble(0);y0=box.getDouble(1);x1=box.getDouble(2);y1=box.getDouble(3);
     }
+    String title(String language){return titles.optString(language,titles.optString("en",label));}
     Rect box(int width,int height,double pdfWidth,double pdfHeight){
       double sx=width/pdfWidth,sy=height/pdfHeight;
       return new Rect((int)Math.floor(x0*sx),(int)Math.floor(y0*sy),(int)Math.ceil(x1*sx),(int)Math.ceil(y1*sy));

@@ -25,6 +25,14 @@
           "branch": 0,
           "label": "Office form number",
           "titleTa": "அலுவலக எண்",
+          "titles": {
+            "en": "Office form number",
+            "ta": "அலுவலக எண்",
+            "hi": "कार्यालय संख्या",
+            "ml": "ഓഫീസ് നമ്പർ",
+            "te": "కార్యాలయ సంఖ్య",
+            "kn": "ಕಚೇರಿ ಸಂಖ್ಯೆ"
+          },
           "rule": "X",
           "ta": "இது அலுவலகம் எழுத வேண்டிய இடம்; நீங்க எழுத வேண்டாம்.",
           "source": "None",
@@ -42,6 +50,14 @@
           "branch": 0,
           "label": "Assembly or Parliamentary constituency number and name",
           "titleTa": "தொகுதி விவரம்",
+          "titles": {
+            "en": "Assembly or Parliamentary constituency number and name",
+            "ta": "தொகுதி விவரம்",
+            "hi": "निर्वाचन क्षेत्र",
+            "ml": "മണ്ഡല വിവരം",
+            "te": "నియోజకవర్గ వివరాలు",
+            "kn": "ಕ್ಷೇತ್ರದ ವಿವರ"
+          },
           "rule": "A, with Parliamentary alternative only for applicable UT",
           "ta": "நீங்க வசிக்கும் தொகுதியின் பெயரும் எண்ணும் தெரியுமா? தெரியலைன்னா தேர்தல் அலுவலகத்துல சரிபார்க்கலாம்; ஊகிக்க வேண்டாம்.",
           "source": "Official constituency information; not Aadhaar",
@@ -59,6 +75,14 @@
           "branch": 0,
           "label": "1(a) first and middle name, state official language",
           "titleTa": "பெயர் - மாநில மொழி",
+          "titles": {
+            "en": "1(a) first and middle name, state official language",
+            "ta": "பெயர் - மாநில மொழி",
+            "hi": "नाम - राज्य भाषा",
+            "ml": "പേര് - സംസ്ഥാന ഭാഷ",
+            "te": "పేరు - రాష్ట్ర భాష",
+            "kn": "ಹೆಸರು - ರಾಜ್ಯ ಭಾಷೆ"
+          },
           "rule": "A",
           "ta": "உங்க பெயரை இந்த மாநில மொழியில் இங்கே எழுதுங்க. அடையாள ஆவணத்துல இருக்கும் எழுத்தை சரிபார்த்துக்கோங்க.",
           "source": "Identity document for spelling",
@@ -76,6 +100,14 @@
           "branch": 0,
           "label": "1(a) surname, if any",
           "titleTa": "குடும்பப் பெயர்",
+          "titles": {
+            "en": "1(a) surname, if any",
+            "ta": "குடும்பப் பெயர்",
+            "hi": "उपनाम",
+            "ml": "കുടുംബപ്പേര്",
+            "te": "ఇంటి పేరు",
+            "kn": "ಕುಟುಂಬದ ಹೆಸರು"
+          },
           "rule": "C",
           "ta": "குடும்பப் பெயர் இருந்தா இங்கே எழுதுங்க; இல்லாட்டி புதுசா ஒன்றை உருவாக்க வேண்டாம்.",
           "source": "Identity document",
@@ -93,6 +125,14 @@
           "branch": 0,
           "label": "1(b) first and middle name, English block letters",
           "titleTa": "பெயர் - ஆங்கிலம்",
+          "titles": {
+            "en": "1(b) first and middle name, English block letters",
+            "ta": "பெயர் - ஆங்கிலம்",
+            "hi": "नाम - अंग्रेज़ी",
+            "ml": "പേര് - ഇംഗ്ലീഷ്",
+            "te": "పేరు - ఇంగ్లీష్",
+            "kn": "ಹೆಸರು - ಇಂಗ್ಲಿಷ್"
+          },
           "rule": "A",
           "ta": "அதே பெயரை ஆங்கில பெரிய எழுத்தில் இங்கே எழுதுங்க. இரண்டு இடத்திலும் ஒரே நபரின் பெயர் வருதானு பாருங்க.",
           "source": "Identity document / known English spelling",
@@ -110,6 +150,14 @@
           "branch": 0,
           "label": "1(b) surname, if any",
           "titleTa": "குடும்பப் பெயர் - ஆங்கிலம்",
+          "titles": {
+            "en": "1(b) surname, if any",
+            "ta": "குடும்பப் பெயர் - ஆங்கிலம்",
+            "hi": "उपनाम - अंग्रेज़ी",
+            "ml": "കുടുംബപ്പേര് - ഇംഗ്ലീഷ്",
+            "te": "ఇంటి పేరు - ఇంగ్లీష్",
+            "kn": "ಕುಟುಂಬದ ಹೆಸರು - ಇಂಗ್ಲಿಷ್"
+          },
           "rule": "C",
           "ta": "குடும்பப் பெயர் இருந்தா ஆங்கிலத்தில் இங்கே எழுதுங்க.",
           "source": "Identity document",
@@ -127,6 +175,14 @@
           "branch": 0,
           "label": "Recent unsigned colour photo",
           "titleTa": "புகைப்படம்",
+          "titles": {
+            "en": "Recent unsigned colour photo",
+            "ta": "புகைப்படம்",
+            "hi": "फ़ोटो",
+            "ml": "ഫോട്ടോ",
+            "te": "ఫోటో",
+            "kn": "ಫೋಟೋ"
+          },
           "rule": "A",
           "ta": "வெள்ளைப் பின்னணியில எடுத்த சமீபத்திய நிறப் புகைப்படத்தை இங்கே ஒட்டுங்க; படத்தில கையெழுத்து போடாதீங்க.",
           "source": "Passport-size photo, printed size 4.5 × 3.5 cm",
@@ -144,6 +200,14 @@
           "branch": 0,
           "label": "2(a) relative relationship choice and relative name in state language",
           "titleTa": "உறவினர் பெயர்",
+          "titles": {
+            "en": "2(a) relative relationship choice and relative name in state language",
+            "ta": "உறவினர் பெயர்",
+            "hi": "रिश्तेदार का नाम",
+            "ml": "ബന്ധുവിന്റെ പേര്",
+            "te": "బంధువు పేరు",
+            "kn": "ಸಂಬಂಧಿಯ ಹೆಸರು"
+          },
           "rule": "A",
           "ta": "அப்பா, அம்மா, கணவர், மனைவி அல்லது படிவத்தில் பொருந்தும் உறவை முதலில் தேர்வு பண்ணுங்க. பிறகு அந்த நபரின் பெயரை மாநில மொழியில் எழுதுங்க.",
           "source": "Relative's correct name; relationship-specific",
@@ -161,6 +225,14 @@
           "branch": 0,
           "label": "2(b) same relative name in English",
           "titleTa": "உறவினர் பெயர் - ஆங்கிலம்",
+          "titles": {
+            "en": "2(b) same relative name in English",
+            "ta": "உறவினர் பெயர் - ஆங்கிலம்",
+            "hi": "रिश्तेदार का नाम - अंग्रेज़ी",
+            "ml": "ബന്ധുവിന്റെ പേര് - ഇംഗ്ലീഷ്",
+            "te": "బంధువు పేరు - ఇంగ్లీష్",
+            "kn": "ಸಂಬಂಧಿಯ ಹೆಸರು - ಇಂಗ್ಲಿಷ್"
+          },
           "rule": "A",
           "ta": "மேலே சொன்ன அதே உறவினரின் பெயரை ஆங்கில பெரிய எழுத்தில் எழுதுங்க.",
           "source": "Same relative as 2(a)",
@@ -178,6 +250,14 @@
           "branch": 0,
           "label": "3 mobile: self or named relative",
           "titleTa": "கைபேசி எண்",
+          "titles": {
+            "en": "3 mobile: self or named relative",
+            "ta": "கைபேசி எண்",
+            "hi": "मोबाइल नंबर",
+            "ml": "മൊബൈൽ നമ്പർ",
+            "te": "మొబైల్ నంబర్",
+            "kn": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ"
+          },
           "rule": "O",
           "ta": "உங்க மொபைல் எண் இருந்தா கொடுங்க; இல்லாட்டி மேலே குறிப்பிட்ட உறவினரின் எண்ணைத் தேர்வு செய்யலாம். யாருடைய எண் என்று சரியாகக் குறிக்கவும்.",
           "source": "Phone number; no document required",
@@ -195,6 +275,14 @@
           "branch": 0,
           "label": "4 email: self or named relative",
           "titleTa": "மின்னஞ்சல்",
+          "titles": {
+            "en": "4 email: self or named relative",
+            "ta": "மின்னஞ்சல்",
+            "hi": "ईमेल",
+            "ml": "ഇമെയിൽ",
+            "te": "ఇమెయిల్",
+            "kn": "ಇಮೇಲ್"
+          },
           "rule": "O",
           "ta": "மின்னஞ்சல் முகவரி இருந்தா உங்களுடையதா, உறவினருடையதா என்று தேர்வு செய்து எழுதுங்க. இல்லாவிட்டால் கட்டாயம் போல நிரப்ப வேண்டாம்.",
           "source": "Email address",
@@ -212,6 +300,14 @@
           "branch": 0,
           "label": "5(a) Aadhaar number / 5(b) no Aadhaar",
           "titleTa": "ஆதார் விவரம்",
+          "titles": {
+            "en": "5(a) Aadhaar number / 5(b) no Aadhaar",
+            "ta": "ஆதார் விவரம்",
+            "hi": "आधार विवरण",
+            "ml": "ആധാർ വിവരം",
+            "te": "ఆధార్ వివరాలు",
+            "kn": "ಆಧಾರ್ ವಿವರ"
+          },
           "rule": "A, mutually exclusive",
           "ta": "ஆதார் இருந்தா அட்டையில உள்ள எண்ணை இங்கே எழுதுங்க. ஆதார் இல்லன்னா ‘என்னிடம் ஆதார் இல்லை’ என்ற பெட்டியை குறிக்கவும். இரண்டையும் ஒன்றாகத் தேர்வு செய்யாதீங்க.",
           "source": "Aadhaar card if possessed",
@@ -229,6 +325,14 @@
           "branch": 0,
           "label": "6 gender",
           "titleTa": "பாலினம்",
+          "titles": {
+            "en": "6 gender",
+            "ta": "பாலினம்",
+            "hi": "लिंग",
+            "ml": "ലിംഗം",
+            "te": "లింగం",
+            "kn": "ಲಿಂಗ"
+          },
           "rule": "A",
           "ta": "உங்களுக்குப் பொருந்துற ஒரு பாலினத் தேர்வை மட்டும் குறிக்கவும்.",
           "source": "Self report",
@@ -246,6 +350,14 @@
           "branch": 0,
           "label": "7(a) date of birth",
           "titleTa": "பிறந்த தேதி",
+          "titles": {
+            "en": "7(a) date of birth",
+            "ta": "பிறந்த தேதி",
+            "hi": "जन्म तिथि",
+            "ml": "ജനന തീയതി",
+            "te": "పుట్టిన తేదీ",
+            "kn": "ಜನ್ಮ ದಿನಾಂಕ"
+          },
           "rule": "A",
           "ta": "உங்க பிறந்த தேதியை நாள், மாதம், வருடம் வரிசையில எழுதுங்க. கொடுக்கப் போற வயதுச் சான்றோட ஒத்திருக்கானு பாருங்க.",
           "source": "Birth proof chosen below",
@@ -263,6 +375,14 @@
           "branch": 0,
           "label": "7(b)(i) listed age proof",
           "titleTa": "வயது சான்று",
+          "titles": {
+            "en": "7(b)(i) listed age proof",
+            "ta": "வயது சான்று",
+            "hi": "आयु प्रमाण",
+            "ml": "പ്രായ തെളിവ്",
+            "te": "వయస్సు రుజువు",
+            "kn": "ವಯಸ್ಸಿನ ಪುರಾವೆ"
+          },
           "rule": "A if a listed document is available",
           "ta": "உங்க பிறந்த தேதி இருக்குற **ஒரு** சான்றைத் தேர்வு பண்ணுங்க; அதன் சுய கையொப்பமிட்ட நகலை இணைக்கவும்.",
           "source": "Birth certificate; Aadhaar; PAN; driving licence; Class X/XII certificate with DOB; Indian passport",
@@ -280,6 +400,14 @@
           "branch": 0,
           "label": "7(b)(ii) other age proof",
           "titleTa": "மாற்று வயது சான்று",
+          "titles": {
+            "en": "7(b)(ii) other age proof",
+            "ta": "மாற்று வயது சான்று",
+            "hi": "वैकल्पिक आयु प्रमाण",
+            "ml": "മറ്റൊരു പ്രായ തെളിവ്",
+            "te": "ప్రత్యామ్నాయ వయస్సు రుజువు",
+            "kn": "ಪರ್ಯಾಯ ವಯಸ್ಸಿನ ಪುರಾವೆ"
+          },
           "rule": "C, only if no listed proof",
           "ta": "மேலே உள்ள சான்றுகள் எதுவும் இல்லனா, உங்களிடம் இருக்கும் வேறு வயதுச் சான்றின் பெயரை இங்கே எழுதுங்க. சரிபார்ப்பு தேவைப்படலாம்.",
           "source": "Other document named by applicant; acceptance not guaranteed",
@@ -297,6 +425,14 @@
           "branch": 0,
           "label": "8(a) house/building number, street/locality, town/village, post office, PIN, tehsil, district, state",
           "titleTa": "தற்போதைய முகவரி",
+          "titles": {
+            "en": "8(a) house/building number, street/locality, town/village, post office, PIN, tehsil, district, state",
+            "ta": "தற்போதைய முகவரி",
+            "hi": "वर्तमान पता",
+            "ml": "ഇപ്പോഴത്തെ വിലാസം",
+            "te": "ప్రస్తుత చిరునామా",
+            "kn": "ಪ್ರಸ್ತುತ ವಿಳಾಸ"
+          },
           "rule": "A, eight distinct address components",
           "ta": "இப்போ வழக்கமா வசிக்கிற முகவரியை ஒவ்வொரு சிறிய பெட்டியிலும் தனித்தனியா எழுதுங்க. ஆதார் அல்லது வேறு முகவரி சான்றில இருப்பதோட ஒப்பிட்டு, **இப்போது வசிக்கும்** முகவரி சரியா என்று பாருங்க.",
           "source": "Current address and chosen address proof; Aadhaar is one possible proof, not a universal source",
@@ -314,6 +450,14 @@
           "branch": 0,
           "label": "8(b)(i) listed residence proof",
           "titleTa": "முகவரி சான்று",
+          "titles": {
+            "en": "8(b)(i) listed residence proof",
+            "ta": "முகவரி சான்று",
+            "hi": "पते का प्रमाण",
+            "ml": "വിലാസ തെളിവ്",
+            "te": "చిరునామా రుజువు",
+            "kn": "ವಿಳಾಸದ ಪುರಾವೆ"
+          },
           "rule": "A if listed proof available",
           "ta": "மேலே எழுதின முகவரிக்கு பொருந்துற ஒரு சான்றைத் தேர்வு பண்ணி, சுய கையொப்பமிட்ட நகலை இணைக்கவும். சான்று உங்க பெயரிலோ, அதே முகவரியில் வாக்காளராக உள்ள பெற்றோர்/துணைவர்/வயதுவந்த பிள்ளை பெயரிலோ இருக்கலாம் என்று படிவம் சொல்கிறது.",
           "source": "≥1-year water/electricity/gas bill; Aadhaar; current scheduled/nationalized bank or post-office passbook; Indian passport; land record; registered rent lease if tenant; registered sale deed if owner",
@@ -331,8 +475,16 @@
           "branch": 0,
           "label": "8(b)(ii) other residence proof",
           "titleTa": "மாற்று முகவரி சான்று",
+          "titles": {
+            "en": "8(b)(ii) other residence proof",
+            "ta": "மாற்று முகவரி சான்று",
+            "hi": "वैकल्पिक पते का प्रमाण",
+            "ml": "മറ്റൊരു വിലാസ തെളിവ്",
+            "te": "ప్రత్యామ్నాయ చిరునామా రుజువు",
+            "kn": "ಪರ್ಯಾಯ ವಿಳಾಸದ ಪುರಾವೆ"
+          },
           "rule": "C, when no listed proof",
-          "ta": "பட்டியலில உள்ள ஆவணம் எதுவும் இல்லனா வேறு சான்றின் பெயரைச் சொல்லுங்க. இதற்கு களச் சரிபார்ப்பு தேவைப்படும் என்று படிவம் குறிப்பிடுகிறது.",
+          "ta": "பட்டியலில் உள்ள ஆவணம் எதுவும் இல்லனா, உங்ககிட்ட இருக்குற வேறு முகவரி சான்றின் பெயரை இங்கே எழுதுங்க. இதற்கு களச் சரிபார்ப்பு தேவைப்படும் என்று படிவம் குறிப்பிடுகிறது.",
           "source": "Other document; official field verification",
           "box": [
             31.65,
@@ -348,6 +500,14 @@
           "branch": 0,
           "label": "9 disability category, description, percentage, certificate yes/no",
           "titleTa": "மாற்றுத்திறன் விவரம்",
+          "titles": {
+            "en": "9 disability category, description, percentage, certificate yes/no",
+            "ta": "மாற்றுத்திறன் விவரம்",
+            "hi": "दिव्यांगता विवरण",
+            "ml": "ഭിന്നശേഷി വിവരം",
+            "te": "వైకల్యం వివరాలు",
+            "kn": "ಅಂಗವೈಕಲ್ಯದ ವಿವರ"
+          },
           "rule": "O",
           "ta": "மாற்றுத்திறன் விவரம் உங்களுக்கு பொருந்தினா வகை, சதவீதம், சான்றிதழ் இணைத்திருக்கீங்களா என்பதைக் குறிப்பிடுங்க. இல்லனா இந்த விருப்பப் பகுதியைத் தவிர்க்கலாம்.",
           "source": "Disability certificate if supplied",
@@ -365,6 +525,14 @@
           "branch": 0,
           "label": "10 family member name, relationship, EPIC number",
           "titleTa": "குடும்ப உறுப்பினர்",
+          "titles": {
+            "en": "10 family member name, relationship, EPIC number",
+            "ta": "குடும்ப உறுப்பினர்",
+            "hi": "परिवार का सदस्य",
+            "ml": "കുടുംബാംഗം",
+            "te": "కుటుంబ సభ్యుడు",
+            "kn": "ಕುಟುಂಬ ಸದಸ್ಯ"
+          },
           "rule": "C if family member already enrolled at same address",
           "ta": "இதே முகவரியில் ஏற்கெனவே வாக்காளராக உள்ள குடும்ப உறுப்பினர் இருந்தா அவரின் பெயர், உறவு, வாக்காளர் அட்டை எண்ணை எழுதுங்க.",
           "source": "Family member's EPIC",
@@ -382,8 +550,16 @@
           "branch": 0,
           "label": "Declaration birthplace village/town, district, state",
           "titleTa": "பிறந்த ஊர்",
+          "titles": {
+            "en": "Declaration birthplace village/town, district, state",
+            "ta": "பிறந்த ஊர்",
+            "hi": "जन्म स्थान",
+            "ml": "ജനന സ്ഥലം",
+            "te": "పుట్టిన స్థలం",
+            "kn": "ಜನ್ಮ ಸ್ಥಳ"
+          },
           "rule": "A",
-          "ta": "நீங்க பிறந்த ஊர், மாவட்டம், மாநிலம் என்னன்னு சொல்லுங்க; இதை தற்போதைய முகவரியோட குழப்பாதீங்க.",
+          "ta": "நீங்க பிறந்த ஊர், மாவட்டம், மாநிலத்தை இங்கே எழுதுங்க; இதை தற்போதைய முகவரியோட குழப்பாதீங்க.",
           "source": "Applicant's knowledge / birth record",
           "box": [
             148.58,
@@ -399,6 +575,14 @@
           "branch": 0,
           "label": "Declaration residence since month/year",
           "titleTa": "வசித்த காலம்",
+          "titles": {
+            "en": "Declaration residence since month/year",
+            "ta": "வசித்த காலம்",
+            "hi": "निवास अवधि",
+            "ml": "താമസ കാലയളവ്",
+            "te": "నివాస కాలం",
+            "kn": "ನಿವಾಸ ಅವಧಿ"
+          },
           "rule": "A",
           "ta": "இந்த முகவரியில் எந்த மாதம், எந்த வருடம் முதல் வசிக்கிறீங்க?",
           "source": "Applicant's knowledge",
@@ -416,6 +600,14 @@
           "branch": 0,
           "label": "Declaration first-time voter and citizenship",
           "titleTa": "முதல் வாக்காளர் பதிவு",
+          "titles": {
+            "en": "Declaration first-time voter and citizenship",
+            "ta": "முதல் வாக்காளர் பதிவு",
+            "hi": "पहला मतदाता पंजीकरण",
+            "ml": "ആദ്യ വോട്ടർ രജിസ്ട്രേഷൻ",
+            "te": "మొదటి ఓటరు నమోదు",
+            "kn": "ಮೊದಲ ಮತದಾರ ನೋಂದಣಿ"
+          },
           "rule": "A, must be truthful",
           "ta": "நீங்க இந்திய குடிமகனா, முதல் முறையா வாக்காளர் பட்டியலில் சேர்கிறீங்களா என்று உறுதி செய்யுங்க. ஏற்கெனவே பதிவு இருந்தா இந்தப் படிவத்தை அப்படியே சமர்ப்பிக்க வேண்டாம்.",
           "source": "Applicant confirmation",
@@ -433,6 +625,14 @@
           "branch": 0,
           "label": "Declaration other age document",
           "titleTa": "மாற்று வயது ஆவணம்",
+          "titles": {
+            "en": "Declaration other age document",
+            "ta": "மாற்று வயது ஆவணம்",
+            "hi": "वैकल्पिक आयु दस्तावेज़",
+            "ml": "മറ്റൊരു പ്രായ രേഖ",
+            "te": "ప్రత్యామ్నాయ వయస్సు పత్రం",
+            "kn": "ಪರ್ಯಾಯ ವಯಸ್ಸಿನ ದಾಖಲೆ"
+          },
           "rule": "C if using 7(b)(ii)",
           "ta": "வேறு வயதுச் சான்று கொடுத்திருந்தா அதன் பெயரை இங்கும் எழுதுங்க; இல்லனா படிவம் சொல்வது போல பொருந்தாத பகுதியைக் கோடிடுங்க.",
           "source": "Same document as 7(b)(ii)",
@@ -450,6 +650,14 @@
           "branch": 0,
           "label": "Date, place, signature or thumb impression",
           "titleTa": "தேதி மற்றும் கையெழுத்து",
+          "titles": {
+            "en": "Date, place, signature or thumb impression",
+            "ta": "தேதி மற்றும் கையெழுத்து",
+            "hi": "तारीख़ और हस्ताक्षर",
+            "ml": "തീയതിയും ഒപ്പും",
+            "te": "తేదీ మరియు సంతకం",
+            "kn": "ದಿನಾಂಕ ಮತ್ತು ಸಹಿ"
+          },
           "rule": "A",
           "ta": "இன்றைய தேதி, கையெழுத்திடும் இடம், உங்க கையெழுத்து அல்லது இடது கை பெருவிரல் ரேகையைச் சேர்க்கவும்.",
           "source": "Applicant; guardian rule printed for specified disabilities",
@@ -467,6 +675,14 @@
           "branch": 0,
           "label": "Acknowledgement number/date/ERO signature",
           "titleTa": "அலுவலக ரசீது",
+          "titles": {
+            "en": "Acknowledgement number/date/ERO signature",
+            "ta": "அலுவலக ரசீது",
+            "hi": "कार्यालय रसीद",
+            "ml": "ഓഫീസ് രസീത്",
+            "te": "కార్యాలయ రసీదు",
+            "kn": "ಕಚೇರಿ ರಸೀದಿ"
+          },
           "rule": "X",
           "ta": "இது விண்ணப்பம் பெற்ற அலுவலகம் நிரப்ப வேண்டிய ரசீது பகுதி.",
           "source": "None",
@@ -502,6 +718,14 @@
           "branch": 0,
           "label": "Office form number; ERO/constituency header",
           "titleTa": "அலுவலக எண்",
+          "titles": {
+            "en": "Office form number; ERO/constituency header",
+            "ta": "அலுவலக எண்",
+            "hi": "कार्यालय संख्या",
+            "ml": "ഓഫീസ് നമ്പർ",
+            "te": "కార్యాలయ సంఖ్య",
+            "kn": "ಕಚೇರಿ ಸಂಖ್ಯೆ"
+          },
           "rule": "X for form number; constituency needs confirmation",
           "ta": "அலுவலக எண் நீங்க எழுத வேண்டாம். உங்க தொகுதி விவரத்தை மட்டும் உறுதிப்படுத்தலாம்.",
           "source": "Official constituency information",
@@ -519,6 +743,14 @@
           "branch": 0,
           "label": "I applicant name and EPIC",
           "titleTa": "பெயர் மற்றும் EPIC",
+          "titles": {
+            "en": "I applicant name and EPIC",
+            "ta": "பெயர் மற்றும் EPIC",
+            "hi": "नाम और मतदाता कार्ड नंबर",
+            "ml": "പേരും വോട്ടർ കാർഡ് നമ്പറും",
+            "te": "పేరు మరియు ఓటరు కార్డు సంఖ్య",
+            "kn": "ಹೆಸರು ಮತ್ತು ಮತದಾರ ಚೀಟಿ ಸಂಖ್ಯೆ"
+          },
           "rule": "A",
           "ta": "உங்க வாக்காளர் அட்டையில இருக்கிற மாதிரி பெயரும் EPIC எண்ணும் இங்கே எழுதுங்க.",
           "source": "Existing voter card",
@@ -536,6 +768,14 @@
           "branch": 0,
           "label": "Aadhaar number or no-Aadhaar option",
           "titleTa": "ஆதார் விவரம்",
+          "titles": {
+            "en": "Aadhaar number or no-Aadhaar option",
+            "ta": "ஆதார் விவரம்",
+            "hi": "आधार विवरण",
+            "ml": "ആധാർ വിവരം",
+            "te": "ఆధార్ వివరాలు",
+            "kn": "ಆಧಾರ್ ವಿವರ"
+          },
           "rule": "A, one choice",
           "ta": "ஆதார் இருந்தா எண் எழுதுங்க; இல்லனா ‘ஆதார் இல்லை’ தேர்வை குறிக்கவும்.",
           "source": "Aadhaar if possessed",
@@ -553,6 +793,14 @@
           "branch": 0,
           "label": "Self or relative mobile and email",
           "titleTa": "தொடர்பு விவரம்",
+          "titles": {
+            "en": "Self or relative mobile and email",
+            "ta": "தொடர்பு விவரம்",
+            "hi": "संपर्क विवरण",
+            "ml": "ബന്ധപ്പെടാനുള്ള വിവരം",
+            "te": "సంప్రదింపు వివరాలు",
+            "kn": "ಸಂಪರ್ಕ ವಿವರ"
+          },
           "rule": "O",
           "ta": "தொடர்பு எண், மின்னஞ்சல் இருந்தா யாருடையது என்று தேர்வு செய்து எழுதுங்க.",
           "source": "Contact details",
@@ -570,6 +818,14 @@
           "branch": 0,
           "label": "II application purpose: shifting, correction, replacement, PwD",
           "titleTa": "விண்ணப்பக் காரணம்",
+          "titles": {
+            "en": "II application purpose: shifting, correction, replacement, PwD",
+            "ta": "விண்ணப்பக் காரணம்",
+            "hi": "आवेदन का कारण",
+            "ml": "അപേക്ഷയുടെ കാരണം",
+            "te": "దరఖాస్తు కారణం",
+            "kn": "ಅರ್ಜಿಯ ಕಾರಣ"
+          },
           "rule": "A, exactly one",
           "ta": "நீங்க என்ன மாற்றம் செய்யணும்? முகவரி மாற்றமா, விவரத் திருத்தமா, அட்டை மாற்றமா, மாற்றுத்திறன் குறியீடா? **ஒன்றை மட்டும்** தேர்வு பண்ணுங்க. பிறகு அந்தப் பகுதியை மட்டும் நிரப்பலாம்.",
           "source": "Applicant's intended request",
@@ -587,6 +843,14 @@
           "branch": 1,
           "label": "1 new ordinary address: house, street, town, post office, PIN, tehsil, district, state",
           "titleTa": "புதிய முகவரி",
+          "titles": {
+            "en": "1 new ordinary address: house, street, town, post office, PIN, tehsil, district, state",
+            "ta": "புதிய முகவரி",
+            "hi": "नया पता",
+            "ml": "പുതിയ വിലാസം",
+            "te": "కొత్త చిరునామా",
+            "kn": "ಹೊಸ ವಿಳಾಸ"
+          },
           "rule": "C, shifting only",
           "ta": "இப்போ குடியிருக்கும் புதிய முகவரியைப் பகுதிகளாக எழுதுங்க. பழைய முகவரி இங்கே வேண்டாம்.",
           "source": "New-address proof",
@@ -604,6 +868,14 @@
           "branch": 1,
           "label": "1 address proof selection / other",
           "titleTa": "முகவரி சான்று",
+          "titles": {
+            "en": "1 address proof selection / other",
+            "ta": "முகவரி சான்று",
+            "hi": "पते का प्रमाण",
+            "ml": "വിലാസ തെളിവ്",
+            "te": "చిరునామా రుజువు",
+            "kn": "ವಿಳಾಸದ ಪುರಾವೆ"
+          },
           "rule": "C, shifting only",
           "ta": "புதிய முகவரியைக் காட்டும் ஒரு சுய கையொப்பமிட்ட சான்றை இணைக்கவும்; உங்க பெயரிலோ, அதே முகவரியில் வாக்காளராக உள்ள குடும்ப உறவினர் பெயரிலோ இருக்கலாம்.",
           "source": "Form's seven listed residence-proof types, as in Form 6; other proof needs review",
@@ -621,6 +893,14 @@
           "branch": 2,
           "label": "2 correction choices: name, gender, DOB/age, relation type/name, address, mobile, photo",
           "titleTa": "திருத்த வேண்டிய விவரம்",
+          "titles": {
+            "en": "2 correction choices: name, gender, DOB/age, relation type/name, address, mobile, photo",
+            "ta": "திருத்த வேண்டிய விவரம்",
+            "hi": "सुधारने वाला विवरण",
+            "ml": "തിരുത്തേണ്ട വിവരം",
+            "te": "సరిచేయాల్సిన వివరాలు",
+            "kn": "ತಿದ್ದಬೇಕಾದ ವಿವರ"
+          },
           "rule": "C, correction only; maximum four",
           "ta": "எந்த விவரங்கள் தவறா இருக்குனு அதிகபட்சம் நான்கு பெட்டிகளைத் தேர்வு பண்ணுங்க.",
           "source": "Old EPIC/record, supporting proof of each claim",
@@ -638,6 +918,14 @@
           "branch": 2,
           "label": "2 correct particulars",
           "titleTa": "சரியான விவரம்",
+          "titles": {
+            "en": "2 correct particulars",
+            "ta": "சரியான விவரம்",
+            "hi": "सही विवरण",
+            "ml": "ശരിയായ വിവരം",
+            "te": "సరైన వివరాలు",
+            "kn": "ಸರಿಯಾದ ವಿವರ"
+          },
           "rule": "C, correction only",
           "ta": "தவறான விவரத்துக்குப் பதில் வரவேண்டிய சரியான விவரத்தை இங்கே தெளிவா எழுதுங்க.",
           "source": "Supporting document showing corrected value",
@@ -655,6 +943,14 @@
           "branch": 2,
           "label": "2 document name and self-attested copy",
           "titleTa": "திருத்தச் சான்று",
+          "titles": {
+            "en": "2 document name and self-attested copy",
+            "ta": "திருத்தச் சான்று",
+            "hi": "सुधार का प्रमाण",
+            "ml": "തിരുത്തൽ തെളിവ്",
+            "te": "సవరణ రుజువు",
+            "kn": "ತಿದ್ದುಪಡಿಯ ಪುರಾವೆ"
+          },
           "rule": "C, correction only",
           "ta": "இந்தத் திருத்தத்தைக் காட்டும் ஆவணத்தின் பெயரை எழுதுங்க; சுய கையொப்பமிட்ட நகலை இணைக்கவும்.",
           "source": "Relevant proof; depends on corrected field",
@@ -672,6 +968,14 @@
           "branch": 2,
           "label": "2 new photo",
           "titleTa": "புதிய புகைப்படம்",
+          "titles": {
+            "en": "2 new photo",
+            "ta": "புதிய புகைப்படம்",
+            "hi": "नई फ़ोटो",
+            "ml": "പുതിയ ഫോട്ടോ",
+            "te": "కొత్త ఫోటో",
+            "kn": "ಹೊಸ ಫೋಟೋ"
+          },
           "rule": "C, only if photo changed",
           "ta": "புகைப்படம் மாற்றணும்னா மட்டும் புதிய படத்தை ஒட்டுங்க.",
           "source": "Recent unsigned colour photo 4.5 × 3.5 cm",
@@ -689,6 +993,14 @@
           "branch": 3,
           "label": "3 lost/destroyed/mutilated EPIC choice",
           "titleTa": "அட்டை மாற்றக் காரணம்",
+          "titles": {
+            "en": "3 lost/destroyed/mutilated EPIC choice",
+            "ta": "அட்டை மாற்றக் காரணம்",
+            "hi": "नए कार्ड का कारण",
+            "ml": "പുതിയ കാർഡിന്റെ കാരണം",
+            "te": "కొత్త కార్డు కారణం",
+            "kn": "ಹೊಸ ಚೀಟಿಗೆ ಕಾರಣ"
+          },
           "rule": "C, replacement only",
           "ta": "அட்டை தொலைந்ததா, அழிந்ததா, சேதமடைந்ததா என்று உண்மையான காரணத்தைத் தேர்வு பண்ணுங்க.",
           "source": "Old EPIC if available; police report for lost EPIC as printed",
@@ -706,6 +1018,14 @@
           "branch": 3,
           "label": "3 return old EPIC or police report",
           "titleTa": "பழைய அட்டை அல்லது FIR",
+          "titles": {
+            "en": "3 return old EPIC or police report",
+            "ta": "பழைய அட்டை அல்லது FIR",
+            "hi": "पुराना कार्ड या FIR",
+            "ml": "പഴയ കാർഡ് അല്ലെങ്കിൽ FIR",
+            "te": "పాత కార్డు లేదా FIR",
+            "kn": "ಹಳೆಯ ಚೀಟಿ ಅಥವಾ FIR"
+          },
           "rule": "C, replacement only",
           "ta": "பழைய அட்டை இருந்தா திருப்பிக் கொடுக்கவும்; தொலைந்திருந்தா படிவம் கேட்கிற FIR/காவல் அறிக்கை நகலை இணைக்கவும்.",
           "source": "EPIC or FIR/police report",
@@ -723,6 +1043,14 @@
           "branch": 4,
           "label": "4 disability category, description, percentage, certificate yes/no",
           "titleTa": "மாற்றுத்திறன் விவரம்",
+          "titles": {
+            "en": "4 disability category, description, percentage, certificate yes/no",
+            "ta": "மாற்றுத்திறன் விவரம்",
+            "hi": "दिव्यांगता विवरण",
+            "ml": "ഭിന്നശേഷി വിവരം",
+            "te": "వైకల్యం వివరాలు",
+            "kn": "ಅಂಗವೈಕಲ್ಯದ ವಿವರ"
+          },
           "rule": "C, PwD request only",
           "ta": "மாற்றுத்திறன் வகை, சதவீதம், சான்றிதழ் இருக்கா என்பதைக் குறிப்பிடுங்க.",
           "source": "Certificate if attached",
@@ -740,6 +1068,14 @@
           "branch": 0,
           "label": "Declaration, date, place, signature/thumb",
           "titleTa": "உறுதிமொழி மற்றும் கையெழுத்து",
+          "titles": {
+            "en": "Declaration, date, place, signature/thumb",
+            "ta": "உறுதிமொழி மற்றும் கையெழுத்து",
+            "hi": "घोषणा और हस्ताक्षर",
+            "ml": "പ്രഖ്യാപനവും ഒപ്പും",
+            "te": "ప్రకటన మరియు సంతకం",
+            "kn": "ಘೋಷಣೆ ಮತ್ತು ಸಹಿ"
+          },
           "rule": "A",
           "ta": "விவரங்கள் உண்மைன்னு உறுதிப்படுத்தி தேதி, இடம், கையெழுத்து அல்லது பெருவிரல் ரேகை இடுங்க.",
           "source": "Applicant or permitted guardian",
@@ -757,6 +1093,14 @@
           "branch": 0,
           "label": "Receipt/acknowledgement",
           "titleTa": "அலுவலக ரசீது",
+          "titles": {
+            "en": "Receipt/acknowledgement",
+            "ta": "அலுவலக ரசீது",
+            "hi": "कार्यालय रसीद",
+            "ml": "ഓഫീസ് രസീത്",
+            "te": "కార్యాలయ రసీదు",
+            "kn": "ಕಚೇರಿ ರಸೀದಿ"
+          },
           "rule": "X",
           "ta": "இது அலுவலகம் நிரப்ப வேண்டிய பகுதி.",
           "source": "None",
@@ -804,6 +1148,14 @@
           "branch": 0,
           "label": "Two photos and left-photo signature",
           "titleTa": "இரண்டு புகைப்படங்கள்",
+          "titles": {
+            "en": "Two photos and left-photo signature",
+            "ta": "இரண்டு புகைப்படங்கள்",
+            "hi": "दो फ़ोटो",
+            "ml": "രണ്ട് ഫോട്ടോകൾ",
+            "te": "రెండు ఫోటోలు",
+            "kn": "ಎರಡು ಫೋಟೋಗಳು"
+          },
           "rule": "A",
           "ta": "இரண்டு சமீபத்திய நிறப் புகைப்படம் தேவை. இடது படத்தில் மட்டும் கையெழுத்து/ரேகை படத்தையும் படிவத்தையும் தொட்ட மாதிரி இடுங்க; வலது படத்தைத் தெளிவாக விடுங்க.",
           "source": "Two 4.5 × 3.5 cm white-background photos",
@@ -821,6 +1173,14 @@
           "branch": 0,
           "label": "1(A) first, middle, last name, expanded",
           "titleTa": "முழுப் பெயர்",
+          "titles": {
+            "en": "1(A) first, middle, last name, expanded",
+            "ta": "முழுப் பெயர்",
+            "hi": "पूरा नाम",
+            "ml": "പൂർണ്ണ പേര്",
+            "te": "పూర్తి పేరు",
+            "kn": "ಪೂರ್ಣ ಹೆಸರು"
+          },
           "rule": "A",
           "ta": "முதற்பெயர், நடுப்பெயர், குடும்பப்பெயரை முழுசா எழுதுங்க. தொடக்க எழுத்து மட்டும் இருந்தா அதன் முழுப் பெயரை எழுதணும் என்று வழிகாட்டி சொல்கிறது.",
           "source": "Full legal name, Aadhaar and supporting identity proof",
@@ -838,6 +1198,14 @@
           "branch": 0,
           "label": "1(B) name exactly as on Aadhaar",
           "titleTa": "ஆதாரில் உள்ள பெயர்",
+          "titles": {
+            "en": "1(B) name exactly as on Aadhaar",
+            "ta": "ஆதாரில் உள்ள பெயர்",
+            "hi": "आधार पर नाम",
+            "ml": "ആധാറിലെ പേര്",
+            "te": "ఆధార్‌పై పేరు",
+            "kn": "ಆಧಾರ್‌ನ ಹೆಸರು"
+          },
           "rule": "A if Aadhaar held; exemption needs review",
           "ta": "ஆதார் அட்டையில் பெயர் எப்படி இருக்கோ அப்படியே இந்த இடத்தில் எழுதுங்க; 1(A)ல விரிவான பெயர் வேறா இருக்கலாம்.",
           "source": "Aadhaar",
@@ -855,6 +1223,14 @@
           "branch": 0,
           "label": "2 gender, 3 DOB, 4 Aadhaar number",
           "titleTa": "பாலினம், பிறந்த தேதி, ஆதார்",
+          "titles": {
+            "en": "2 gender, 3 DOB, 4 Aadhaar number",
+            "ta": "பாலினம், பிறந்த தேதி, ஆதார்",
+            "hi": "लिंग, जन्म तिथि, आधार",
+            "ml": "ലിംഗം, ജനന തീയതി, ആധാർ",
+            "te": "లింగం, పుట్టిన తేదీ, ఆధార్",
+            "kn": "ಲಿಂಗ, ಜನ್ಮ ದಿನಾಂಕ, ಆಧಾರ್"
+          },
           "rule": "A subject to printed Aadhaar exemptions",
           "ta": "பாலினத்தைத் தேர்வு பண்ணுங்க; பிறந்த தேதியை நாள்-மாதம்-வருடமா எழுதுங்க; ஆதார் எண் இருந்தா அட்டையிலிருந்து சரியாகப் பார்த்து எழுதுங்க.",
           "source": "Aadhaar; DOB proof",
@@ -872,6 +1248,14 @@
           "branch": 0,
           "label": "5 residence address: building, road, post office, locality, district, state, country, PIN",
           "titleTa": "வீட்டு முகவரி",
+          "titles": {
+            "en": "5 residence address: building, road, post office, locality, district, state, country, PIN",
+            "ta": "வீட்டு முகவரி",
+            "hi": "घर का पता",
+            "ml": "വീട്ടുവിലാസം",
+            "te": "ఇంటి చిరునామా",
+            "kn": "ಮನೆಯ ವಿಳಾಸ"
+          },
           "rule": "A",
           "ta": "வீட்டு முகவரியை ஒவ்வொரு பெட்டியில தனித்தனியா எழுதுங்க. முகவரிச் சான்றில உள்ள விவரத்தோட ஒப்பிடுங்க.",
           "source": "Residence address proof",
@@ -889,6 +1273,14 @@
           "branch": 0,
           "label": "6 office address, same components",
           "titleTa": "அலுவலக முகவரி",
+          "titles": {
+            "en": "6 office address, same components",
+            "ta": "அலுவலக முகவரி",
+            "hi": "कार्यालय का पता",
+            "ml": "ഓഫീസ് വിലാസം",
+            "te": "కార్యాలయ చిరునామా",
+            "kn": "ಕಚೇರಿ ವಿಳಾಸ"
+          },
           "rule": "C: optional except sole proprietor; proof if communication address",
           "ta": "அலுவலக முகவரி பொருந்தினா எழுதுங்க. தனி உரிமையாளர் என்றால் தேவை என்று வழிகாட்டி சொல்கிறது; தொடர்பு முகவரியா இதைத் தேர்வு செய்தா அலுவலக முகவரி சான்றும் தேவை.",
           "source": "Office address proof when applicable",
@@ -906,6 +1298,14 @@
           "branch": 0,
           "label": "7 residential status",
           "titleTa": "வசிப்பாளர் நிலை",
+          "titles": {
+            "en": "7 residential status",
+            "ta": "வசிப்பாளர் நிலை",
+            "hi": "निवासी स्थिति",
+            "ml": "താമസക്കാരന്റെ നില",
+            "te": "నివాస స్థితి",
+            "kn": "ನಿವಾಸಿ ಸ್ಥಿತಿ"
+          },
           "rule": "A",
           "ta": "Resident, Non-Resident, Resident but Not Ordinarily Resident—உங்களுக்கு பொருந்துற ஒரு நிலையைத் தேர்வு பண்ணுங்க; தெரியலன்னா நிபுணரிடம் உறுதி செய்யணும்.",
           "source": "Applicant's tax residency; cannot infer from address alone",
@@ -923,6 +1323,14 @@
           "branch": 0,
           "label": "8 passport number",
           "titleTa": "பாஸ்போர்ட் எண்",
+          "titles": {
+            "en": "8 passport number",
+            "ta": "பாஸ்போர்ட் எண்",
+            "hi": "पासपोर्ट नंबर",
+            "ml": "പാസ്പോർട്ട് നമ്പർ",
+            "te": "పాస్‌పోర్ట్ నంబర్",
+            "kn": "ಪಾಸ್‌ಪೋರ್ಟ್ ಸಂಖ್ಯೆ"
+          },
           "rule": "C for non-resident / RNOR",
           "ta": "மேலே non-resident வகை தேர்வு செய்திருந்தா பாஸ்போர்ட் எண்ணை எழுதுங்க.",
           "source": "Passport",
@@ -940,6 +1348,14 @@
           "branch": 0,
           "label": "9 foreign TIN",
           "titleTa": "வெளிநாட்டு வரி எண்",
+          "titles": {
+            "en": "9 foreign TIN",
+            "ta": "வெளிநாட்டு வரி எண்",
+            "hi": "विदेशी कर नंबर",
+            "ml": "വിദേശ നികുതി നമ്പർ",
+            "te": "విదేశీ పన్ను సంఖ్య",
+            "kn": "ವಿದೇಶಿ ತೆರಿಗೆ ಸಂಖ್ಯೆ"
+          },
           "rule": "O if any",
           "ta": "வெளிநாட்டில் வரி அடையாள எண் இருந்தா மட்டும் எழுதுங்க.",
           "source": "Foreign tax identification document",
@@ -957,6 +1373,14 @@
           "branch": 0,
           "label": "10(i) country code and mobile; 10(ii) email; 10(iii) STD and landline",
           "titleTa": "தொலைபேசி மற்றும் மின்னஞ்சல்",
+          "titles": {
+            "en": "10(i) country code and mobile; 10(ii) email; 10(iii) STD and landline",
+            "ta": "தொலைபேசி மற்றும் மின்னஞ்சல்",
+            "hi": "फ़ोन और ईमेल",
+            "ml": "ഫോണും ഇമെയിലും",
+            "te": "ఫోన్ మరియు ఇమెయిల్",
+            "kn": "ಫೋನ್ ಮತ್ತು ಇಮೇಲ್"
+          },
           "rule": "Mobile/email A; landline O",
           "ta": "உங்க மொபைல் எண்ணையும் நாட்டுக் குறியீட்டையும், மின்னஞ்சலையும் எழுதுங்க; வீட்டு தொலைபேசி இருந்தா STD குறியீட்டோட சேர்க்கவும்.",
           "source": "Active phone/email",
@@ -974,6 +1398,14 @@
           "branch": 0,
           "label": "11 income sources",
           "titleTa": "வருமான மூலம்",
+          "titles": {
+            "en": "11 income sources",
+            "ta": "வருமான மூலம்",
+            "hi": "आय का स्रोत",
+            "ml": "വരുമാന മാർഗം",
+            "te": "ఆదాయ వనరు",
+            "kn": "ಆದಾಯದ ಮೂಲ"
+          },
           "rule": "A, one or more",
           "ta": "சம்பளம், தொழில், வீடு வாடகை, மூலதன லாபம், பிற வருமானம், வருமானம் இல்லை—உண்மையில பொருந்துறவற்றைத் தேர்வு பண்ணுங்க.",
           "source": "Applicant's income facts",
@@ -991,6 +1423,14 @@
           "branch": 0,
           "label": "12 single-parent question",
           "titleTa": "ஒற்றைப் பெற்றோர் நிலை",
+          "titles": {
+            "en": "12 single-parent question",
+            "ta": "ஒற்றைப் பெற்றோர் நிலை",
+            "hi": "एकल अभिभावक स्थिति",
+            "ml": "ഒറ്റ രക്ഷിതാവിന്റെ നില",
+            "te": "ఒకే తల్లిదండ్రి స్థితి",
+            "kn": "ಏಕ ಪೋಷಕರ ಸ್ಥಿತಿ"
+          },
           "rule": "A, definition in printed guidelines",
           "ta": "ஒற்றைப் பெற்றோர் நிலை உண்மையில பொருந்துதா? பெற்றோர் இறப்பு/பிரிவு மட்டும் இருந்ததால ‘ஆம்’ குறிக்கக்கூடாது என்று வழிகாட்டி சொல்கிறது.",
           "source": "Family facts; review if uncertain",
@@ -1008,6 +1448,14 @@
           "branch": 0,
           "label": "13 father first/middle/last; 14 mother first/middle/last",
           "titleTa": "பெற்றோர் பெயர்கள்",
+          "titles": {
+            "en": "13 father first/middle/last; 14 mother first/middle/last",
+            "ta": "பெற்றோர் பெயர்கள்",
+            "hi": "माता-पिता के नाम",
+            "ml": "മാതാപിതാക്കളുടെ പേരുകൾ",
+            "te": "తల్లిదండ్రుల పేర్లు",
+            "kn": "ಪೋಷಕರ ಹೆಸರುಗಳು"
+          },
           "rule": "A except single-parent branch",
           "ta": "அப்பா, அம்மா பெயரை தனித்தனியா முழுசா எழுதுங்க; திருமணமான பெண்ணும் இங்கு தந்தை பெயரைத்தான் எழுதணும் என்று படிவம் சொல்கிறது.",
           "source": "Parents' names/identity records",
@@ -1025,6 +1473,14 @@
           "branch": 0,
           "label": "15 parent name to print",
           "titleTa": "அட்டையில் வரவேண்டிய பெற்றோர்",
+          "titles": {
+            "en": "15 parent name to print",
+            "ta": "அட்டையில் வரவேண்டிய பெற்றோர்",
+            "hi": "कार्ड पर छपने वाला अभिभावक",
+            "ml": "കാർഡിൽ അച്ചടിക്കേണ്ട രക്ഷിതാവ്",
+            "te": "కార్డుపై ముద్రించే తల్లిదండ్రి",
+            "kn": "ಕಾರ್ಡ್‌ನಲ್ಲಿ ಮುದ್ರಿಸಬೇಕಾದ ಪೋಷಕ"
+          },
           "rule": "A",
           "ta": "PAN அட்டையில் அப்பா பெயரா அம்மா பெயரா வரணும்னு ஒன்றைத் தேர்வு பண்ணுங்க.",
           "source": "Choice of parent",
@@ -1042,6 +1498,14 @@
           "branch": 0,
           "label": "16 AO area, type, range, number",
           "titleTa": "AO குறியீடு",
+          "titles": {
+            "en": "16 AO area, type, range, number",
+            "ta": "AO குறியீடு",
+            "hi": "AO कोड",
+            "ml": "AO കോഡ്",
+            "te": "AO కోడ్",
+            "kn": "AO ಕೋಡ್"
+          },
           "rule": "A",
           "ta": "இந்த நான்கு AO குறியீடுகளை வரி அலுவலகம் அல்லது அதிகாரப்பூர்வ PAN சேவை மையத்தில் உறுதி செய்து எழுதுங்க; ஊகிக்க வேண்டாம்.",
           "source": "Official AO code source",
@@ -1059,6 +1523,14 @@
           "branch": 0,
           "label": "17–21 Representative Assessee (RA): name, PAN or Aadhaar, full address, phone, email, optional landline",
           "titleTa": "பிரதிநிதி விவரம்",
+          "titles": {
+            "en": "17–21 Representative Assessee (RA): name, PAN or Aadhaar, full address, phone, email, optional landline",
+            "ta": "பிரதிநிதி விவரம்",
+            "hi": "प्रतिनिधि विवरण",
+            "ml": "പ്രതിനിധിയുടെ വിവരം",
+            "te": "ప్రతినిధి వివరాలు",
+            "kn": "ಪ್ರತಿನಿಧಿಯ ವಿವರ"
+          },
           "rule": "C, when representative applies (including printed minor/incapacity/non-resident cases)",
           "ta": "உங்களுக்குப் பிரதிநிதி நியமிக்க வேண்டிய நிலை இருந்தா மட்டும் அவருடைய பெயர், PAN இல்லன்னா Aadhaar, இந்திய முகவரி, தொடர்பு விவரம் எழுதுங்க. இந்தப் பிரிவு பொருந்துதா என்பதை முதலில் உறுதி செய்வோம்.",
           "source": "RA identity, Indian address and contact proofs",
@@ -1076,6 +1548,14 @@
           "branch": 0,
           "label": "22 communication address choice",
           "titleTa": "அஞ்சல் முகவரி",
+          "titles": {
+            "en": "22 communication address choice",
+            "ta": "அஞ்சல் முகவரி",
+            "hi": "पत्र भेजने का पता",
+            "ml": "കത്തയക്കേണ്ട വിലാസം",
+            "te": "ఉత్తరాలు పంపే చిరునామా",
+            "kn": "ಪತ್ರವ್ಯವಹಾರದ ವಿಳಾಸ"
+          },
           "rule": "A",
           "ta": "PAN அட்டை எந்த முகவரிக்கு வரணும்? வீடு, பொருந்தினால் பிரதிநிதி அல்லது அலுவலகம்—ஒன்றைத் தேர்வு பண்ணுங்க.",
           "source": "Chosen address and proof",
@@ -1093,6 +1573,14 @@
           "branch": 0,
           "label": "23 applicant PoI, PoA, PoDoB annexure selections",
           "titleTa": "விண்ணப்பதாரர் சான்றுகள்",
+          "titles": {
+            "en": "23 applicant PoI, PoA, PoDoB annexure selections",
+            "ta": "விண்ணப்பதாரர் சான்றுகள்",
+            "hi": "आवेदक के प्रमाण",
+            "ml": "അപേക്ഷകന്റെ തെളിവുകൾ",
+            "te": "దరఖాస్తుదారు రుజువులు",
+            "kn": "ಅರ್ಜಿದಾರರ ಪುರಾವೆಗಳು"
+          },
           "rule": "A",
           "ta": "உங்க அடையாளம், முகவரி, பிறந்த தேதி—ஒவ்வொன்றுக்கும் எந்தச் சான்றை இணைக்கிறீங்க என்று குறிக்கவும். **இந்த PDF-ல் அங்கீகரிக்கப்பட்ட சான்றுகளின் முழுப் பட்டியல் இல்லை**; Annexure A-1/A-2/A-3 அதிகாரப்பூர்வ பட்டியலைப் பார்க்காமல் ஒரு ஆவணத்தை ஏற்றுக்கொள்ளப்படும் என்று சொல்லக்கூடாது.",
           "source": "Verified Annexure A-1, A-2, A-3 needed separately",
@@ -1110,6 +1598,14 @@
           "branch": 0,
           "label": "24 RA PoI and PoA",
           "titleTa": "பிரதிநிதி சான்றுகள்",
+          "titles": {
+            "en": "24 RA PoI and PoA",
+            "ta": "பிரதிநிதி சான்றுகள்",
+            "hi": "प्रतिनिधि के प्रमाण",
+            "ml": "പ്രതിനിധിയുടെ തെളിവുകൾ",
+            "te": "ప్రతినిధి రుజువులు",
+            "kn": "ಪ್ರತಿನಿಧಿಯ ಪುರಾವೆಗಳು"
+          },
           "rule": "C if RA applies",
           "ta": "பிரதிநிதிக்கான அடையாள மற்றும் முகவரி சான்றுகளையும் தேர்வு பண்ணுங்க; அதிகாரப்பூர்வ பட்டியலைச் சரிபார்க்கவும்.",
           "source": "Verified RA annexures",
@@ -1127,6 +1623,14 @@
           "branch": 0,
           "label": "Declaration name/capacity, place, date, signature/thumb, name, designation",
           "titleTa": "உறுதிமொழி மற்றும் கையெழுத்து",
+          "titles": {
+            "en": "Declaration name/capacity, place, date, signature/thumb, name, designation",
+            "ta": "உறுதிமொழி மற்றும் கையெழுத்து",
+            "hi": "घोषणा और हस्ताक्षर",
+            "ml": "പ്രഖ്യാപനവും ഒപ്പും",
+            "te": "ప్రకటన మరియు సంతకం",
+            "kn": "ಘೋಷಣೆ ಮತ್ತು ಸಹಿ"
+          },
           "rule": "A; RA capacity where applicable",
           "ta": "விண்ணப்பம் யாருடைய பெயரிலா, நீங்களே அல்லது பிரதிநிதியா கையெழுத்திடுறீங்க, இடம்/தேதி/பெயர் என்னன்னு உறுதி செய்து நிரப்புங்க.",
           "source": "Applicant or RA; thumb attestation rule in printed guidelines",
@@ -1162,6 +1666,14 @@
           "branch": 0,
           "label": "Passport photo; application number, pension code and date",
           "titleTa": "புகைப்படம்",
+          "titles": {
+            "en": "Passport photo; application number, pension code and date",
+            "ta": "புகைப்படம்",
+            "hi": "फ़ोटो",
+            "ml": "ഫോട്ടോ",
+            "te": "ఫోటో",
+            "kn": "ಫೋಟೋ"
+          },
           "rule": "Photo A; office numbers X",
           "ta": "உங்க பாஸ்போர்ட் அளவுப் புகைப்படம் தேவை. விண்ணப்ப எண், பென்ஷன் குறியீடு அலுவலகத்துக்கானது.",
           "source": "Photo",
@@ -1179,8 +1691,16 @@
           "branch": 0,
           "label": "Gender; social category (general/SC/ST/not recorded)",
           "titleTa": "பாலினம் மற்றும் சமூகப் பிரிவு",
+          "titles": {
+            "en": "Gender; social category (general/SC/ST/not recorded)",
+            "ta": "பாலினம் மற்றும் சமூகப் பிரிவு",
+            "hi": "लिंग और सामाजिक वर्ग",
+            "ml": "ലിംഗവും സാമൂഹിക വിഭാഗവും",
+            "te": "లింగం మరియు సామాజిక వర్గం",
+            "kn": "ಲಿಂಗ ಮತ್ತು ಸಾಮಾಜಿಕ ವರ್ಗ"
+          },
           "rule": "A",
-          "ta": "உங்களுக்கு பொருந்துற பாலினமும் சமூகப் பிரிவும் எது என்று சொல்லுங்க; ஊகிக்க மாட்டோம்.",
+          "ta": "உங்களுக்கு பொருந்துற பாலினத்தையும் சமூகப் பிரிவையும் சரிபார்த்து இந்த இடத்தில் குறிக்கவும். தெரியலனா ஊகித்து நிரப்பாதீங்க.",
           "source": "Applicant / community record if needed",
           "box": [
             63.3,
@@ -1196,6 +1716,14 @@
           "branch": 0,
           "label": "Name in English and Malayalam; C/o in both",
           "titleTa": "பெயர் மற்றும் பராமரிப்பாளர்",
+          "titles": {
+            "en": "Name in English and Malayalam; C/o in both",
+            "ta": "பெயர் மற்றும் பராமரிப்பாளர்",
+            "hi": "नाम और देखभालकर्ता",
+            "ml": "പേരും പരിചാരകനും",
+            "te": "పేరు మరియు సంరక్షకుడు",
+            "kn": "ಹೆಸರು ಮತ್ತು ಆರೈಕೆದಾರ"
+          },
           "rule": "A",
           "ta": "உங்க பெயரையும் பராமரிப்பாளர் பெயரையும் ஆங்கிலத்திலும் மலையாளத்திலும், ஆவணத்தோட ஒத்த மாதிரி எழுதுங்க.",
           "source": "Identity document; caregiver name",
@@ -1213,8 +1741,16 @@
           "branch": 0,
           "label": "Ward number, house number, ward name; full address, PIN, post office",
           "titleTa": "வீட்டு முகவரி",
+          "titles": {
+            "en": "Ward number, house number, ward name; full address, PIN, post office",
+            "ta": "வீட்டு முகவரி",
+            "hi": "घर का पता",
+            "ml": "വീട്ടുവിലാസം",
+            "te": "ఇంటి చిరునామా",
+            "kn": "ಮನೆಯ ವಿಳಾಸ"
+          },
           "rule": "A",
-          "ta": "கேரளாவில் இப்போ வசிக்கிற வீட்டு எண், வார்டு, முழு முகவரி, பின் கோடு, தபால் நிலையம் சொல்லுங்க.",
+          "ta": "கேரளாவில் இப்போ வசிக்கிற வீட்டு எண், வார்டு, முழு முகவரி, பின் கோடு, தபால் நிலையத்தை முகவரி சான்றோட பார்த்து இங்கே எழுதுங்க.",
           "source": "Residence record/proof",
           "box": [
             27.8,
@@ -1230,8 +1766,16 @@
           "branch": 0,
           "label": "Mobile, electoral card, ration card, Aadhaar numbers",
           "titleTa": "அட்டை மற்றும் தொடர்பு எண்கள்",
+          "titles": {
+            "en": "Mobile, electoral card, ration card, Aadhaar numbers",
+            "ta": "அட்டை மற்றும் தொடர்பு எண்கள்",
+            "hi": "कार्ड और संपर्क नंबर",
+            "ml": "കാർഡും ബന്ധപ്പെടാനുള്ള നമ്പറും",
+            "te": "కార్డు మరియు సంప్రదింపు సంఖ్యలు",
+            "kn": "ಕಾರ್ಡ್ ಮತ್ತು ಸಂಪರ್ಕ ಸಂಖ್ಯೆಗಳು"
+          },
           "rule": "Mobile O; document numbers as requested",
-          "ta": "உங்க கைபேசி, வாக்காளர் அட்டை, ரேஷன் அட்டை, ஆதார் எண்களை ஒவ்வொன்றாகப் பார்த்து சொல்லுங்க; இல்லாத ஆவண எண் உருவாக்க வேண்டாம்.",
+          "ta": "உங்க கைபேசி எண்ணையும், கேட்டிருக்குற வாக்காளர், ரேஷன், ஆதார் அட்டை எண்களையும் அந்தந்த அட்டையில் பார்த்து தனித்தனியா இங்கே நிரப்புங்க; இல்லாத ஆவண எண்ணை உருவாக்காதீங்க.",
           "source": "Respective cards",
           "box": [
             27.8,
@@ -1247,6 +1791,14 @@
           "branch": 0,
           "label": "Income and current ward member/councillor",
           "titleTa": "வருமானம்",
+          "titles": {
+            "en": "Income and current ward member/councillor",
+            "ta": "வருமானம்",
+            "hi": "आय",
+            "ml": "വരുമാനം",
+            "te": "ఆదాయం",
+            "kn": "ಆದಾಯ"
+          },
           "rule": "A",
           "ta": "வருமானம் எவ்வளவு? உங்கள் தற்போதைய வார்டு உறுப்பினர் அல்லது கவுன்சிலர் பெயர் தெரியுமா?",
           "source": "Income certificate; local representative",
@@ -1264,6 +1816,14 @@
           "branch": 0,
           "label": "Payment method: bank/EMO/direct home; bank IFSC, name, branch, account",
           "titleTa": "பென்ஷன் வழங்கும் முறை",
+          "titles": {
+            "en": "Payment method: bank/EMO/direct home; bank IFSC, name, branch, account",
+            "ta": "பென்ஷன் வழங்கும் முறை",
+            "hi": "पेंशन भुगतान का तरीका",
+            "ml": "പെൻഷൻ ലഭിക്കുന്ന രീതി",
+            "te": "పెన్షన్ చెల్లింపు విధానం",
+            "kn": "ಪಿಂಚಣಿ ಪಾವತಿ ವಿಧಾನ"
+          },
           "rule": "A method; bank details C only if bank selected",
           "ta": "பென்ஷன் எப்படி பெறணும்? வங்கியா தேர்வு செய்தா பாஸ்புக்கில இருக்கும் IFSC, வங்கி, கிளை, கணக்கு எண்ணை சரிபார்த்து எழுதுங்க.",
           "source": "Bank passbook if bank transfer",
@@ -1281,8 +1841,16 @@
           "branch": 0,
           "label": "Service pension, income tax, EPF pension, family land area, years in Kerala",
           "titleTa": "மற்ற பென்ஷன் மற்றும் நிலம்",
+          "titles": {
+            "en": "Service pension, income tax, EPF pension, family land area, years in Kerala",
+            "ta": "மற்ற பென்ஷன் மற்றும் நிலம்",
+            "hi": "अन्य पेंशन और ज़मीन",
+            "ml": "മറ്റു പെൻഷനും ഭൂമിയും",
+            "te": "ఇతర పెన్షన్ మరియు భూమి",
+            "kn": "ಇತರ ಪಿಂಚಣಿ ಮತ್ತು ಭೂಮಿ"
+          },
           "rule": "A eligibility questions; no automated yes/no",
-          "ta": "வேறு அரசு/EPF பென்ஷன் வருதா, வரி கட்டுறீங்களா, குடும்ப நிலம் எவ்வளவு, கேரளாவில் எத்தனை வருடம் வசிக்கிறீங்க என்று உண்மையா சொல்லுங்க.",
+          "ta": "வேறு அரசு அல்லது EPF பென்ஷன் வருதா, வரி கட்டுறீங்களா, குடும்ப நிலம் எவ்வளவு, கேரளாவில் எத்தனை வருடம் வசிக்கிறீங்க என்பதைக் கேட்டுள்ள இடங்களில் உண்மையா நிரப்புங்க.",
           "source": "Applicant facts; relevant records",
           "box": [
             27.8,
@@ -1298,6 +1866,14 @@
           "branch": 0,
           "label": "Other benefits/pension, destitute, beggar, destitute-home resident, dependent, BPL, married",
           "titleTa": "உதவித்தொகை மற்றும் நிலை",
+          "titles": {
+            "en": "Other benefits/pension, destitute, beggar, destitute-home resident, dependent, BPL, married",
+            "ta": "உதவித்தொகை மற்றும் நிலை",
+            "hi": "भत्ता और स्थिति",
+            "ml": "ആനുകൂല്യവും നിലയും",
+            "te": "భత్యం మరియు స్థితి",
+            "kn": "ಭತ್ಯೆ ಮತ್ತು ಸ್ಥಿತಿ"
+          },
           "rule": "A eligibility/background questions; BPL if available",
           "ta": "வேறு உதவித்தொகை, ஆதரவற்ற நிலை, BPL பதிவு, திருமண நிலை போன்ற கேள்விகளை ஒவ்வொன்றாகக் கேட்டு உங்க பதிலை மட்டும் குறிக்கிறேன்.",
           "source": "Ration/BPL record if available; applicant confirmation",
@@ -1315,6 +1891,14 @@
           "branch": 0,
           "label": "Age-proof choice: school/church/birth/electoral/Aadhaar/medical officer",
           "titleTa": "வயது சான்று",
+          "titles": {
+            "en": "Age-proof choice: school/church/birth/electoral/Aadhaar/medical officer",
+            "ta": "வயது சான்று",
+            "hi": "आयु प्रमाण",
+            "ml": "പ്രായ തെളിവ്",
+            "te": "వయస్సు రుజువు",
+            "kn": "ವಯಸ್ಸಿನ ಪುರಾವೆ"
+          },
           "rule": "A, choose available",
           "ta": "வயதை நிரூபிக்க உங்களிடம் எந்தச் சான்று இருக்கிறது? பட்டியலில இருப்பதை மட்டும் தேர்வு செய்வோம்.",
           "source": "Listed age proofs; electoral both-side copy if chosen",
@@ -1332,8 +1916,16 @@
           "branch": 0,
           "label": "Physical-disability medical certificate",
           "titleTa": "மருத்துவச் சான்று",
+          "titles": {
+            "en": "Physical-disability medical certificate",
+            "ta": "மருத்துவச் சான்று",
+            "hi": "चिकित्सा प्रमाण",
+            "ml": "മെഡിക്കൽ സർട്ടിഫിക്കറ്റ്",
+            "te": "వైద్య ధ్రువపత్రం",
+            "kn": "ವೈದ್ಯಕೀಯ ಪ್ರಮಾಣಪತ್ರ"
+          },
           "rule": "C if applicable/required",
-          "ta": "உடல் குறைபாட்டுக்கான மருத்துவச் சான்று இருந்தா மட்டும் அதைப் பற்றிச் சொல்லுங்க.",
+          "ta": "உடல் குறைபாட்டுக்கான மருத்துவச் சான்று இருந்தா மட்டும் அதன் விவரத்தை இங்கே நிரப்புங்க.",
           "source": "Medical certificate",
           "box": [
             63.3,
@@ -1349,8 +1941,16 @@
           "branch": 0,
           "label": "Income certificate yes/no, number, date, village office",
           "titleTa": "வருமானச் சான்று",
+          "titles": {
+            "en": "Income certificate yes/no, number, date, village office",
+            "ta": "வருமானச் சான்று",
+            "hi": "आय प्रमाणपत्र",
+            "ml": "വരുമാന സർട്ടിഫിക്കറ്റ്",
+            "te": "ఆదాయ ధ్రువపత్రం",
+            "kn": "ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ"
+          },
           "rule": "A",
-          "ta": "வருமானச் சான்றிதழ் இருக்கா? இருந்தா அதன் எண், தேதி, வழங்கிய வில்லேஜ் ஆபீஸ் சொல்லுங்க.",
+          "ta": "வருமானச் சான்றிதழ் இருக்கா என்று குறிக்கவும். இருந்தா சான்றைப் பார்த்து அதன் எண், தேதி, வழங்கிய வில்லேஜ் ஆபீஸை இங்கே எழுதுங்க.",
           "source": "Income certificate and copy",
           "box": [
             49.0,
@@ -1366,6 +1966,14 @@
           "branch": 0,
           "label": "Place, date, applicant signature",
           "titleTa": "கையெழுத்து",
+          "titles": {
+            "en": "Place, date, applicant signature",
+            "ta": "கையெழுத்து",
+            "hi": "हस्ताक्षर",
+            "ml": "ഒപ്പ്",
+            "te": "సంతకం",
+            "kn": "ಸಹಿ"
+          },
           "rule": "A",
           "ta": "இடம், தேதி, உங்க கையெழுத்தை முடிவில் சேர்க்கவும்.",
           "source": "Applicant",
@@ -1401,6 +2009,14 @@
           "branch": 0,
           "label": "Photo; office application number, pension code/date",
           "titleTa": "புகைப்படம்",
+          "titles": {
+            "en": "Photo; office application number, pension code/date",
+            "ta": "புகைப்படம்",
+            "hi": "फ़ोटो",
+            "ml": "ഫോട്ടോ",
+            "te": "ఫోటో",
+            "kn": "ಫೋಟೋ"
+          },
           "rule": "Photo A; office numbers X",
           "ta": "புகைப்படம் சேர்க்கலாம்; அலுவலக எண்களை நீங்க நிரப்ப வேண்டாம்.",
           "source": "Passport-size photo",
@@ -1418,6 +2034,14 @@
           "branch": 0,
           "label": "Gender, social category, names in English/Malayalam, C/o",
           "titleTa": "பெயர் மற்றும் சமூகப் பிரிவு",
+          "titles": {
+            "en": "Gender, social category, names in English/Malayalam, C/o",
+            "ta": "பெயர் மற்றும் சமூகப் பிரிவு",
+            "hi": "नाम और सामाजिक वर्ग",
+            "ml": "പേരും സാമൂഹിക വിഭാഗവും",
+            "te": "పేరు మరియు సామాజిక వర్గం",
+            "kn": "ಹೆಸರು ಮತ್ತು ಸಾಮಾಜಿಕ ವರ್ಗ"
+          },
           "rule": "A",
           "ta": "பாலினம், சமூகப் பிரிவு, பெயர், பராமரிப்பாளர் பெயரை ஆவணத்தோட சரிபார்த்து இரண்டு மொழியிலும் எழுதுங்க.",
           "source": "Identity/community records",
@@ -1435,6 +2059,14 @@
           "branch": 0,
           "label": "Ward, house, address, PIN, post office",
           "titleTa": "வீட்டு முகவரி",
+          "titles": {
+            "en": "Ward, house, address, PIN, post office",
+            "ta": "வீட்டு முகவரி",
+            "hi": "घर का पता",
+            "ml": "വീട്ടുവിലാസം",
+            "te": "ఇంటి చిరునామా",
+            "kn": "ಮನೆಯ ವಿಳಾಸ"
+          },
           "rule": "A",
           "ta": "இப்போ வாழும் வார்டு, வீட்டு எண், முழு முகவரி என்ன?",
           "source": "Residence record",
@@ -1452,8 +2084,16 @@
           "branch": 0,
           "label": "Mobile, electoral, ration, Aadhaar numbers; income; ward representative",
           "titleTa": "அட்டை மற்றும் வருமானம்",
+          "titles": {
+            "en": "Mobile, electoral, ration, Aadhaar numbers; income; ward representative",
+            "ta": "அட்டை மற்றும் வருமானம்",
+            "hi": "कार्ड और आय",
+            "ml": "കാർഡും വരുമാനവും",
+            "te": "కార్డు మరియు ఆదాయం",
+            "kn": "ಕಾರ್ಡ್ ಮತ್ತು ಆದಾಯ"
+          },
           "rule": "As printed",
-          "ta": "ஒவ்வொரு அட்டையில உள்ள எண்ணையும் தனித்தனியா பார்க்கலாம்; வருமானமும் வார்டு உறுப்பினர் பெயரும் சொல்லுங்க.",
+          "ta": "கேட்டுள்ள ஒவ்வொரு அட்டை எண்ணையும் அந்தந்த அட்டையில் பார்த்து இங்கே தனித்தனியா எழுதுங்க. வருமானத்தையும் வார்டு உறுப்பினர் பெயரையும் உரிய இடத்தில் நிரப்புங்க.",
           "source": "Respective cards, income certificate",
           "box": [
             32.2,
@@ -1469,6 +2109,14 @@
           "branch": 0,
           "label": "Payment method; IFSC, bank/branch/account",
           "titleTa": "பென்ஷன் வழங்கும் முறை",
+          "titles": {
+            "en": "Payment method; IFSC, bank/branch/account",
+            "ta": "பென்ஷன் வழங்கும் முறை",
+            "hi": "पेंशन भुगतान का तरीका",
+            "ml": "പെൻഷൻ ലഭിക്കുന്ന രീതി",
+            "te": "పెన్షన్ చెల్లింపు విధానం",
+            "kn": "ಪಿಂಚಣಿ ಪಾವತಿ ವಿಧಾನ"
+          },
           "rule": "Bank details C",
           "ta": "வங்கியில் பணம் வாங்கணும்னா மட்டும் பாஸ்புக்கில உள்ள கணக்கு, IFSC, கிளை விவரம் தேவை.",
           "source": "Bank passbook",
@@ -1486,6 +2134,14 @@
           "branch": 0,
           "label": "Service pension, tax, EPF pension, family land area, years in Kerala",
           "titleTa": "மற்ற பென்ஷன் மற்றும் நிலம்",
+          "titles": {
+            "en": "Service pension, tax, EPF pension, family land area, years in Kerala",
+            "ta": "மற்ற பென்ஷன் மற்றும் நிலம்",
+            "hi": "अन्य पेंशन और ज़मीन",
+            "ml": "മറ്റു പെൻഷനും ഭൂമിയും",
+            "te": "ఇతర పెన్షన్ మరియు భూమి",
+            "kn": "ಇತರ ಪಿಂಚಣಿ ಮತ್ತು ಭೂಮಿ"
+          },
           "rule": "A eligibility questions",
           "ta": "மற்ற பென்ஷன், வரி, குடும்ப நிலம், கேரளாவில் வாழ்ந்த காலம்—ஒவ்வொன்றையும் உண்மையாகக் கேட்டு எழுதுவோம்.",
           "source": "Applicant facts/records",
@@ -1503,8 +2159,16 @@
           "branch": 0,
           "label": "Landowner name, address, serial number, period worked as farm labourer",
           "titleTa": "நில உரிமையாளர் விவரம்",
+          "titles": {
+            "en": "Landowner name, address, serial number, period worked as farm labourer",
+            "ta": "நில உரிமையாளர் விவரம்",
+            "hi": "ज़मीन मालिक का विवरण",
+            "ml": "ഭൂവുടമയുടെ വിവരം",
+            "te": "భూమి యజమాని వివరాలు",
+            "kn": "ಭೂಮಾಲೀಕರ ವಿವರ"
+          },
           "rule": "A for this pension type",
-          "ta": "நீங்க வேலை செய்த நில உரிமையாளர்களின் பெயர், முகவரி, அவர்களிடம் விவசாயத் தொழிலாளியா வேலை செய்த காலம் சொல்லுங்க.",
+          "ta": "நீங்க வேலை செய்த நில உரிமையாளர்களின் பெயர், முகவரி, அவர்களிடம் விவசாயத் தொழிலாளியா வேலை செய்த காலத்தைப் பார்த்து இந்த இடத்தில் எழுதுங்க.",
           "source": "Landowner/work history and supporting certification",
           "box": [
             81.59,
@@ -1520,8 +2184,16 @@
           "branch": 0,
           "label": "Total agricultural-labour years; welfare-fund registration number",
           "titleTa": "விவசாயக் கூலி வேலை காலம்",
+          "titles": {
+            "en": "Total agricultural-labour years; welfare-fund registration number",
+            "ta": "விவசாயக் கூலி வேலை காலம்",
+            "hi": "खेत मज़दूरी की अवधि",
+            "ml": "കാർഷിക തൊഴിലാളിയായിരുന്ന കാലം",
+            "te": "వ్యవసాయ కూలి పని కాలం",
+            "kn": "ಕೃಷಿ ಕೂಲಿ ಕೆಲಸದ ಅವಧಿ"
+          },
           "rule": "A / C if registered",
-          "ta": "மொத்தம் எத்தனை ஆண்டுகள் விவசாயக் கூலி வேலை செய்தீங்க? நலநிதி பதிவு இருந்தா அதன் எண்ணைச் சொல்லுங்க.",
+          "ta": "மொத்தம் எத்தனை ஆண்டுகள் விவசாயக் கூலி வேலை செய்தீங்க என்பதை இங்கே எழுதுங்க. நலநிதி பதிவு இருந்தா அதன் எண்ணை ஆவணத்தில் பார்த்து நிரப்புங்க.",
           "source": "Welfare fund registration record if held",
           "box": [
             32.2,
@@ -1537,6 +2209,14 @@
           "branch": 0,
           "label": "BPL and marriage yes/no",
           "titleTa": "BPL மற்றும் திருமண நிலை",
+          "titles": {
+            "en": "BPL and marriage yes/no",
+            "ta": "BPL மற்றும் திருமண நிலை",
+            "hi": "BPL और वैवाहिक स्थिति",
+            "ml": "BPL, വിവാഹ നില",
+            "te": "BPL మరియు వివాహ స్థితి",
+            "kn": "BPL ಮತ್ತು ವೈವಾಹಿಕ ಸ್ಥಿತಿ"
+          },
           "rule": "A",
           "ta": "BPL பட்டியலில் பெயர் இருக்கா? திருமணமானவரா? தெரிந்த உண்மையான பதிலை மட்டும் குறிக்கலாம்.",
           "source": "BPL record if available",
@@ -1554,6 +2234,14 @@
           "branch": 0,
           "label": "Age-proof choice and disability certificate",
           "titleTa": "வயது மற்றும் மருத்துவச் சான்று",
+          "titles": {
+            "en": "Age-proof choice and disability certificate",
+            "ta": "வயது மற்றும் மருத்துவச் சான்று",
+            "hi": "आयु और चिकित्सा प्रमाण",
+            "ml": "പ്രായവും മെഡിക്കൽ തെളിവും",
+            "te": "వయస్సు మరియు వైద్య రుజువు",
+            "kn": "ವಯಸ್ಸು ಮತ್ತು ವೈದ್ಯಕೀಯ ಪುರಾವೆ"
+          },
           "rule": "Age proof A; disability C",
           "ta": "வயதை நிரூபிக்க எந்தச் சான்று இருக்கிறது? உடல் குறைபாடு இருந்தா மருத்துவச் சான்றும் பார்க்கலாம்.",
           "source": "Listed age proofs; medical certificate if applicable",
@@ -1571,8 +2259,16 @@
           "branch": 0,
           "label": "Income certificate presence, number, date, village office",
           "titleTa": "வருமானச் சான்று",
+          "titles": {
+            "en": "Income certificate presence, number, date, village office",
+            "ta": "வருமானச் சான்று",
+            "hi": "आय प्रमाणपत्र",
+            "ml": "വരുമാന സർട്ടിഫിക്കറ്റ്",
+            "te": "ఆదాయ ధ్రువపత్రం",
+            "kn": "ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ"
+          },
           "rule": "A",
-          "ta": "வருமானச் சான்று இருக்கா? எண், தேதி, வழங்கிய அலுவலகம் சொல்லுங்க.",
+          "ta": "வருமானச் சான்று இருக்கா என்று குறிக்கவும். இருந்தா சான்றைப் பார்த்து அதன் எண், தேதி, வழங்கிய அலுவலகத்தை இங்கே எழுதுங்க.",
           "source": "Income certificate",
           "box": [
             55.1,
@@ -1588,6 +2284,14 @@
           "branch": 0,
           "label": "Welfare-fund registration proof attached? Agricultural-labour certificate attached?",
           "titleTa": "விவசாயத் தொழிலாளர் சான்றுகள்",
+          "titles": {
+            "en": "Welfare-fund registration proof attached? Agricultural-labour certificate attached?",
+            "ta": "விவசாயத் தொழிலாளர் சான்றுகள்",
+            "hi": "खेत मज़दूर के प्रमाण",
+            "ml": "കാർഷിക തൊഴിലാളി തെളിവുകൾ",
+            "te": "వ్యవసాయ కూలి రుజువులు",
+            "kn": "ಕೃಷಿ ಕೂಲಿ ಪುರಾವೆಗಳು"
+          },
           "rule": "A to determine availability",
           "ta": "நலநிதி பதிவுச் சான்றும், விவசாயத் தொழிலாளி என்பதற்கான சான்றும் இருக்கா? இணைத்திருக்கீங்களா?",
           "source": "Registration document; labour certificate",
@@ -1605,6 +2309,14 @@
           "branch": 0,
           "label": "Place, date, signature",
           "titleTa": "கையெழுத்து",
+          "titles": {
+            "en": "Place, date, signature",
+            "ta": "கையெழுத்து",
+            "hi": "हस्ताक्षर",
+            "ml": "ഒപ്പ്",
+            "te": "సంతకం",
+            "kn": "ಸಹಿ"
+          },
           "rule": "A",
           "ta": "இடம், தேதி, கையெழுத்து சேர்க்கவும்.",
           "source": "Applicant",

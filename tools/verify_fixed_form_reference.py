@@ -33,12 +33,20 @@ def main() -> None:
             width, height = form["pageSizes"][page]
             x0, y0, x1, y1 = field["box"]
             assert 0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height, field["id"]
+            assert set(field["titles"]) == {"en", "ta", "hi", "ml", "te", "kn"}, field["id"]
+            assert field["titles"]["ta"] == field["titleTa"], field["id"]
+            scripts = {"ta": (0x0B80, 0x0BFF), "hi": (0x0900, 0x097F),
+                       "ml": (0x0D00, 0x0D7F), "te": (0x0C00, 0x0C7F),
+                       "kn": (0x0C80, 0x0CFF)}
+            for lang, (start, end) in scripts.items():
+                assert any(start <= ord(char) <= end for char in field["titles"][lang]), (field["id"], lang)
             if field["skip"]:
                 assert "X" in field["rule"] or "office" in field["rule"].lower(), field["id"]
                 continue
             per_page[page] += 1
             assert field["titleTa"].strip() and len(field["titleTa"]) <= 40, field["id"]
             assert field["ta"].strip(), field["id"]
+            assert "சொல்லுங்க" not in field["ta"] and "சொல்லுங்கள்" not in field["ta"], field["id"]
             entry = tokens[field["id"]]
             assert entry["sha256"] == hashlib.sha256(field["ta"].encode("utf-8")).hexdigest(), field["id"]
             assert entry["chunks"] and all(entry["chunks"]), field["id"]
@@ -52,7 +60,7 @@ def main() -> None:
                               for field in form["fields"]) for page in (1, 2)]
                 assert actual == counts, (branch, actual, counts)
                 print(f"  Form 8 purpose {branch}: page counts {actual}")
-    print("PASS: 5 exact PDF hashes, 85 guided groups, positions and Tamil speech text")
+    print("PASS: 5 exact PDF hashes, 85 guided groups, six-language draft titles, positions and Tamil speech text")
 
 
 if __name__ == "__main__":

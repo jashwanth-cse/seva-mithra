@@ -1,0 +1,393 @@
+{
+  "evaluatedEnglishPages": 6,
+  "allPages": 6,
+  "wordBagRecall": 0.8697,
+  "exactAnchorRecall": 0.9231,
+  "medianInferenceMs": 3944,
+  "peakSampledPssMb": 371.2,
+  "method": "case-insensitive Latin alphanumeric multiset overlap against PDF extracted text and exact audited label-anchor substring recall; neither is CER/WER or field correctness",
+  "pages": [
+    {
+      "formId": "pan-form-93-individual-en-supplied",
+      "page": 1,
+      "variant": "clean",
+      "inferenceMs": 4470,
+      "sampledPssKb": 181352,
+      "referenceWords": 293,
+      "matchedWords": 271,
+      "wordBagRecall": 0.9249,
+      "wordBagPrecision": 0.9855,
+      "exactAnchorHits": 12,
+      "exactAnchorCount": 13,
+      "missingTop": [
+        [
+          "tick",
+          7
+        ],
+        [
+          "y",
+          4
+        ],
+        [
+          "d",
+          2
+        ],
+        [
+          "m",
+          2
+        ],
+        [
+          "4",
+          1
+        ],
+        [
+          "2",
+          1
+        ],
+        [
+          "resident",
+          1
+        ],
+        [
+          "8",
+          1
+        ],
+        [
+          "ii",
+          1
+        ],
+        [
+          "identification",
+          1
+        ],
+        [
+          "iii",
+          1
+        ]
+      ]
+    },
+    {
+      "formId": "pan-form-93-individual-en-supplied",
+      "page": 1,
+      "variant": "scale-1800",
+      "inferenceMs": 3122,
+      "sampledPssKb": 191248,
+      "referenceWords": 293,
+      "matchedWords": 273,
+      "wordBagRecall": 0.9317,
+      "wordBagPrecision": 0.9647,
+      "exactAnchorHits": 12,
+      "exactAnchorCount": 13,
+      "missingTop": [
+        [
+          "tick",
+          5
+        ],
+        [
+          "y",
+          4
+        ],
+        [
+          "m",
+          2
+        ],
+        [
+          "ii",
+          2
+        ],
+        [
+          "sign",
+          1
+        ],
+        [
+          "left",
+          1
+        ],
+        [
+          "d",
+          1
+        ],
+        [
+          "identification",
+          1
+        ],
+        [
+          "email",
+          1
+        ],
+        [
+          "id",
+          1
+        ],
+        [
+          "iii",
+          1
+        ]
+      ]
+    },
+    {
+      "formId": "pan-form-93-individual-en-supplied",
+      "page": 1,
+      "variant": "scale-3000",
+      "inferenceMs": 6520,
+      "sampledPssKb": 217924,
+      "referenceWords": 293,
+      "matchedWords": 274,
+      "wordBagRecall": 0.9352,
+      "wordBagPrecision": 0.9821,
+      "exactAnchorHits": 12,
+      "exactAnchorCount": 13,
+      "missingTop": [
+        [
+          "tick",
+          9
+        ],
+        [
+          "y",
+          4
+        ],
+        [
+          "d",
+          2
+        ],
+        [
+          "ii",
+          2
+        ],
+        [
+          "4",
+          1
+        ],
+        [
+          "identification",
+          1
+        ]
+      ]
+    },
+    {
+      "formId": "pan-form-93-individual-en-supplied",
+      "page": 4,
+      "variant": "clean",
+      "inferenceMs": 3157,
+      "sampledPssKb": 231522,
+      "referenceWords": 776,
+      "matchedWords": 664,
+      "wordBagRecall": 0.8557,
+      "wordBagPrecision": 0.9527,
+      "exactAnchorHits": 0,
+      "exactAnchorCount": 0,
+      "missingTop": [
+        [
+          "a",
+          23
+        ],
+        [
+          "s",
+          9
+        ],
+        [
+          "r",
+          9
+        ],
+        [
+          "n",
+          9
+        ],
+        [
+          "d",
+          6
+        ],
+        [
+          "y",
+          6
+        ],
+        [
+          "o",
+          5
+        ],
+        [
+          "i",
+          4
+        ],
+        [
+          "u",
+          4
+        ],
+        [
+          "m",
+          4
+        ],
+        [
+          "e",
+          2
+        ],
+        [
+          "identity",
+          2
+        ],
+        [
+          "1",
+          2
+        ],
+        [
+          "v",
+          2
+        ],
+        [
+          "k",
+          2
+        ]
+      ]
+    },
+    {
+      "formId": "pan-form-93-individual-en-supplied",
+      "page": 4,
+      "variant": "scale-1800",
+      "inferenceMs": 3944,
+      "sampledPssKb": 311447,
+      "referenceWords": 776,
+      "matchedWords": 655,
+      "wordBagRecall": 0.8441,
+      "wordBagPrecision": 0.952,
+      "exactAnchorHits": 0,
+      "exactAnchorCount": 0,
+      "missingTop": [
+        [
+          "a",
+          26
+        ],
+        [
+          "s",
+          11
+        ],
+        [
+          "r",
+          8
+        ],
+        [
+          "n",
+          8
+        ],
+        [
+          "d",
+          6
+        ],
+        [
+          "i",
+          5
+        ],
+        [
+          "1",
+          5
+        ],
+        [
+          "o",
+          5
+        ],
+        [
+          "u",
+          4
+        ],
+        [
+          "m",
+          4
+        ],
+        [
+          "y",
+          4
+        ],
+        [
+          "e",
+          3
+        ],
+        [
+          "v",
+          3
+        ],
+        [
+          "k",
+          3
+        ],
+        [
+          "b",
+          2
+        ]
+      ]
+    },
+    {
+      "formId": "pan-form-93-individual-en-supplied",
+      "page": 4,
+      "variant": "scale-3000",
+      "inferenceMs": 819,
+      "sampledPssKb": 380102,
+      "referenceWords": 776,
+      "matchedWords": 652,
+      "wordBagRecall": 0.8402,
+      "wordBagPrecision": 0.9532,
+      "exactAnchorHits": 0,
+      "exactAnchorCount": 0,
+      "missingTop": [
+        [
+          "a",
+          22
+        ],
+        [
+          "s",
+          10
+        ],
+        [
+          "n",
+          9
+        ],
+        [
+          "r",
+          8
+        ],
+        [
+          "d",
+          7
+        ],
+        [
+          "y",
+          6
+        ],
+        [
+          "i",
+          5
+        ],
+        [
+          "o",
+          5
+        ],
+        [
+          "m",
+          5
+        ],
+        [
+          "1",
+          4
+        ],
+        [
+          "v",
+          4
+        ],
+        [
+          "u",
+          4
+        ],
+        [
+          "b",
+          3
+        ],
+        [
+          "k",
+          3
+        ],
+        [
+          "as",
+          2
+        ]
+      ]
+    }
+  ]
+}

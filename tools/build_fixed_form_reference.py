@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 
 import pdfplumber
+from fixed_form_localizations import TITLES as LOCALIZED_TITLES
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "docs/testing/FIVE_FORM_FIELD_AUDIT_2026-12-03.md"
@@ -145,6 +146,9 @@ def main() -> None:
         rows, anchors = rows_by_id[form_id], ANCHORS[form_id]
         if len(rows) != len(anchors) or len(rows) != len(TAMIL_TITLES[form_id]):
             raise ValueError(f"Audit/anchor/title count differs for {form_id}")
+        localized = {lang: values.split("|") for lang, values in LOCALIZED_TITLES[form_id].items()}
+        if set(localized) != {"hi", "ml", "te", "kn"} or any(len(values) != len(rows) or any(not value.strip() for value in values) for values in localized.values()):
+            raise ValueError(f"Localized title count differs for {form_id}")
         fields = []
         with pdfplumber.open(pdf_path) as pdf:
             for index, (row, anchor) in enumerate(zip(rows, anchors), 1):
@@ -171,6 +175,8 @@ def main() -> None:
                     ),
                     "label": row["label"],
                     "titleTa": TAMIL_TITLES[form_id][index - 1],
+                    "titles": {"en": row["label"], "ta": TAMIL_TITLES[form_id][index - 1],
+                               **{lang: values[index - 1] for lang, values in localized.items()}},
                     "rule": row["rule"],
                     "ta": row["ta"],
                     "source": row["source"],

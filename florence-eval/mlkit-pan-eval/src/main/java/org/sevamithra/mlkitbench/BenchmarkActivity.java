@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Point;
+import android.os.Debug;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.util.Log;
@@ -26,20 +27,29 @@ public final class BenchmarkActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         TextView status = new TextView(this);
-        status.setText("Running local ML Kit OCR on the two evaluation pages…");
+        status.setText("Running local ML Kit OCR on blank evaluation forms…");
         setContentView(status);
         new Thread(() -> {
             try {
                 JSONArray results = new JSONArray();
+                JSONArray manifest;
+                try (InputStream input = getAssets().open("generated/manifest.json")) {
+                    byte[] bytes = input.readAllBytes();
+                    manifest = new JSONArray(new String(bytes, StandardCharsets.UTF_8));
+                } catch (java.io.FileNotFoundException missing) {
+                    manifest = new JSONArray();
+                    for (int page = 1; page <= 2; page++) manifest.put(new JSONObject().put("input", "pan-page-" + page + ".png"));
+                }
                 try (TextRecognizer recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)) {
-                    for (int page = 1; page <= 2; page++) {
-                        results.put(evaluatePage(recognizer, page));
+                    for (int page = 0; page < manifest.length(); page++) {
+                        results.put(evaluatePage(recognizer, manifest.getJSONObject(page)));
                     }
                 }
                 try (java.io.FileOutputStream out = openFileOutput("benchmark.json", MODE_PRIVATE)) {
                     out.write(results.toString(2).getBytes(StandardCharsets.UTF_8));
                 }
-                runOnUiThread(() -> status.setText("Finished OCR on both pages."));
+                int count=results.length();
+                runOnUiThread(() -> status.setText("Finished OCR on " + count + " blank pages."));
                 Log.i(TAG, "DONE");
             } catch (Exception error) {
                 runOnUiThread(() -> status.setText("Benchmark failed. See logcat."));
@@ -48,13 +58,14 @@ public final class BenchmarkActivity extends Activity {
         }, "mlkit-benchmark").start();
     }
 
-    private JSONObject evaluatePage(TextRecognizer recognizer, int page) throws Exception {
+    private JSONObject evaluatePage(TextRecognizer recognizer, JSONObject entry) throws Exception {
         long pageStart = SystemClock.elapsedRealtime();
         Bitmap bitmap;
-        try (InputStream input = getAssets().open("pan-page-" + page + ".png")) {
+        String asset=entry.getString("input");
+        try (InputStream input = getAssets().open(asset)) {
             bitmap = BitmapFactory.decodeStream(input);
         }
-        if (bitmap == null) throw new IllegalStateException("Could not decode page " + page);
+        if (bitmap == null) throw new IllegalStateException("Could not decode " + asset);
         try {
             long start = SystemClock.elapsedRealtime();
             Text text = Tasks.await(recognizer.process(InputImage.fromBitmap(bitmap, 0)), 90, TimeUnit.SECONDS);
@@ -72,12 +83,16 @@ public final class BenchmarkActivity extends Activity {
                     quads.put(quad);
                 }
             }
-            return new JSONObject()
-                .put("input", "pan-page-" + page + ".png")
+            Debug.MemoryInfo memory=new Debug.MemoryInfo();Debug.getMemoryInfo(memory);
+            JSONObject result=new JSONObject()
+                .put("input", asset)
                 .put("imageSize", new JSONArray().put(bitmap.getWidth()).put(bitmap.getHeight()))
                 .put("inferenceMs", inference)
                 .put("pageMs", SystemClock.elapsedRealtime() - pageStart)
+                .put("sampledPssKb",memory.getTotalPss())
                 .put("regions", new JSONObject().put("labels", labels).put("quad_boxes", quads));
+            for(String key:new String[]{"formId","pdf","page","variant"})if(entry.has(key))result.put(key,entry.get(key));
+            return result;
         } finally {
             bitmap.recycle();
         }

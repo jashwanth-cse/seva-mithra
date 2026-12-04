@@ -1,0 +1,514 @@
+{
+  "evaluatedEnglishPages": 9,
+  "allPages": 13,
+  "wordBagRecall": 0.9473,
+  "exactAnchorRecall": 0.873,
+  "medianInferenceMs": 2417,
+  "peakSampledPssMb": 259.2,
+  "method": "case-insensitive Latin alphanumeric multiset overlap against PDF extracted text and exact audited label-anchor substring recall; neither is CER/WER or field correctness",
+  "pages": [
+    {
+      "formId": "eci-form-6-en-supplied",
+      "page": 1,
+      "variant": "clean",
+      "inferenceMs": 4397,
+      "sampledPssKb": 212081,
+      "referenceWords": 398,
+      "matchedWords": 383,
+      "wordBagRecall": 0.9623,
+      "wordBagPrecision": 0.9746,
+      "exactAnchorHits": 14,
+      "exactAnchorCount": 17,
+      "missingTop": [
+        [
+          "d",
+          2
+        ],
+        [
+          "y",
+          2
+        ],
+        [
+          "name",
+          1
+        ],
+        [
+          "i",
+          1
+        ],
+        [
+          "if",
+          1
+        ],
+        [
+          "x",
+          1
+        ],
+        [
+          "3",
+          1
+        ],
+        [
+          "2",
+          1
+        ],
+        [
+          "item",
+          1
+        ],
+        [
+          "am",
+          1
+        ],
+        [
+          "following",
+          1
+        ],
+        [
+          "xii",
+          1
+        ],
+        [
+          "taluqa",
+          1
+        ]
+      ]
+    },
+    {
+      "formId": "eci-form-6-en-supplied",
+      "page": 2,
+      "variant": "clean",
+      "inferenceMs": 2550,
+      "sampledPssKb": 217344,
+      "referenceWords": 535,
+      "matchedWords": 529,
+      "wordBagRecall": 0.9888,
+      "wordBagPrecision": 0.9869,
+      "exactAnchorHits": 10,
+      "exactAnchorCount": 10,
+      "missingTop": [
+        [
+          "i",
+          3
+        ],
+        [
+          "iii",
+          1
+        ],
+        [
+          "etc",
+          1
+        ],
+        [
+          "acknowledgement",
+          1
+        ]
+      ]
+    },
+    {
+      "formId": "eci-form-8-en-supplied",
+      "page": 1,
+      "variant": "clean",
+      "inferenceMs": 21943,
+      "sampledPssKb": 199351,
+      "referenceWords": 358,
+      "matchedWords": 353,
+      "wordBagRecall": 0.986,
+      "wordBagPrecision": 0.9888,
+      "exactAnchorHits": 6,
+      "exactAnchorCount": 7,
+      "missingTop": [
+        [
+          "id",
+          2
+        ],
+        [
+          "i",
+          1
+        ],
+        [
+          "ii",
+          1
+        ],
+        [
+          "taluqa",
+          1
+        ]
+      ]
+    },
+    {
+      "formId": "eci-form-8-en-supplied",
+      "page": 2,
+      "variant": "clean",
+      "inferenceMs": 2901,
+      "sampledPssKb": 207226,
+      "referenceWords": 454,
+      "matchedWords": 449,
+      "wordBagRecall": 0.989,
+      "wordBagPrecision": 0.9912,
+      "exactAnchorHits": 8,
+      "exactAnchorCount": 9,
+      "missingTop": [
+        [
+          "i",
+          3
+        ],
+        [
+          "8",
+          1
+        ],
+        [
+          "hereby",
+          1
+        ]
+      ]
+    },
+    {
+      "formId": "pan-form-93-individual-en-supplied",
+      "page": 1,
+      "variant": "clean",
+      "inferenceMs": 5450,
+      "sampledPssKb": 229765,
+      "referenceWords": 293,
+      "matchedWords": 271,
+      "wordBagRecall": 0.9249,
+      "wordBagPrecision": 0.9855,
+      "exactAnchorHits": 12,
+      "exactAnchorCount": 13,
+      "missingTop": [
+        [
+          "tick",
+          7
+        ],
+        [
+          "y",
+          4
+        ],
+        [
+          "d",
+          2
+        ],
+        [
+          "m",
+          2
+        ],
+        [
+          "4",
+          1
+        ],
+        [
+          "2",
+          1
+        ],
+        [
+          "resident",
+          1
+        ],
+        [
+          "8",
+          1
+        ],
+        [
+          "ii",
+          1
+        ],
+        [
+          "identification",
+          1
+        ],
+        [
+          "iii",
+          1
+        ]
+      ]
+    },
+    {
+      "formId": "pan-form-93-individual-en-supplied",
+      "page": 2,
+      "variant": "clean",
+      "inferenceMs": 1382,
+      "sampledPssKb": 243793,
+      "referenceWords": 311,
+      "matchedWords": 298,
+      "wordBagRecall": 0.9582,
+      "wordBagPrecision": 0.9707,
+      "exactAnchorHits": 5,
+      "exactAnchorCount": 7,
+      "missingTop": [
+        [
+          "tick",
+          5
+        ],
+        [
+          "identity",
+          4
+        ],
+        [
+          "ii",
+          2
+        ],
+        [
+          "iii",
+          2
+        ]
+      ]
+    },
+    {
+      "formId": "pan-form-93-individual-en-supplied",
+      "page": 3,
+      "variant": "clean",
+      "inferenceMs": 926,
+      "sampledPssKb": 252221,
+      "referenceWords": 240,
+      "matchedWords": 228,
+      "wordBagRecall": 0.95,
+      "wordBagPrecision": 0.9744,
+      "exactAnchorHits": 0,
+      "exactAnchorCount": 0,
+      "missingTop": [
+        [
+          "iii",
+          2
+        ],
+        [
+          "expanded",
+          1
+        ],
+        [
+          "t",
+          1
+        ],
+        [
+          "he",
+          1
+        ],
+        [
+          "ii",
+          1
+        ],
+        [
+          "area",
+          1
+        ],
+        [
+          "locality",
+          1
+        ],
+        [
+          "viii",
+          1
+        ],
+        [
+          "4",
+          1
+        ],
+        [
+          "n",
+          1
+        ],
+        [
+          "identity",
+          1
+        ]
+      ]
+    },
+    {
+      "formId": "pan-form-93-individual-en-supplied",
+      "page": 4,
+      "variant": "clean",
+      "inferenceMs": 2417,
+      "sampledPssKb": 265374,
+      "referenceWords": 776,
+      "matchedWords": 664,
+      "wordBagRecall": 0.8557,
+      "wordBagPrecision": 0.9527,
+      "exactAnchorHits": 0,
+      "exactAnchorCount": 0,
+      "missingTop": [
+        [
+          "a",
+          23
+        ],
+        [
+          "s",
+          9
+        ],
+        [
+          "r",
+          9
+        ],
+        [
+          "n",
+          9
+        ],
+        [
+          "d",
+          6
+        ],
+        [
+          "y",
+          6
+        ],
+        [
+          "o",
+          5
+        ],
+        [
+          "i",
+          4
+        ],
+        [
+          "u",
+          4
+        ],
+        [
+          "m",
+          4
+        ],
+        [
+          "e",
+          2
+        ],
+        [
+          "identity",
+          2
+        ],
+        [
+          "1",
+          2
+        ],
+        [
+          "v",
+          2
+        ],
+        [
+          "k",
+          2
+        ]
+      ]
+    },
+    {
+      "formId": "pan-form-93-individual-en-supplied",
+      "page": 5,
+      "variant": "clean",
+      "inferenceMs": 1788,
+      "sampledPssKb": 259730,
+      "referenceWords": 526,
+      "matchedWords": 511,
+      "wordBagRecall": 0.9715,
+      "wordBagPrecision": 0.9789,
+      "exactAnchorHits": 0,
+      "exactAnchorCount": 0,
+      "missingTop": [
+        [
+          "1",
+          2
+        ],
+        [
+          "0",
+          2
+        ],
+        [
+          "mandatory",
+          1
+        ],
+        [
+          "9",
+          1
+        ],
+        [
+          "5",
+          1
+        ],
+        [
+          "iii",
+          1
+        ],
+        [
+          "7",
+          1
+        ],
+        [
+          "officer",
+          1
+        ],
+        [
+          "utiitsl",
+          1
+        ],
+        [
+          "protean",
+          1
+        ],
+        [
+          "persons",
+          1
+        ],
+        [
+          "referred",
+          1
+        ],
+        [
+          "communication",
+          1
+        ]
+      ]
+    },
+    {
+      "formId": "kerala-ign-old-age-pension-ml-supplied",
+      "page": 1,
+      "variant": "clean",
+      "inferenceMs": 742,
+      "sampledPssKb": 264541,
+      "referenceWords": null,
+      "matchedWords": null,
+      "wordBagRecall": null,
+      "wordBagPrecision": null,
+      "exactAnchorHits": null,
+      "exactAnchorCount": null,
+      "missingTop": null
+    },
+    {
+      "formId": "kerala-ign-old-age-pension-ml-supplied",
+      "page": 2,
+      "variant": "clean",
+      "inferenceMs": 664,
+      "sampledPssKb": 263237,
+      "referenceWords": null,
+      "matchedWords": null,
+      "wordBagRecall": null,
+      "wordBagPrecision": null,
+      "exactAnchorHits": null,
+      "exactAnchorCount": null,
+      "missingTop": null
+    },
+    {
+      "formId": "kerala-agricultural-labour-pension-ml-supplied",
+      "page": 1,
+      "variant": "clean",
+      "inferenceMs": 664,
+      "sampledPssKb": 263641,
+      "referenceWords": null,
+      "matchedWords": null,
+      "wordBagRecall": null,
+      "wordBagPrecision": null,
+      "exactAnchorHits": null,
+      "exactAnchorCount": null,
+      "missingTop": null
+    },
+    {
+      "formId": "kerala-agricultural-labour-pension-ml-supplied",
+      "page": 2,
+      "variant": "clean",
+      "inferenceMs": 23646,
+      "sampledPssKb": 247599,
+      "referenceWords": null,
+      "matchedWords": null,
+      "wordBagRecall": null,
+      "wordBagPrecision": null,
+      "exactAnchorHits": null,
+      "exactAnchorCount": null,
+      "missingTop": null
+    }
+  ]
+}
