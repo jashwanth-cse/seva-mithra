@@ -3,6 +3,7 @@
 .vscode/
 *.iml
 .gradle/
+.tools/
 **/.gradle/
 **/build/
 **/android-user/
