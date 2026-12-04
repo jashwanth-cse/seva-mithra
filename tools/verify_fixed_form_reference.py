@@ -14,7 +14,9 @@ ASSETS = ROOT / "offline-demo/src/main/assets"
 def main() -> None:
     reference = json.loads((ASSETS / "fixed_form_reference.json").read_text(encoding="utf-8"))
     manifest = json.loads((ROOT / "docs/testing/five_form_reference_manifest.json").read_text(encoding="utf-8"))
-    tokens = json.loads((ASSETS / "tts/guide_tokens.json").read_text(encoding="utf-8"))["languages"]["ta"]
+    tokens = json.loads((ASSETS / "tts/guide_tokens.json").read_text(encoding="utf-8"))["languages"]
+    translations = json.loads((ASSETS / "fixed_guidance_multilingual.json").read_text(encoding="utf-8"))
+    assert translations["sourceSha256"] == hashlib.sha256((ASSETS / "fixed_form_reference.json").read_bytes()).hexdigest()
     indexed = {form["sha256"]: form for form in reference["forms"]}
     assert len(indexed) == len(reference["forms"]) == len(manifest["forms"]) == 5
     all_ids = set()
@@ -47,9 +49,11 @@ def main() -> None:
             assert field["titleTa"].strip() and len(field["titleTa"]) <= 40, field["id"]
             assert field["ta"].strip(), field["id"]
             assert "சொல்லுங்க" not in field["ta"] and "சொல்லுங்கள்" not in field["ta"], field["id"]
-            entry = tokens[field["id"]]
-            assert entry["sha256"] == hashlib.sha256(field["ta"].encode("utf-8")).hexdigest(), field["id"]
-            assert entry["chunks"] and all(entry["chunks"]), field["id"]
+            for language in ("en", "hi", "ta", "ml", "te", "kn"):
+                content = field["ta"] if language == "ta" else translations["fields"][field["id"]][language]
+                entry = tokens[language][field["id"]]
+                assert entry["sha256"] == hashlib.sha256(content.encode("utf-8")).hexdigest(), (field["id"], language)
+                assert entry["chunks"] and all(entry["chunks"]), (field["id"], language)
         print(f"{form['title']}: {sum(per_page)} guided groups; page counts {per_page}")
         if form["id"].startswith("pan-form-93"):
             assert per_page[2:] == [0, 0, 0], "PAN instruction pages must not become form fields"
@@ -60,7 +64,7 @@ def main() -> None:
                               for field in form["fields"]) for page in (1, 2)]
                 assert actual == counts, (branch, actual, counts)
                 print(f"  Form 8 purpose {branch}: page counts {actual}")
-    print("PASS: 5 exact PDF hashes, 85 guided groups, six-language draft titles, positions and Tamil speech text")
+    print("PASS: 5 exact PDF hashes, 85 guided groups, six-language draft titles, positions and speech text")
 
 
 if __name__ == "__main__":

@@ -58,6 +58,7 @@ final class IndicVoiceEngine {
 
   private File root(){File f=new File(context.getFilesDir(),"tts-v1");if(!f.exists()&&!f.mkdirs())throw new IllegalStateException("Cannot create private voice storage");return f;}
   private JSONObject languageInfo(String code) throws Exception{return catalog.getJSONObject("languages").getJSONObject(code);}
+  boolean isBundled(String code){try{return languageInfo(code).getBoolean("bundled");}catch(Exception ignored){return false;}}
   boolean isInstalled(String code){
     try {
       JSONObject info=languageInfo(code);File folder=new File(context.getFilesDir(),"tts-v1/"+code);

@@ -30,7 +30,7 @@
       }
     },
     "hi": {
-      "bundled": true,
+      "bundled": false,
       "revision": "ccd6b151e33eddc3a2d0afc6bdf582d63a83b0b7",
       "repo": "sulabhkatiyar/indic-tiny-tts-hindi",
       "language_id": 1,
@@ -54,7 +54,7 @@
       }
     },
     "ta": {
-      "bundled": true,
+      "bundled": false,
       "revision": "39997481d9297ea3fb0ae2d417fe6b91f17cf1d7",
       "repo": "sulabhkatiyar/indic-tiny-tts-tamil",
       "language_id": 7,

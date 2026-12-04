@@ -1,5 +1,7 @@
 # SevaMithra
 
+<p align="center"><img src="app-logo.png" alt="SevaMithra multilingual form and voice logo" width="180" /></p>
+
 **SevaMithra helps people fill government application forms with visual and multilingual voice guidance without internet.**
 
 <p align="center">
@@ -12,11 +14,11 @@
   <img src="docs/architecture-assets/litert.png" alt="LiteRT" height="48" />
 </p>
 
-<p align="center"><strong>Native Android · On-device OCR · EmbeddingGemma field matching · Reviewed guidance · Offline speech</strong></p>
+<p align="center"><strong>Native Android · On-device OCR · EmbeddingGemma field matching · Versioned guidance · Offline speech</strong></p>
 
 Government forms can be difficult when a field is unfamiliar, the user prefers another language, or the right supporting document is unclear. SevaMithra is designed to guide the person through a form one field at a time. It highlights the printed field, explains what it asks in simple language, and speaks the guidance aloud. Its intended document workflow reads a person's supporting documents **on their phone**, proposes answers with visible source evidence, and lets the person review a filled-form preview.
 
-> **Current state:** This repository contains an Android form-guidance prototype, not a finished identity-document product. The active catalog supports selected fields on official ECI Form 6, ECI Form 8, and UIDAI Form 1. The legacy PAN Form 49A is deliberately flagged as unsupported until its guide is reviewed. Supporting-document extraction, filled preview, and the full security controls in the architecture are still to be implemented and validated. See the [project context](docs/PROJECT_CONTEXT.md) for exact decisions and status.
+> **Current state:** This repository contains a testable Android form-guidance MVP, not a finished identity-document product. It has an OCR-matched catalog for selected fields on ECI Form 6, ECI Form 8, and UIDAI Form 1, plus exact-version guides for five pinned blank PDFs. Their guide text is an **unreviewed draft** in six languages. The legacy PAN Form 49A remains unsupported. Supporting-document extraction, filled preview, and the full security controls in the architecture still need implementation. See the [project context](docs/PROJECT_CONTEXT.md) for decisions and status.
 
 ## Product flow
 
@@ -32,7 +34,7 @@ flowchart LR
     D -->|Uncertain form or field| I[Confirm, retake, or leave blank]
 ```
 
-The guide, rather than an AI-generated answer, is the authority for field meanings and accepted-document rules. **EmbeddingGemma finds the closest known field; it does not generate guidance or decide which documents are accepted.** Wrong or uncertain values must stay blank until the user reviews them.
+The versioned guide, rather than an AI-generated answer, is the source for field explanations. Its accepted-document wording needs official-source and expert review before real applications. **EmbeddingGemma finds the closest known field; it does not generate or translate guidance or decide which documents are accepted.** Wrong or uncertain values must stay blank until the user reviews them.
 
 ## Architecture
 
@@ -47,14 +49,15 @@ The target design keeps citizen forms, document images, OCR text, extracted valu
 | Component | Current repository | Target product |
 | --- | --- | --- |
 | Android app | Native Java prototype; `arm64-v8a` APK | Secure, accessible form and document workflow for 4 GB RAM phones |
+| Brand | Original full-colour logo on the launcher, system splash and in-app screens; adaptive icon has no monochrome variant | Check appearance across OEM launchers and display densities |
 | Form intake | Android picker accepts a complete PDF or image; PDF pages render in the zoomable viewer | Private CameraX capture and bounded import |
 | Text recognition | Bundled ML Kit **Latin** OCR; text plus bounding boxes | Validate other scripts and document types on target devices |
 | Field matching | ML Kit + EmbeddingGemma for cataloged forms; exact SHA-256 reference positions for the five pinned blank test PDFs | Version and geometry checks for photographed forms and changed PDFs |
-| Guidance | Draft six-language text for 26 existing catalog fields; 85 additional guidance groups in Tamil for the five pinned PDFs | Expert-reviewed, individual field scripts and document-specific branching |
-| Speech | Indic Tiny TTS ONNX voices with a shared vocoder; English, Hindi, and Tamil bundled, three more installed on first selection | Review pronunciation and timing on 4 GB phones; speak only reviewed guidance, never extracted ID values |
+| Guidance | Draft six-language text for 26 OCR catalog fields and 85 groups in five pinned PDFs; text and speech tokens checked for consistency | Native-speaker and form-expert review of each language and document rule |
+| Speech | Indic Tiny TTS ONNX with English and a shared vocoder bundled; the other five voices download once when selected | Review pronunciation and timing on 4 GB phones; never speak extracted ID values |
 | Private documents | No identity-document retention feature yet | Encrypted app-private retention, user review, deletion, and security tests |
 
-The initial voice integration was tested on a Vivo T3 5G with all six language packs installed in app-private storage. The first-audio and storage measurements are in the [voice integration report](docs/testing/VOICE_INTEGRATION_REPORT.md). A later [voice cutoff and guidance fix](docs/testing/VOICE_AND_GUIDANCE_FIX_2026-12-03.md) adds field-specific multilingual text and stricter playback completion. The [five-form audit](docs/testing/FIVE_FORM_FIELD_AUDIT_2026-12-03.md) and [PDF implementation report](docs/testing/FIVE_FORM_DEVICE_IMPLEMENTATION_2026-12-03.md) describe the exact-version reference path and its limits. App text remains draft guidance requiring expert and native-speaker review. Real camera photos and full privacy release tests remain validation work.
+The initial voice integration was tested on a Vivo T3 5G with all six language packs installed in app-private storage. The first-audio and storage measurements are in the [voice integration report](docs/testing/VOICE_INTEGRATION_REPORT.md). The [six-language end-to-end report](docs/testing/SIX_LANGUAGE_E2E_2026-12-04.md), [five-form audit](docs/testing/FIVE_FORM_FIELD_AUDIT_2026-12-03.md), and [PDF implementation report](docs/testing/FIVE_FORM_DEVICE_IMPLEMENTATION_2026-12-03.md) state measured results and limits. App text needs native-speaker and form-expert review. Real camera photos and full privacy release tests remain validation work.
 
 ## Build and run the prototype
 
@@ -76,7 +79,7 @@ Set-Location .\offline-demo
 adb install -r .\build\outputs\apk\debug\sevamithra-offline-demo-debug.apk
 ```
 
-The voice-fetch script verifies pinned SHA-256 hashes; model weights are gitignored. The debug APK is for evaluation. The three optional voice packs download from pinned Hugging Face revisions when selected, are verified, and are stored in app-private files. After installation, those packs work offline. A signed release build, real-photo testing, and the security checks below are required before asking people to use real identity documents.
+The voice-fetch script verifies pinned SHA-256 hashes; model weights are gitignored. The five optional voice packs download from pinned Hugging Face revisions when selected, are verified, and are stored in app-private files. After installation, those packs work offline. The MVP APK is for evaluation with blank forms. Real-photo testing, expert review, and the security checks below are required before asking people to use real identity documents.
 
 **Voice attribution:** Indic Tiny TTS acoustic models by Sulabh Katiyar are [CC BY 4.0](https://huggingface.co/sulabhkatiyar/indic-tiny-tts-tamil/blob/main/LICENSE.md); Rasa training data is by AI4Bharat (CC BY 4.0); the shared Vocos vocoder by Charactr is MIT licensed. ONNX Runtime is MIT licensed. The app also displays these credits.
 

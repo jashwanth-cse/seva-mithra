@@ -107,8 +107,15 @@ final class FormCatalog {
       }
       double threshold=pass==1?0.90:0.82;
       if(bestField==null||best<threshold||best-second<0.10)continue;
-      if(selected.containsKey(bestField.id))continue;
       Rect box=line.getBoundingBox();if(box==null)continue;
+      Label prior=selected.get(bestField.id);
+      if(prior!=null){
+        // ML Kit's block order can put a lower duplicate label before the
+        // upper one. For a field with several printed aliases, guide from the
+        // first visible label instead of the first OCR result.
+        if(pass==2&&prior.pass.equals("alias"))continue;
+        if(prior.box.top<box.top||(prior.box.top==box.top&&prior.lexicalScore>=best))continue;
+      }
       selected.put(bestField.id,new Label(bestField,line.getText(),box,best,pass==1?"alias":"fuzzy"));
     }
     // The UIDAI form prints Gender and Date of Birth on the same OCR line.

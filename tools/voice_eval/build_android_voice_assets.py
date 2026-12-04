@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "offline-demo/src/main/assets/tts"
 SOURCE = ROOT / ".model-cache"
 LANGS = {"en": "english", "hi": "hindi", "ta": "tamil", "ml": "malayalam", "te": "telugu", "kn": "kannada"}
-BUNDLED = {"en", "hi", "ta"}
+BUNDLED = {"en"}
 REVISIONS = {
     "en": "bc79a9779ec01a1679e9245cf59296a4630dfcdd",
     "hi": "ccd6b151e33eddc3a2d0afc6bdf582d63a83b0b7",
@@ -39,6 +39,12 @@ def main() -> None:
     tokens = {"version": 1, "languages": {}}
     for code, language in LANGS.items():
         folder = SOURCE / f"indic-tiny-{language}"
+        if code not in BUNDLED:
+            stale = ASSETS / code
+            for graph in ("text_encoder", "flow_decoder"):
+                (stale / f"{graph}.onnx").unlink(missing_ok=True)
+            if stale.is_dir() and not any(stale.iterdir()):
+                stale.rmdir()
         sys.path.insert(0, str(folder))
         from indic_tiny_tts import TinyTTSOnnx
 
@@ -75,16 +81,16 @@ def main() -> None:
             if not chunks:
                 raise ValueError(f"No speech tokens for {code}/{field_id}")
             entries[field_id] = {"sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "chunks": chunks}
-        if code == "ta":
-            for form in FIXED:
-                for field in form["fields"]:
-                    if field["skip"]:
-                        continue
-                    text = field["ta"]
-                    chunks = [tts._ids(chunk) for chunk in tts._chunks(tts.normalize(text))]
-                    if not chunks:
-                        raise ValueError(f"No speech tokens for {code}/{field['id']}")
-                    entries[field["id"]] = {"sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "chunks": chunks}
+        fixed_translations = json.loads((ROOT / "offline-demo/src/main/assets/fixed_guidance_multilingual.json").read_text(encoding="utf-8"))["fields"]
+        for form in FIXED:
+            for field in form["fields"]:
+                if field["skip"]:
+                    continue
+                text = field["ta"] if code == "ta" else fixed_translations[field["id"]][code]
+                chunks = [tts._ids(chunk) for chunk in tts._chunks(tts.normalize(text))]
+                if not chunks:
+                    raise ValueError(f"No speech tokens for {code}/{field['id']}")
+                entries[field["id"]] = {"sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "chunks": chunks}
         tokens["languages"][code] = entries
         sys.path.pop(0)
         for key in tuple(sys.modules):

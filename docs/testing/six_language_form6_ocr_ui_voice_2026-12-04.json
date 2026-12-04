@@ -1,0 +1,56 @@
+[
+  {
+    "language": "en",
+    "fieldTitle": "Your name  ·  1/8",
+    "guidance": "Write your name in the language requested by this section. The form also has a separate English block-letter section. Check both spellings before moving on.",
+    "voiceEnabled": true,
+    "pageArrows": 0,
+    "voiceLog": "I/SevaMithraVoice(  398): loadMs=381 firstAudioMs=786 synthesisMs=1721 playbackMs=12174 audioDurationMs=11346 language=en field=eci6_name",
+    "voiceSuccess": true
+  },
+  {
+    "language": "ta",
+    "fieldTitle": "உங்கள் பெயர்  ·  1/8",
+    "guidance": "முதலில் உங்கள் பெயரை எழுதலாம். இந்த இடத்தில் மாநிலத்தின் அலுவல் மொழியில் முதல் பெயரும் நடுப்பெயரும் எழுதுங்கள்; குடும்பப் பெயருக்குத் தனி இடம் உள்ளது. கீழே ஆங்கில பெரிய எழுத்துகளுக்கான இடத்தையும் பார்த்து, இரண்டு எழுத்துப்பிழைகளையும் சரிபாருங்கள்.",
+    "voiceEnabled": true,
+    "pageArrows": 0,
+    "voiceLog": "I/SevaMithraVoice(  398): loadMs=211 firstAudioMs=347 synthesisMs=2448 playbackMs=17493 audioDurationMs=16584 language=ta field=eci6_name",
+    "voiceSuccess": true
+  },
+  {
+    "language": "hi",
+    "fieldTitle": "आपका नाम  ·  1/8",
+    "guidance": "पहले अपना नाम भरते हैं। इस हिस्से में राज्य की आधिकारिक भाषा में पहला और बीच का नाम लिखें, फिर उपनाम अलग जगह लिखें। नीचे अंग्रेज़ी के बड़े अक्षरों वाला हिस्सा भी है; दोनों वर्तनी जाँच लें।",
+    "voiceEnabled": true,
+    "pageArrows": 0,
+    "voiceLog": "I/SevaMithraVoice(  398): loadMs=225 firstAudioMs=347 synthesisMs=2175 playbackMs=16410 audioDurationMs=15560 language=hi field=eci6_name",
+    "voiceSuccess": true
+  },
+  {
+    "language": "ml",
+    "fieldTitle": "നിങ്ങളുടെ പേര്  ·  1/8",
+    "guidance": "ആദ്യം നിങ്ങളുടെ പേര് എഴുതാം. ഈ ഭാഗത്ത് സംസ്ഥാനത്തിന്റെ ഔദ്യോഗിക ഭാഷയിൽ ആദ്യ പേരും നടുപേരും എഴുതൂ; കുടുംബപ്പേരിന് വേറെ ഇടമുണ്ട്. താഴെയുള്ള ഇംഗ്ലീഷ് വലിയ അക്ഷരങ്ങളിലുള്ള ഭാഗവും പൂരിപ്പിച്ച് രണ്ട് പേരിന്റെയും അക്ഷരങ്ങൾ പരിശോധിക്കൂ.",
+    "voiceEnabled": true,
+    "pageArrows": 0,
+    "voiceLog": "I/SevaMithraVoice(  398): loadMs=212 firstAudioMs=287 synthesisMs=2322 playbackMs=17628 audioDurationMs=17096 language=ml field=eci6_name",
+    "voiceSuccess": true
+  },
+  {
+    "language": "kn",
+    "fieldTitle": "ನಿಮ್ಮ ಹೆಸರು  ·  1/8",
+    "guidance": "ಮೊದಲು ನಿಮ್ಮ ಹೆಸರನ್ನು ಬರೆಯೋಣ. ಇಲ್ಲಿ ರಾಜ್ಯದ ಅಧಿಕೃತ ಭಾಷೆಯಲ್ಲಿ ಮೊದಲ ಮತ್ತು ಮಧ್ಯದ ಹೆಸರನ್ನು ಬರೆಯಿರಿ; ಕುಟುಂಬದ ಹೆಸರಿಗೆ ಪ್ರತ್ಯೇಕ ಜಾಗ ಇದೆ. ಕೆಳಗಿನ ಇಂಗ್ಲಿಷ್ ದೊಡ್ಡ ಅಕ್ಷರಗಳ ಭಾಗವನ್ನೂ ತುಂಬಿ, ಎರಡರ ಅಕ್ಷರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+    "voiceEnabled": true,
+    "pageArrows": 0,
+    "voiceLog": "I/SevaMithraVoice(  398): loadMs=229 firstAudioMs=490 synthesisMs=3051 playbackMs=22178 audioDurationMs=20722 language=kn field=eci6_name",
+    "voiceSuccess": true
+  },
+  {
+    "language": "te",
+    "fieldTitle": "మీ పేరు  ·  1/8",
+    "guidance": "ముందుగా మీ పేరు రాద్దాం. ఇక్కడ రాష్ట్ర అధికార భాషలో మొదటి పేరు, మధ్య పేరు రాయండి; ఇంటి పేరుకు వేరే చోటు ఉంది. కింద ఇంగ్లీష్ పెద్ద అక్షరాల భాగాన్ని కూడా నింపి, రెండు చోట్ల స్పెల్లింగ్ చూసుకోండి.",
+    "voiceEnabled": true,
+    "pageArrows": 0,
+    "voiceLog": "I/SevaMithraVoice(  398): loadMs=247 firstAudioMs=395 synthesisMs=2454 playbackMs=16961 audioDurationMs=15986 language=te field=eci6_name",
+    "voiceSuccess": true
+  }
+]

@@ -1,9 +1,12 @@
 plugins { id 'com.android.application' version '8.5.0' }
+def releaseSigningFile = file('android-user/release-signing.properties')
+def releaseSigning = new Properties()
+if (releaseSigningFile.isFile()) releaseSigningFile.withInputStream { releaseSigning.load(it) }
 android {
   namespace 'org.sevamithra.offlinedemo'
   compileSdk 34
-  if (file('android-user/debug.keystore').exists()) {
-    signingConfigs {
+  signingConfigs {
+    if (file('android-user/debug.keystore').exists()) {
       debug {
         storeFile file('android-user/debug.keystore')
         storePassword 'android'
@@ -11,9 +14,24 @@ android {
         keyPassword 'android'
       }
     }
+    if (releaseSigningFile.isFile()) {
+      release {
+        storeFile file(releaseSigning.getProperty('storeFile'))
+        storePassword releaseSigning.getProperty('storePassword')
+        keyAlias releaseSigning.getProperty('keyAlias')
+        keyPassword releaseSigning.getProperty('keyPassword')
+      }
+    }
   }
-  defaultConfig { applicationId 'org.sevamithra.offlinedemo'; minSdk 26; targetSdk 34; ndk { abiFilters 'arm64-v8a' } }
+  defaultConfig { applicationId 'org.sevamithra.offlinedemo'; minSdk 26; targetSdk 34; versionCode 1; versionName '0.1.0'; ndk { abiFilters 'arm64-v8a' } }
   androidResources { noCompress += ['tflite'] }
+  buildTypes {
+    release {
+      if (releaseSigningFile.isFile()) signingConfig signingConfigs.release
+      minifyEnabled false
+      shrinkResources false
+    }
+  }
 }
 dependencies {
   implementation 'com.google.mlkit:text-recognition:16.0.1'
@@ -25,7 +43,7 @@ dependencies {
 
 tasks.register('verifyBundledVoiceAssets') {
   doLast {
-    def voiceFiles = ['shared/vocoder.onnx'] + ['en', 'hi', 'ta'].collectMany { lang ->
+    def voiceFiles = ['shared/vocoder.onnx'] + ['en'].collectMany { lang ->
       ["${lang}/text_encoder.onnx", "${lang}/flow_decoder.onnx"]
     }
     def missing = voiceFiles.findAll { !file("src/main/assets/tts/${it}").isFile() }

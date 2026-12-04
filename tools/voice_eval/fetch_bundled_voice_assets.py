@@ -1,4 +1,4 @@
-"""Fetch pinned English, Hindi and Tamil ONNX files for building the APK.
+"""Fetch the pinned English voice and shared vocoder for building the APK.
 
 Only model weights are downloaded. They are gitignored; catalog.json pins every hash.
 """

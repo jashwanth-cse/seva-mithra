@@ -1,0 +1,57 @@
+{
+  "source": "selected-image",
+  "formId": "eci-form-6-en",
+  "page": 1,
+  "pages": 1,
+  "language": "te",
+  "offlinePermission": true,
+  "ocrMs": 740.822539,
+  "ocrLines": 90,
+  "modelInitMs": 0,
+  "modelCalls": 0,
+  "matchedCandidates": [
+    {
+      "field": "eci6_name",
+      "pass": "alias",
+      "lexicalScore": 0.96
+    },
+    {
+      "field": "eci6_relative",
+      "pass": "fuzzy",
+      "lexicalScore": 0.976923076923077
+    },
+    {
+      "field": "eci6_mobile",
+      "pass": "alias",
+      "lexicalScore": 0.96
+    },
+    {
+      "field": "eci6_aadhaar",
+      "pass": "alias",
+      "lexicalScore": 0.96
+    },
+    {
+      "field": "eci6_gender",
+      "pass": "alias",
+      "lexicalScore": 0.96
+    },
+    {
+      "field": "eci6_dob",
+      "pass": "alias",
+      "lexicalScore": 0.96
+    },
+    {
+      "field": "eci6_age_proof",
+      "pass": "alias",
+      "lexicalScore": 0.96
+    },
+    {
+      "field": "eci6_address",
+      "pass": "alias",
+      "lexicalScore": 1
+    }
+  ],
+  "sampledPssKb": 406438,
+  "totalMs": 833.526846,
+  "status": "ok"
+}

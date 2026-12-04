@@ -1,0 +1,44 @@
+[
+  {
+    "language": "en",
+    "fieldTitle": "Assembly or Parliamentary constituency number and name  ·  1/16",
+    "guidance": "Let's start with your constituency. Write its official number and name here. If you are unsure, check with the election office instead of guessing.",
+    "voiceSuccess": true,
+    "voiceLog": "12-04 15:41:46.180 19487 19487 I SevaMithraVoice: loadMs=323 firstAudioMs=472 synthesisMs=1856 playbackMs=11634 audioDurationMs=10930 language=en field=eci-form-6-en-02"
+  },
+  {
+    "language": "ta",
+    "fieldTitle": "தொகுதி விவரம்  ·  1/16",
+    "guidance": "நீங்க வசிக்கும் தொகுதியின் பெயரும் எண்ணும் தெரியுமா? தெரியலைன்னா தேர்தல் அலுவலகத்துல சரிபார்க்கலாம்; ஊகிக்க வேண்டாம்.",
+    "voiceSuccess": true,
+    "voiceLog": "12-04 15:45:43.998 19487 19487 I SevaMithraVoice: loadMs=194 firstAudioMs=574 synthesisMs=1128 playbackMs=8910 audioDurationMs=8284 language=ta field=eci-form-6-en-02"
+  },
+  {
+    "language": "hi",
+    "fieldTitle": "निर्वाचन क्षेत्र  ·  1/16",
+    "guidance": "आइए आपके निर्वाचन क्षेत्र से शुरुआत करते हैं। इसका आधिकारिक नंबर और नाम यहां लिखें. यदि आप अनिश्चित हैं, तो अनुमान लगाने के बजाय चुनाव कार्यालय से जांच करें।",
+    "voiceSuccess": true,
+    "voiceLog": "12-04 15:46:08.435 19487 19487 I SevaMithraVoice: loadMs=203 firstAudioMs=587 synthesisMs=1890 playbackMs=14405 audioDurationMs=13800 language=hi field=eci-form-6-en-02"
+  },
+  {
+    "language": "ml",
+    "fieldTitle": "മണ്ഡല വിവരം  ·  1/16",
+    "guidance": "നിങ്ങളുടെ മണ്ഡലത്തിൽ നിന്ന് തുടങ്ങാം. അതിൻ്റെ ഔദ്യോഗിക നമ്പറും പേരും ഇവിടെ എഴുതുക. നിങ്ങൾക്ക് ഉറപ്പില്ലെങ്കിൽ, ഊഹിക്കുന്നതിന് പകരം തിരഞ്ഞെടുപ്പ് ഓഫീസുമായി ബന്ധപ്പെടുക.",
+    "voiceSuccess": true,
+    "voiceLog": "12-04 15:46:31.315 19487 19487 I SevaMithraVoice: loadMs=279 firstAudioMs=421 synthesisMs=1573 playbackMs=11997 audioDurationMs=11560 language=ml field=eci-form-6-en-02"
+  },
+  {
+    "language": "kn",
+    "fieldTitle": "ಕ್ಷೇತ್ರದ ವಿವರ  ·  1/16",
+    "guidance": "ನಿಮ್ಮ ಕ್ಷೇತ್ರದಿಂದ ಆರಂಭಿಸೋಣ. ಅದರ ಅಧಿಕೃತ ಸಂಖ್ಯೆ ಮತ್ತು ಹೆಸರನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ. ನಿಮಗೆ ಖಚಿತವಿಲ್ಲದಿದ್ದರೆ, ಊಹಿಸುವ ಬದಲು ಚುನಾವಣಾ ಕಚೇರಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.",
+    "voiceSuccess": true,
+    "voiceLog": "12-04 15:46:57.207 19487 19487 I SevaMithraVoice: loadMs=221 firstAudioMs=494 synthesisMs=2100 playbackMs=16027 audioDurationMs=15346 language=kn field=eci-form-6-en-02"
+  },
+  {
+    "language": "te",
+    "fieldTitle": "నియోజకవర్గ వివరాలు  ·  1/16",
+    "guidance": "మీ నియోజకవర్గంతో ప్రారంభిద్దాం. దాని అధికారిక సంఖ్య మరియు పేరు ఇక్కడ వ్రాయండి. మీకు ఖచ్చితంగా తెలియకుంటే, ఊహించడానికి బదులుగా ఎన్నికల కార్యాలయాన్ని సంప్రదించండి.",
+    "voiceSuccess": true,
+    "voiceLog": "12-04 15:47:21.701 19487 19487 I SevaMithraVoice: loadMs=199 firstAudioMs=389 synthesisMs=1997 playbackMs=15113 audioDurationMs=14461 language=te field=eci-form-6-en-02"
+  }
+]
