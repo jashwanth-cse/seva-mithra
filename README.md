@@ -4,7 +4,7 @@
 
 **SevaMithra helps people fill government application forms with visual and multilingual voice guidance without internet.**
 
-[MVP v0.1.0 release notes](docs/RELEASE_V0_1_NOTES.md) · [Measured validation and limits](docs/testing/MVP_RELEASE_VALIDATION_2026-12-04.md)
+[Download the v0.1.0 arm64 APK](https://github.com/jashwanth-cse/seva-mithra/releases/download/v0.1.0/SevaMithra-v0.1.0-arm64.apk) · [Release notes](docs/RELEASE_V0_1_NOTES.md) · [Measured validation and limits](docs/testing/MVP_RELEASE_VALIDATION_2026-12-04.md)
 
 <p align="center">
   <img src="docs/architecture-assets/android-robot.svg" alt="Android robot" height="48" />

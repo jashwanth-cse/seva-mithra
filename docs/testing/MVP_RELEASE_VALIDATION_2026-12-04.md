@@ -6,6 +6,7 @@
 - Release package: `org.sevamithra.offlinedemo`, version `0.1.0` (`versionCode 1`), Android 8.0+, `arm64-v8a` only.
 - Signed release APK: 317,013,184 bytes (302.3 MiB); APK Signature Scheme v2 verification and `zipalign -c -v 4` passed.
 - APK SHA-256: `D64A288BB484C1FAB123C5A5CC5919258956CA0DA394D5A06433AC9667B09BD1`.
+- GitHub Release `v0.1.0` is published. GitHub reports one asset with the same 317,013,184-byte length and SHA-256 digest as the local signed APK.
 - The largest payloads are EmbeddingGemma TFLite (179.1 MB), shared TTS vocoder (50.4 MB compressed), ONNX Runtime (19.3 MB), and English voice graphs (33.6 MB compressed). The other five voices are absent from the APK.
 - No model quantization was added for this release: changing the pinned model weights without a new accuracy and voice-quality evaluation would risk the working pipeline.
 
