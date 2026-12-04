@@ -127,7 +127,7 @@ public class MainActivity extends Activity {
     if(back){Button backButton=button("‹",false);backButton.setContentDescription(tr("back_home"));bar.addView(backButton,new LinearLayout.LayoutParams(dp(56),dp(56)));backButton.setOnClickListener(v->{if(!busy)showHomeScreen();});}
     ImageView mark=new ImageView(this);mark.setImageResource(R.drawable.ic_document);mark.setContentDescription(null);bar.addView(mark,new LinearLayout.LayoutParams(dp(32),dp(44)));
     TextView brand=label("SevaMithra",22,FOREST,true);LinearLayout.LayoutParams brandParams=new LinearLayout.LayoutParams(0,dp(56),1);brandParams.leftMargin=dp(8);bar.addView(brand,brandParams);
-    Button choose=button(languageName()+"  ▾",false);choose.setTextSize(16);bar.addView(choose,new LinearLayout.LayoutParams(-2,dp(56)));choose.setContentDescription(tr("language")+": "+languageName());choose.setOnClickListener(v->{if(!busy){languageReturnToGuide=pageView!=null&&pageView.getParent()==root;showLanguageScreen();}});
+    Button choose=button(languageName()+"  ▾",false);choose.setTextSize(16);bar.addView(choose,new LinearLayout.LayoutParams(-2,dp(56)));choose.setContentDescription(tr("language")+": "+languageName());choose.setOnClickListener(v->{if(!busy){languageReturnToGuide=bitmap!=null&&!matches.isEmpty();showLanguageScreen();}});
   }
   void showHomeScreen(){
     homeVisible=true;

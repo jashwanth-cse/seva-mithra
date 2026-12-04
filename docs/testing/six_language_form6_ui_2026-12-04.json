@@ -1,0 +1,44 @@
+[
+  {
+    "language": "en",
+    "fieldTitle": "Assembly or Parliamentary constituency number and name  ·  1/16",
+    "guidance": "Guidance for this field has not been reviewed. Please do not guess.",
+    "voiceEnabled": false,
+    "pageArrows": 1
+  },
+  {
+    "language": "ta",
+    "fieldTitle": "தொகுதி விவரம்  ·  1/16",
+    "guidance": "நீங்க வசிக்கும் தொகுதியின் பெயரும் எண்ணும் தெரியுமா? தெரியலைன்னா தேர்தல் அலுவலகத்துல சரிபார்க்கலாம்; ஊகிக்க வேண்டாம்.",
+    "voiceEnabled": true,
+    "pageArrows": 1
+  },
+  {
+    "language": "hi",
+    "fieldTitle": "निर्वाचन क्षेत्र  ·  1/16",
+    "guidance": "इस हिस्से की मदद अभी जाँची नहीं गई है। अनुमान से न भरें।",
+    "voiceEnabled": false,
+    "pageArrows": 1
+  },
+  {
+    "language": "ml",
+    "fieldTitle": "മണ്ഡല വിവരം  ·  1/16",
+    "guidance": "ഈ ഭാഗത്തിനുള്ള മാർഗനിർദേശം ഇനിയും പരിശോധിച്ചിട്ടില്ല. ഊഹിച്ച് പൂരിപ്പിക്കരുത്.",
+    "voiceEnabled": false,
+    "pageArrows": 1
+  },
+  {
+    "language": "kn",
+    "fieldTitle": "ಕ್ಷೇತ್ರದ ವಿವರ  ·  1/16",
+    "guidance": "ಈ ಭಾಗದ ಮಾರ್ಗದರ್ಶನ ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ. ಊಹಿಸಿ ತುಂಬಬೇಡಿ.",
+    "voiceEnabled": false,
+    "pageArrows": 1
+  },
+  {
+    "language": "te",
+    "fieldTitle": "నియోజకవర్గ వివరాలు  ·  1/16",
+    "guidance": "ఈ భాగానికి మార్గదర్శకం ఇంకా పరిశీలించలేదు. ఊహించి నింపవద్దు.",
+    "voiceEnabled": false,
+    "pageArrows": 1
+  }
+]

@@ -1,0 +1,59 @@
+"""Cycle six UI languages on an already-open blank form on a connected phone.
+
+Run only after opening a known blank test form in SevaMithra. The script stops
+if another app has focus. It records UI text and controls, not a user document.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+
+OPTIONS = {"en": 1000, "ta": 1210, "hi": 1415, "ml": 1620, "kn": 1825, "te": 2030}
+
+
+def adb(*args: str) -> bytes:
+    return subprocess.check_output(["adb", *args], stderr=subprocess.STDOUT)
+
+
+def ensure_app() -> None:
+    focused = adb("shell", "dumpsys", "window").decode(errors="replace")
+    if "org.sevamithra.offlinedemo" not in next((line for line in focused.splitlines() if "mCurrentFocus" in line), ""):
+        raise RuntimeError("SevaMithra lost focus; stopping to avoid touching another app")
+
+
+def nodes() -> list[dict[str, str]]:
+    adb("shell", "uiautomator", "dump", "/sdcard/seva-language-audit.xml")
+    root = ET.fromstring(adb("shell", "cat", "/sdcard/seva-language-audit.xml"))
+    return [node.attrib for node in root.iter("node") if node.get("text")]
+
+
+def main() -> None:
+    output = Path(sys.argv[1])
+    observations = []
+    for code, y in OPTIONS.items():
+        ensure_app()
+        adb("shell", "input", "tap", "900", "210")
+        if not any("Choose your language" in n["text"] for n in nodes()):
+            raise RuntimeError("Language picker did not open")
+        adb("shell", "input", "tap", "500", str(y))
+        time.sleep(2.5)
+        ensure_app()
+        screen = nodes()
+        title = next((n["text"] for n in screen if "  ·  1/" in n["text"]), "")
+        guide = next((n["text"] for n in screen if n.get("bounds", "").startswith("[33,1619]")), "")
+        voice = next((n for n in screen if n.get("bounds", "").startswith("[33,1927]")), {})
+        observation = {"language": code, "fieldTitle": title, "guidance": guide,
+                       "voiceEnabled": voice.get("enabled") == "true",
+                       "pageArrows": sum(n["text"] == "›" for n in screen)}
+        observations.append(observation)
+        print(code, title.encode("unicode_escape").decode(), "voice=", observation["voiceEnabled"])
+    output.write_text(json.dumps(observations, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
