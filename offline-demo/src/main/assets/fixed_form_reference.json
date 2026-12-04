@@ -1,0 +1,1621 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_UNREVIEWED",
+  "forms": [
+    {
+      "id": "eci-form-6-en-supplied",
+      "title": "Voter Form 6",
+      "sha256": "2d89e57e2e530989e628872a19c1334a0d968e081ffb542c55e9336ca714a179",
+      "pages": 2,
+      "pageSizes": [
+        [
+          612,
+          841.68
+        ],
+        [
+          612,
+          841.68
+        ]
+      ],
+      "fields": [
+        {
+          "id": "eci-form-6-en-01",
+          "page": 1,
+          "skip": true,
+          "branch": 0,
+          "label": "Office form number",
+          "titleTa": "அலுவலக எண்",
+          "rule": "X",
+          "ta": "இது அலுவலகம் எழுத வேண்டிய இடம்; நீங்க எழுத வேண்டாம்.",
+          "source": "None",
+          "box": [
+            453.05,
+            57.74,
+            498.78,
+            68.78
+          ]
+        },
+        {
+          "id": "eci-form-6-en-02",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Assembly or Parliamentary constituency number and name",
+          "titleTa": "தொகுதி விவரம்",
+          "rule": "A, with Parliamentary alternative only for applicable UT",
+          "ta": "நீங்க வசிக்கும் தொகுதியின் பெயரும் எண்ணும் தெரியுமா? தெரியலைன்னா தேர்தல் அலுவலகத்துல சரிபார்க்கலாம்; ஊகிக்க வேண்டாம்.",
+          "source": "Official constituency information; not Aadhaar",
+          "box": [
+            36.02,
+            131.21,
+            208.24,
+            142.25
+          ]
+        },
+        {
+          "id": "eci-form-6-en-03",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "1(a) first and middle name, state official language",
+          "titleTa": "பெயர் - மாநில மொழி",
+          "rule": "A",
+          "ta": "உங்க பெயரை இந்த மாநில மொழியில் இங்கே எழுதுங்க. அடையாள ஆவணத்துல இருக்கும் எழுத்தை சரிபார்த்துக்கோங்க.",
+          "source": "Identity document for spelling",
+          "box": [
+            43.9,
+            189.53,
+            204.33,
+            200.57
+          ]
+        },
+        {
+          "id": "eci-form-6-en-04",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "1(a) surname, if any",
+          "titleTa": "குடும்பப் பெயர்",
+          "rule": "C",
+          "ta": "குடும்பப் பெயர் இருந்தா இங்கே எழுதுங்க; இல்லாட்டி புதுசா ஒன்றை உருவாக்க வேண்டாம்.",
+          "source": "Identity document",
+          "box": [
+            17.28,
+            253.87,
+            90.92,
+            264.91
+          ]
+        },
+        {
+          "id": "eci-form-6-en-05",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "1(b) first and middle name, English block letters",
+          "titleTa": "பெயர் - ஆங்கிலம்",
+          "rule": "A",
+          "ta": "அதே பெயரை ஆங்கில பெரிய எழுத்தில் இங்கே எழுதுங்க. இரண்டு இடத்திலும் ஒரே நபரின் பெயர் வருதானு பாருங்க.",
+          "source": "Identity document / known English spelling",
+          "box": [
+            44.39,
+            281.71,
+            204.84,
+            292.75
+          ]
+        },
+        {
+          "id": "eci-form-6-en-06",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "1(b) surname, if any",
+          "titleTa": "குடும்பப் பெயர் - ஆங்கிலம்",
+          "rule": "C",
+          "ta": "குடும்பப் பெயர் இருந்தா ஆங்கிலத்தில் இங்கே எழுதுங்க.",
+          "source": "Identity document",
+          "box": [
+            17.28,
+            342.7,
+            90.92,
+            353.74
+          ]
+        },
+        {
+          "id": "eci-form-6-en-07",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Recent unsigned colour photo",
+          "titleTa": "புகைப்படம்",
+          "rule": "A",
+          "ta": "வெள்ளைப் பின்னணியில எடுத்த சமீபத்திய நிறப் புகைப்படத்தை இங்கே ஒட்டுங்க; படத்தில கையெழுத்து போடாதீங்க.",
+          "source": "Passport-size photo, printed size 4.5 × 3.5 cm",
+          "box": [
+            500.11,
+            214.45,
+            565.79,
+            222.37
+          ]
+        },
+        {
+          "id": "eci-form-6-en-08",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "2(a) relative relationship choice and relative name in state language",
+          "titleTa": "உறவினர் பெயர்",
+          "rule": "A",
+          "ta": "அப்பா, அம்மா, கணவர், மனைவி அல்லது படிவத்தில் பொருந்தும் உறவை முதலில் தேர்வு பண்ணுங்க. பிறகு அந்த நபரின் பெயரை மாநில மொழியில் எழுதுங்க.",
+          "source": "Relative's correct name; relationship-specific",
+          "box": [
+            49.41,
+            375.1,
+            267.9,
+            386.14
+          ]
+        },
+        {
+          "id": "eci-form-6-en-09",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "2(b) same relative name in English",
+          "titleTa": "உறவினர் பெயர் - ஆங்கிலம்",
+          "rule": "A",
+          "ta": "மேலே சொன்ன அதே உறவினரின் பெயரை ஆங்கில பெரிய எழுத்தில் எழுதுங்க.",
+          "source": "Same relative as 2(a)",
+          "box": [
+            49.9,
+            449.76,
+            272.25,
+            460.8
+          ]
+        },
+        {
+          "id": "eci-form-6-en-10",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "3 mobile: self or named relative",
+          "titleTa": "கைபேசி எண்",
+          "rule": "O",
+          "ta": "உங்க மொபைல் எண் இருந்தா கொடுங்க; இல்லாட்டி மேலே குறிப்பிட்ட உறவினரின் எண்ணைத் தேர்வு செய்யலாம். யாருடைய எண் என்று சரியாகக் குறிக்கவும்.",
+          "source": "Phone number; no document required",
+          "box": [
+            34.31,
+            491.78,
+            114.67,
+            502.82
+          ]
+        },
+        {
+          "id": "eci-form-6-en-11",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "4 email: self or named relative",
+          "titleTa": "மின்னஞ்சல்",
+          "rule": "O",
+          "ta": "மின்னஞ்சல் முகவரி இருந்தா உங்களுடையதா, உறவினருடையதா என்று தேர்வு செய்து எழுதுங்க. இல்லாவிட்டால் கட்டாயம் போல நிரப்ப வேண்டாம்.",
+          "source": "Email address",
+          "box": [
+            34.31,
+            519.62,
+            101.46,
+            530.66
+          ]
+        },
+        {
+          "id": "eci-form-6-en-12",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "5(a) Aadhaar number / 5(b) no Aadhaar",
+          "titleTa": "ஆதார் விவரம்",
+          "rule": "A, mutually exclusive",
+          "ta": "ஆதார் இருந்தா அட்டையில உள்ள எண்ணை இங்கே எழுதுங்க. ஆதார் இல்லன்னா ‘என்னிடம் ஆதார் இல்லை’ என்ற பெட்டியை குறிக்கவும். இரண்டையும் ஒன்றாகத் தேர்வு செய்யாதீங்க.",
+          "source": "Aadhaar card if possessed",
+          "box": [
+            31.94,
+            547.46,
+            102.71,
+            558.5
+          ]
+        },
+        {
+          "id": "eci-form-6-en-13",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "6 gender",
+          "titleTa": "பாலினம்",
+          "rule": "A",
+          "ta": "உங்களுக்குப் பொருந்துற ஒரு பாலினத் தேர்வை மட்டும் குறிக்கவும்.",
+          "source": "Self report",
+          "box": [
+            31.92,
+            607.25,
+            176.41,
+            618.29
+          ]
+        },
+        {
+          "id": "eci-form-6-en-14",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "7(a) date of birth",
+          "titleTa": "பிறந்த தேதி",
+          "rule": "A",
+          "ta": "உங்க பிறந்த தேதியை நாள், மாதம், வருடம் வரிசையில எழுதுங்க. கொடுக்கப் போற வயதுச் சான்றோட ஒத்திருக்கானு பாருங்க.",
+          "source": "Birth proof chosen below",
+          "box": [
+            43.9,
+            626.69,
+            100.83,
+            637.73
+          ]
+        },
+        {
+          "id": "eci-form-6-en-15",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "7(b)(i) listed age proof",
+          "titleTa": "வயது சான்று",
+          "rule": "A if a listed document is available",
+          "ta": "உங்க பிறந்த தேதி இருக்குற **ஒரு** சான்றைத் தேர்வு பண்ணுங்க; அதன் சுய கையொப்பமிட்ட நகலை இணைக்கவும்.",
+          "source": "Birth certificate; Aadhaar; PAN; driving licence; Class X/XII certificate with DOB; Indian passport",
+          "box": [
+            29.04,
+            654.05,
+            187.86,
+            665.09
+          ]
+        },
+        {
+          "id": "eci-form-6-en-16",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "7(b)(ii) other age proof",
+          "titleTa": "மாற்று வயது சான்று",
+          "rule": "C, only if no listed proof",
+          "ta": "மேலே உள்ள சான்றுகள் எதுவும் இல்லனா, உங்களிடம் இருக்கும் வேறு வயதுச் சான்றின் பெயரை இங்கே எழுதுங்க. சரிபார்ப்பு தேவைப்படலாம்.",
+          "source": "Other document named by applicant; acceptance not guaranteed",
+          "box": [
+            31.7,
+            724.15,
+            237.82,
+            735.19
+          ]
+        },
+        {
+          "id": "eci-form-6-en-17",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "8(a) house/building number, street/locality, town/village, post office, PIN, tehsil, district, state",
+          "titleTa": "தற்போதைய முகவரி",
+          "rule": "A, eight distinct address components",
+          "ta": "இப்போ வழக்கமா வசிக்கிற முகவரியை ஒவ்வொரு சிறிய பெட்டியிலும் தனித்தனியா எழுதுங்க. ஆதார் அல்லது வேறு முகவரி சான்றில இருப்பதோட ஒப்பிட்டு, **இப்போது வசிக்கும்** முகவரி சரியா என்று பாருங்க.",
+          "source": "Current address and chosen address proof; Aadhaar is one possible proof, not a universal source",
+          "box": [
+            46.32,
+            738.07,
+            233.35,
+            749.11
+          ]
+        },
+        {
+          "id": "eci-form-6-en-18",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "8(b)(i) listed residence proof",
+          "titleTa": "முகவரி சான்று",
+          "rule": "A if listed proof available",
+          "ta": "மேலே எழுதின முகவரிக்கு பொருந்துற ஒரு சான்றைத் தேர்வு பண்ணி, சுய கையொப்பமிட்ட நகலை இணைக்கவும். சான்று உங்க பெயரிலோ, அதே முகவரியில் வாக்காளராக உள்ள பெற்றோர்/துணைவர்/வயதுவந்த பிள்ளை பெயரிலோ இருக்கலாம் என்று படிவம் சொல்கிறது.",
+          "source": "≥1-year water/electricity/gas bill; Aadhaar; current scheduled/nationalized bank or post-office passbook; Indian passport; land record; registered rent lease if tenant; registered sale deed if owner",
+          "box": [
+            29.04,
+            81.98,
+            175.61,
+            93.02
+          ]
+        },
+        {
+          "id": "eci-form-6-en-19",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "8(b)(ii) other residence proof",
+          "titleTa": "மாற்று முகவரி சான்று",
+          "rule": "C, when no listed proof",
+          "ta": "பட்டியலில உள்ள ஆவணம் எதுவும் இல்லனா வேறு சான்றின் பெயரைச் சொல்லுங்க. இதற்கு களச் சரிபார்ப்பு தேவைப்படும் என்று படிவம் குறிப்பிடுகிறது.",
+          "source": "Other document; official field verification",
+          "box": [
+            31.65,
+            177.77,
+            222.07,
+            188.81
+          ]
+        },
+        {
+          "id": "eci-form-6-en-20",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "9 disability category, description, percentage, certificate yes/no",
+          "titleTa": "மாற்றுத்திறன் விவரம்",
+          "rule": "O",
+          "ta": "மாற்றுத்திறன் விவரம் உங்களுக்கு பொருந்தினா வகை, சதவீதம், சான்றிதழ் இணைத்திருக்கீங்களா என்பதைக் குறிப்பிடுங்க. இல்லனா இந்த விருப்பப் பகுதியைத் தவிர்க்கலாம்.",
+          "source": "Disability certificate if supplied",
+          "box": [
+            31.92,
+            219.07,
+            126.14,
+            230.11
+          ]
+        },
+        {
+          "id": "eci-form-6-en-21",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "10 family member name, relationship, EPIC number",
+          "titleTa": "குடும்ப உறுப்பினர்",
+          "rule": "C if family member already enrolled at same address",
+          "ta": "இதே முகவரியில் ஏற்கெனவே வாக்காளராக உள்ள குடும்ப உறுப்பினர் இருந்தா அவரின் பெயர், உறவு, வாக்காளர் அட்டை எண்ணை எழுதுங்க.",
+          "source": "Family member's EPIC",
+          "box": [
+            17.28,
+            299.23,
+            126.15,
+            310.27
+          ]
+        },
+        {
+          "id": "eci-form-6-en-22",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Declaration birthplace village/town, district, state",
+          "titleTa": "பிறந்த ஊர்",
+          "rule": "A",
+          "ta": "நீங்க பிறந்த ஊர், மாவட்டம், மாநிலம் என்னன்னு சொல்லுங்க; இதை தற்போதைய முகவரியோட குழப்பாதீங்க.",
+          "source": "Applicant's knowledge / birth record",
+          "box": [
+            148.58,
+            378.46,
+            225.69,
+            389.5
+          ]
+        },
+        {
+          "id": "eci-form-6-en-23",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Declaration residence since month/year",
+          "titleTa": "வசித்த காலம்",
+          "rule": "A",
+          "ta": "இந்த முகவரியில் எந்த மாதம், எந்த வருடம் முதல் வசிக்கிறீங்க?",
+          "source": "Applicant's knowledge",
+          "box": [
+            53.95,
+            411.36,
+            213.9,
+            422.4
+          ]
+        },
+        {
+          "id": "eci-form-6-en-24",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Declaration first-time voter and citizenship",
+          "titleTa": "முதல் வாக்காளர் பதிவு",
+          "rule": "A, must be truthful",
+          "ta": "நீங்க இந்திய குடிமகனா, முதல் முறையா வாக்காளர் பட்டியலில் சேர்கிறீங்களா என்று உறுதி செய்யுங்க. ஏற்கெனவே பதிவு இருந்தா இந்தப் படிவத்தை அப்படியே சமர்ப்பிக்க வேண்டாம்.",
+          "source": "Applicant confirmation",
+          "box": [
+            56.83,
+            441.12,
+            305.63,
+            452.16
+          ]
+        },
+        {
+          "id": "eci-form-6-en-25",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Declaration other age document",
+          "titleTa": "மாற்று வயது ஆவணம்",
+          "rule": "C if using 7(b)(ii)",
+          "ta": "வேறு வயதுச் சான்று கொடுத்திருந்தா அதன் பெயரை இங்கும் எழுதுங்க; இல்லனா படிவம் சொல்வது போல பொருந்தாத பகுதியைக் கோடிடுங்க.",
+          "source": "Same document as 7(b)(ii)",
+          "box": [
+            34.29,
+            470.88,
+            203.5,
+            481.92
+          ]
+        },
+        {
+          "id": "eci-form-6-en-26",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Date, place, signature or thumb impression",
+          "titleTa": "தேதி மற்றும் கையெழுத்து",
+          "rule": "A",
+          "ta": "இன்றைய தேதி, கையெழுத்திடும் இடம், உங்க கையெழுத்து அல்லது இடது கை பெருவிரல் ரேகையைச் சேர்க்கவும்.",
+          "source": "Applicant; guardian rule printed for specified disabilities",
+          "box": [
+            304.68,
+            554.66,
+            403.85,
+            565.7
+          ]
+        },
+        {
+          "id": "eci-form-6-en-27",
+          "page": 2,
+          "skip": true,
+          "branch": 0,
+          "label": "Acknowledgement number/date/ERO signature",
+          "titleTa": "அலுவலக ரசீது",
+          "rule": "X",
+          "ta": "இது விண்ணப்பம் பெற்ற அலுவலகம் நிரப்ப வேண்டிய ரசீது பகுதி.",
+          "source": "None",
+          "box": [
+            17.28,
+            724.87,
+            134.81,
+            735.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eci-form-8-en-supplied",
+      "title": "Voter Form 8",
+      "sha256": "0d13376771469c665a10913e4d27cddd137d1a138078f1be9fd434f6c6be3fc7",
+      "pages": 2,
+      "pageSizes": [
+        [
+          612,
+          841.68
+        ],
+        [
+          612,
+          841.68
+        ]
+      ],
+      "fields": [
+        {
+          "id": "eci-form-8-en-01",
+          "page": 1,
+          "skip": true,
+          "branch": 0,
+          "label": "Office form number; ERO/constituency header",
+          "titleTa": "அலுவலக எண்",
+          "rule": "X for form number; constituency needs confirmation",
+          "ta": "அலுவலக எண் நீங்க எழுத வேண்டாம். உங்க தொகுதி விவரத்தை மட்டும் உறுதிப்படுத்தலாம்.",
+          "source": "Official constituency information",
+          "box": [
+            449.93,
+            70.46,
+            495.66,
+            81.5
+          ]
+        },
+        {
+          "id": "eci-form-8-en-02",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "I applicant name and EPIC",
+          "titleTa": "பெயர் மற்றும் EPIC",
+          "rule": "A",
+          "ta": "உங்க வாக்காளர் அட்டையில இருக்கிற மாதிரி பெயரும் EPIC எண்ணும் இங்கே எழுதுங்க.",
+          "source": "Existing voter card",
+          "box": [
+            29.28,
+            221.71,
+            128.7,
+            232.75
+          ]
+        },
+        {
+          "id": "eci-form-8-en-03",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Aadhaar number or no-Aadhaar option",
+          "titleTa": "ஆதார் விவரம்",
+          "rule": "A, one choice",
+          "ta": "ஆதார் இருந்தா எண் எழுதுங்க; இல்லனா ‘ஆதார் இல்லை’ தேர்வை குறிக்கவும்.",
+          "source": "Aadhaar if possessed",
+          "box": [
+            17.28,
+            259.39,
+            88.05,
+            270.43
+          ]
+        },
+        {
+          "id": "eci-form-8-en-04",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Self or relative mobile and email",
+          "titleTa": "தொடர்பு விவரம்",
+          "rule": "O",
+          "ta": "தொடர்பு எண், மின்னஞ்சல் இருந்தா யாருடையது என்று தேர்வு செய்து எழுதுங்க.",
+          "source": "Contact details",
+          "box": [
+            29.04,
+            320.62,
+            109.4,
+            331.66
+          ]
+        },
+        {
+          "id": "eci-form-8-en-05",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "II application purpose: shifting, correction, replacement, PwD",
+          "titleTa": "விண்ணப்பக் காரணம்",
+          "rule": "A, exactly one",
+          "ta": "நீங்க என்ன மாற்றம் செய்யணும்? முகவரி மாற்றமா, விவரத் திருத்தமா, அட்டை மாற்றமா, மாற்றுத்திறன் குறியீடா? **ஒன்றை மட்டும்** தேர்வு பண்ணுங்க. பிறகு அந்தப் பகுதியை மட்டும் நிரப்பலாம்.",
+          "source": "Applicant's intended request",
+          "box": [
+            32.14,
+            399.6,
+            135.53,
+            410.64
+          ]
+        },
+        {
+          "id": "eci-form-8-en-06",
+          "page": 1,
+          "skip": false,
+          "branch": 1,
+          "label": "1 new ordinary address: house, street, town, post office, PIN, tehsil, district, state",
+          "titleTa": "புதிய முகவரி",
+          "rule": "C, shifting only",
+          "ta": "இப்போ குடியிருக்கும் புதிய முகவரியைப் பகுதிகளாக எழுதுங்க. பழைய முகவரி இங்கே வேண்டாம்.",
+          "source": "New-address proof",
+          "box": [
+            17.28,
+            551.06,
+            230.95,
+            562.1
+          ]
+        },
+        {
+          "id": "eci-form-8-en-07",
+          "page": 1,
+          "skip": false,
+          "branch": 1,
+          "label": "1 address proof selection / other",
+          "titleTa": "முகவரி சான்று",
+          "rule": "C, shifting only",
+          "ta": "புதிய முகவரியைக் காட்டும் ஒரு சுய கையொப்பமிட்ட சான்றை இணைக்கவும்; உங்க பெயரிலோ, அதே முகவரியில் வாக்காளராக உள்ள குடும்ப உறவினர் பெயரிலோ இருக்கலாம்.",
+          "source": "Form's seven listed residence-proof types, as in Form 6; other proof needs review",
+          "box": [
+            17.28,
+            620.93,
+            173.79,
+            631.97
+          ]
+        },
+        {
+          "id": "eci-form-8-en-08",
+          "page": 2,
+          "skip": false,
+          "branch": 2,
+          "label": "2 correction choices: name, gender, DOB/age, relation type/name, address, mobile, photo",
+          "titleTa": "திருத்த வேண்டிய விவரம்",
+          "rule": "C, correction only; maximum four",
+          "ta": "எந்த விவரங்கள் தவறா இருக்குனு அதிகபட்சம் நான்கு பெட்டிகளைத் தேர்வு பண்ணுங்க.",
+          "source": "Old EPIC/record, supporting proof of each claim",
+          "box": [
+            17.28,
+            55.82,
+            172.67,
+            66.86
+          ]
+        },
+        {
+          "id": "eci-form-8-en-09",
+          "page": 2,
+          "skip": false,
+          "branch": 2,
+          "label": "2 correct particulars",
+          "titleTa": "சரியான விவரம்",
+          "rule": "C, correction only",
+          "ta": "தவறான விவரத்துக்குப் பதில் வரவேண்டிய சரியான விவரத்தை இங்கே தெளிவா எழுதுங்க.",
+          "source": "Supporting document showing corrected value",
+          "box": [
+            29.04,
+            202.01,
+            129.81,
+            213.05
+          ]
+        },
+        {
+          "id": "eci-form-8-en-10",
+          "page": 2,
+          "skip": false,
+          "branch": 2,
+          "label": "2 document name and self-attested copy",
+          "titleTa": "திருத்தச் சான்று",
+          "rule": "C, correction only",
+          "ta": "இந்தத் திருத்தத்தைக் காட்டும் ஆவணத்தின் பெயரை எழுதுங்க; சுய கையொப்பமிட்ட நகலை இணைக்கவும்.",
+          "source": "Relevant proof; depends on corrected field",
+          "box": [
+            120.05,
+            266.83,
+            255.49,
+            277.87
+          ]
+        },
+        {
+          "id": "eci-form-8-en-11",
+          "page": 2,
+          "skip": false,
+          "branch": 2,
+          "label": "2 new photo",
+          "titleTa": "புதிய புகைப்படம்",
+          "rule": "C, only if photo changed",
+          "ta": "புகைப்படம் மாற்றணும்னா மட்டும் புதிய படத்தை ஒட்டுங்க.",
+          "source": "Recent unsigned colour photo 4.5 × 3.5 cm",
+          "box": [
+            477.77,
+            136.73,
+            552.36,
+            145.85
+          ]
+        },
+        {
+          "id": "eci-form-8-en-12",
+          "page": 2,
+          "skip": false,
+          "branch": 3,
+          "label": "3 lost/destroyed/mutilated EPIC choice",
+          "titleTa": "அட்டை மாற்றக் காரணம்",
+          "rule": "C, replacement only",
+          "ta": "அட்டை தொலைந்ததா, அழிந்ததா, சேதமடைந்ததா என்று உண்மையான காரணத்தைத் தேர்வு பண்ணுங்க.",
+          "source": "Old EPIC if available; police report for lost EPIC as printed",
+          "box": [
+            17.28,
+            373.9,
+            347.86,
+            384.94
+          ]
+        },
+        {
+          "id": "eci-form-8-en-13",
+          "page": 2,
+          "skip": false,
+          "branch": 3,
+          "label": "3 return old EPIC or police report",
+          "titleTa": "பழைய அட்டை அல்லது FIR",
+          "rule": "C, replacement only",
+          "ta": "பழைய அட்டை இருந்தா திருப்பிக் கொடுக்கவும்; தொலைந்திருந்தா படிவம் கேட்கிற FIR/காவல் அறிக்கை நகலை இணைக்கவும்.",
+          "source": "EPIC or FIR/police report",
+          "box": [
+            17.28,
+            446.16,
+            147.04,
+            457.2
+          ]
+        },
+        {
+          "id": "eci-form-8-en-14",
+          "page": 2,
+          "skip": false,
+          "branch": 4,
+          "label": "4 disability category, description, percentage, certificate yes/no",
+          "titleTa": "மாற்றுத்திறன் விவரம்",
+          "rule": "C, PwD request only",
+          "ta": "மாற்றுத்திறன் வகை, சதவீதம், சான்றிதழ் இருக்கா என்பதைக் குறிப்பிடுங்க.",
+          "source": "Certificate if attached",
+          "box": [
+            17.28,
+            501.14,
+            111.5,
+            512.18
+          ]
+        },
+        {
+          "id": "eci-form-8-en-15",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Declaration, date, place, signature/thumb",
+          "titleTa": "உறுதிமொழி மற்றும் கையெழுத்து",
+          "rule": "A",
+          "ta": "விவரங்கள் உண்மைன்னு உறுதிப்படுத்தி தேதி, இடம், கையெழுத்து அல்லது பெருவிரல் ரேகை இடுங்க.",
+          "source": "Applicant or permitted guardian",
+          "box": [
+            286.18,
+            646.61,
+            385.35,
+            657.65
+          ]
+        },
+        {
+          "id": "eci-form-8-en-16",
+          "page": 2,
+          "skip": true,
+          "branch": 0,
+          "label": "Receipt/acknowledgement",
+          "titleTa": "அலுவலக ரசீது",
+          "rule": "X",
+          "ta": "இது அலுவலகம் நிரப்ப வேண்டிய பகுதி.",
+          "source": "None",
+          "box": [
+            17.28,
+            747.94,
+            134.81,
+            758.98
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pan-form-93-individual-en-supplied",
+      "title": "PAN Form 93",
+      "sha256": "3d49eb78ae8c26d1559db40fdb821b3f4c4e04d42caf1a52d68e506e6b85f16b",
+      "pages": 5,
+      "pageSizes": [
+        [
+          595.28,
+          841.89
+        ],
+        [
+          595.28,
+          841.89
+        ],
+        [
+          595.28,
+          841.89
+        ],
+        [
+          595.28,
+          841.89
+        ],
+        [
+          595.28,
+          841.89
+        ]
+      ],
+      "fields": [
+        {
+          "id": "pan-form-93-individual-en-01",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Two photos and left-photo signature",
+          "titleTa": "இரண்டு புகைப்படங்கள்",
+          "rule": "A",
+          "ta": "இரண்டு சமீபத்திய நிறப் புகைப்படம் தேவை. இடது படத்தில் மட்டும் கையெழுத்து/ரேகை படத்தையும் படிவத்தையும் தொட்ட மாதிரி இடுங்க; வலது படத்தைத் தெளிவாக விடுங்க.",
+          "source": "Two 4.5 × 3.5 cm white-background photos",
+          "box": [
+            78.64,
+            52.66,
+            111.95,
+            58.66
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-02",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "1(A) first, middle, last name, expanded",
+          "titleTa": "முழுப் பெயர்",
+          "rule": "A",
+          "ta": "முதற்பெயர், நடுப்பெயர், குடும்பப்பெயரை முழுசா எழுதுங்க. தொடக்க எழுத்து மட்டும் இருந்தா அதன் முழுப் பெயரை எழுதணும் என்று வழிகாட்டி சொல்கிறது.",
+          "source": "Full legal name, Aadhaar and supporting identity proof",
+          "box": [
+            49.37,
+            184.97,
+            74.58,
+            191.97
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-03",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "1(B) name exactly as on Aadhaar",
+          "titleTa": "ஆதாரில் உள்ள பெயர்",
+          "rule": "A if Aadhaar held; exemption needs review",
+          "ta": "ஆதார் அட்டையில் பெயர் எப்படி இருக்கோ அப்படியே இந்த இடத்தில் எழுதுங்க; 1(A)ல விரிவான பெயர் வேறா இருக்கலாம்.",
+          "source": "Aadhaar",
+          "box": [
+            49.6,
+            242.48,
+            123.59,
+            249.84
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-04",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "2 gender, 3 DOB, 4 Aadhaar number",
+          "titleTa": "பாலினம், பிறந்த தேதி, ஆதார்",
+          "rule": "A subject to printed Aadhaar exemptions",
+          "ta": "பாலினத்தைத் தேர்வு பண்ணுங்க; பிறந்த தேதியை நாள்-மாதம்-வருடமா எழுதுங்க; ஆதார் எண் இருந்தா அட்டையிலிருந்து சரியாகப் பார்த்து எழுதுங்க.",
+          "source": "Aadhaar; DOB proof",
+          "box": [
+            58.81,
+            296.68,
+            121.82,
+            304.03
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-05",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "5 residence address: building, road, post office, locality, district, state, country, PIN",
+          "titleTa": "வீட்டு முகவரி",
+          "rule": "A",
+          "ta": "வீட்டு முகவரியை ஒவ்வொரு பெட்டியில தனித்தனியா எழுதுங்க. முகவரிச் சான்றில உள்ள விவரத்தோட ஒப்பிடுங்க.",
+          "source": "Residence address proof",
+          "box": [
+            58.35,
+            340.4,
+            123.06,
+            347.4
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-06",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "6 office address, same components",
+          "titleTa": "அலுவலக முகவரி",
+          "rule": "C: optional except sole proprietor; proof if communication address",
+          "ta": "அலுவலக முகவரி பொருந்தினா எழுதுங்க. தனி உரிமையாளர் என்றால் தேவை என்று வழிகாட்டி சொல்கிறது; தொடர்பு முகவரியா இதைத் தேர்வு செய்தா அலுவலக முகவரி சான்றும் தேவை.",
+          "source": "Office address proof when applicable",
+          "box": [
+            58.55,
+            437.97,
+            107.89,
+            444.97
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-07",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "7 residential status",
+          "titleTa": "வசிப்பாளர் நிலை",
+          "rule": "A",
+          "ta": "Resident, Non-Resident, Resident but Not Ordinarily Resident—உங்களுக்கு பொருந்துற ஒரு நிலையைத் தேர்வு பண்ணுங்க; தெரியலன்னா நிபுணரிடம் உறுதி செய்யணும்.",
+          "source": "Applicant's tax residency; cannot infer from address alone",
+          "box": [
+            58.35,
+            535.84,
+            119.04,
+            542.84
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-08",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "8 passport number",
+          "titleTa": "பாஸ்போர்ட் எண்",
+          "rule": "C for non-resident / RNOR",
+          "ta": "மேலே non-resident வகை தேர்வு செய்திருந்தா பாஸ்போர்ட் எண்ணை எழுதுங்க.",
+          "source": "Passport",
+          "box": [
+            58.8,
+            555.7,
+            117.15,
+            562.7
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-09",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "9 foreign TIN",
+          "titleTa": "வெளிநாட்டு வரி எண்",
+          "rule": "O if any",
+          "ta": "வெளிநாட்டில் வரி அடையாள எண் இருந்தா மட்டும் எழுதுங்க.",
+          "source": "Foreign tax identification document",
+          "box": [
+            58.8,
+            575.76,
+            162.92,
+            582.76
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-10",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "10(i) country code and mobile; 10(ii) email; 10(iii) STD and landline",
+          "titleTa": "தொலைபேசி மற்றும் மின்னஞ்சல்",
+          "rule": "Mobile/email A; landline O",
+          "ta": "உங்க மொபைல் எண்ணையும் நாட்டுக் குறியீட்டையும், மின்னஞ்சலையும் எழுதுங்க; வீட்டு தொலைபேசி இருந்தா STD குறியீட்டோட சேர்க்கவும்.",
+          "source": "Active phone/email",
+          "box": [
+            58.36,
+            592.31,
+            109.31,
+            599.31
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-11",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "11 income sources",
+          "titleTa": "வருமான மூலம்",
+          "rule": "A, one or more",
+          "ta": "சம்பளம், தொழில், வீடு வாடகை, மூலதன லாபம், பிற வருமானம், வருமானம் இல்லை—உண்மையில பொருந்துறவற்றைத் தேர்வு பண்ணுங்க.",
+          "source": "Applicant's income facts",
+          "box": [
+            283.13,
+            654.81,
+            350.25,
+            662.81
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-12",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "12 single-parent question",
+          "titleTa": "ஒற்றைப் பெற்றோர் நிலை",
+          "rule": "A, definition in printed guidelines",
+          "ta": "ஒற்றைப் பெற்றோர் நிலை உண்மையில பொருந்துதா? பெற்றோர் இறப்பு/பிரிவு மட்டும் இருந்ததால ‘ஆம்’ குறிக்கக்கூடாது என்று வழிகாட்டி சொல்கிறது.",
+          "source": "Family facts; review if uncertain",
+          "box": [
+            58.03,
+            727.21,
+            192.23,
+            734.21
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-13",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "13 father first/middle/last; 14 mother first/middle/last",
+          "titleTa": "பெற்றோர் பெயர்கள்",
+          "rule": "A except single-parent branch",
+          "ta": "அப்பா, அம்மா பெயரை தனித்தனியா முழுசா எழுதுங்க; திருமணமான பெண்ணும் இங்கு தந்தை பெயரைத்தான் எழுதணும் என்று படிவம் சொல்கிறது.",
+          "source": "Parents' names/identity records",
+          "box": [
+            58.29,
+            742.93,
+            120.72,
+            749.93
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-14",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "15 parent name to print",
+          "titleTa": "அட்டையில் வரவேண்டிய பெற்றோர்",
+          "rule": "A",
+          "ta": "PAN அட்டையில் அப்பா பெயரா அம்மா பெயரா வரணும்னு ஒன்றைத் தேர்வு பண்ணுங்க.",
+          "source": "Choice of parent",
+          "box": [
+            54.54,
+            69.4,
+            149.83,
+            76.4
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-15",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "16 AO area, type, range, number",
+          "titleTa": "AO குறியீடு",
+          "rule": "A",
+          "ta": "இந்த நான்கு AO குறியீடுகளை வரி அலுவலகம் அல்லது அதிகாரப்பூர்வ PAN சேவை மையத்தில் உறுதி செய்து எழுதுங்க; ஊகிக்க வேண்டாம்.",
+          "source": "Official AO code source",
+          "box": [
+            261.49,
+            87.1,
+            329.3,
+            95.1
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-16",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "17–21 Representative Assessee (RA): name, PAN or Aadhaar, full address, phone, email, optional landline",
+          "titleTa": "பிரதிநிதி விவரம்",
+          "rule": "C, when representative applies (including printed minor/incapacity/non-resident cases)",
+          "ta": "உங்களுக்குப் பிரதிநிதி நியமிக்க வேண்டிய நிலை இருந்தா மட்டும் அவருடைய பெயர், PAN இல்லன்னா Aadhaar, இந்திய முகவரி, தொடர்பு விவரம் எழுதுங்க. இந்தப் பிரிவு பொருந்துதா என்பதை முதலில் உறுதி செய்வோம்.",
+          "source": "RA identity, Indian address and contact proofs",
+          "box": [
+            55.7,
+            167.55,
+            109.12,
+            174.55
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-17",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "22 communication address choice",
+          "titleTa": "அஞ்சல் முகவரி",
+          "rule": "A",
+          "ta": "PAN அட்டை எந்த முகவரிக்கு வரணும்? வீடு, பொருந்தினால் பிரதிநிதி அல்லது அலுவலகம்—ஒன்றைத் தேர்வு பண்ணுங்க.",
+          "source": "Chosen address and proof",
+          "box": [
+            55.21,
+            418.59,
+            139.92,
+            425.59
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-18",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "23 applicant PoI, PoA, PoDoB annexure selections",
+          "titleTa": "விண்ணப்பதாரர் சான்றுகள்",
+          "rule": "A",
+          "ta": "உங்க அடையாளம், முகவரி, பிறந்த தேதி—ஒவ்வொன்றுக்கும் எந்தச் சான்றை இணைக்கிறீங்க என்று குறிக்கவும். **இந்த PDF-ல் அங்கீகரிக்கப்பட்ட சான்றுகளின் முழுப் பட்டியல் இல்லை**; Annexure A-1/A-2/A-3 அதிகாரப்பூர்வ பட்டியலைப் பார்க்காமல் ஒரு ஆவணத்தை ஏற்றுக்கொள்ளப்படும் என்று சொல்லக்கூடாது.",
+          "source": "Verified Annexure A-1, A-2, A-3 needed separately",
+          "box": [
+            55.61,
+            460.02,
+            362.01,
+            467.02
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-19",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "24 RA PoI and PoA",
+          "titleTa": "பிரதிநிதி சான்றுகள்",
+          "rule": "C if RA applies",
+          "ta": "பிரதிநிதிக்கான அடையாள மற்றும் முகவரி சான்றுகளையும் தேர்வு பண்ணுங்க; அதிகாரப்பூர்வ பட்டியலைச் சரிபார்க்கவும்.",
+          "source": "Verified RA annexures",
+          "box": [
+            55.61,
+            497.11,
+            319.69,
+            504.11
+          ]
+        },
+        {
+          "id": "pan-form-93-individual-en-20",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Declaration name/capacity, place, date, signature/thumb, name, designation",
+          "titleTa": "உறுதிமொழி மற்றும் கையெழுத்து",
+          "rule": "A; RA capacity where applicable",
+          "ta": "விண்ணப்பம் யாருடைய பெயரிலா, நீங்களே அல்லது பிரதிநிதியா கையெழுத்திடுறீங்க, இடம்/தேதி/பெயர் என்னன்னு உறுதி செய்து நிரப்புங்க.",
+          "source": "Applicant or RA; thumb attestation rule in printed guidelines",
+          "box": [
+            255.49,
+            534.81,
+            342.85,
+            542.81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kerala-ign-old-age-pension-ml-supplied",
+      "title": "Old-age pension",
+      "sha256": "766f5362b14f8857f8bc1d513645dcbb16ee3346f9a63f76ba377865f9990255",
+      "pages": 2,
+      "pageSizes": [
+        [
+          595,
+          842
+        ],
+        [
+          595,
+          842
+        ]
+      ],
+      "fields": [
+        {
+          "id": "kerala-ign-old-age-pension-ml-01",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Passport photo; application number, pension code and date",
+          "titleTa": "புகைப்படம்",
+          "rule": "Photo A; office numbers X",
+          "ta": "உங்க பாஸ்போர்ட் அளவுப் புகைப்படம் தேவை. விண்ணப்ப எண், பென்ஷன் குறியீடு அலுவலகத்துக்கானது.",
+          "source": "Photo",
+          "box": [
+            432.1,
+            40.77,
+            475.81,
+            47.77
+          ]
+        },
+        {
+          "id": "kerala-ign-old-age-pension-ml-02",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Gender; social category (general/SC/ST/not recorded)",
+          "titleTa": "பாலினம் மற்றும் சமூகப் பிரிவு",
+          "rule": "A",
+          "ta": "உங்களுக்கு பொருந்துற பாலினமும் சமூகப் பிரிவும் எது என்று சொல்லுங்க; ஊகிக்க மாட்டோம்.",
+          "source": "Applicant / community record if needed",
+          "box": [
+            63.3,
+            192.08,
+            90.04,
+            203.08
+          ]
+        },
+        {
+          "id": "kerala-ign-old-age-pension-ml-03",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Name in English and Malayalam; C/o in both",
+          "titleTa": "பெயர் மற்றும் பராமரிப்பாளர்",
+          "rule": "A",
+          "ta": "உங்க பெயரையும் பராமரிப்பாளர் பெயரையும் ஆங்கிலத்திலும் மலையாளத்திலும், ஆவணத்தோட ஒத்த மாதிரி எழுதுங்க.",
+          "source": "Identity document; caregiver name",
+          "box": [
+            30.9,
+            262.68,
+            83.26,
+            273.68
+          ]
+        },
+        {
+          "id": "kerala-ign-old-age-pension-ml-04",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Ward number, house number, ward name; full address, PIN, post office",
+          "titleTa": "வீட்டு முகவரி",
+          "rule": "A",
+          "ta": "கேரளாவில் இப்போ வசிக்கிற வீட்டு எண், வார்டு, முழு முகவரி, பின் கோடு, தபால் நிலையம் சொல்லுங்க.",
+          "source": "Residence record/proof",
+          "box": [
+            27.8,
+            322.78,
+            92.91,
+            333.78
+          ]
+        },
+        {
+          "id": "kerala-ign-old-age-pension-ml-05",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Mobile, electoral card, ration card, Aadhaar numbers",
+          "titleTa": "அட்டை மற்றும் தொடர்பு எண்கள்",
+          "rule": "Mobile O; document numbers as requested",
+          "ta": "உங்க கைபேசி, வாக்காளர் அட்டை, ரேஷன் அட்டை, ஆதார் எண்களை ஒவ்வொன்றாகப் பார்த்து சொல்லுங்க; இல்லாத ஆவண எண் உருவாக்க வேண்டாம்.",
+          "source": "Respective cards",
+          "box": [
+            27.8,
+            428.78,
+            116.41,
+            439.78
+          ]
+        },
+        {
+          "id": "kerala-ign-old-age-pension-ml-06",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Income and current ward member/councillor",
+          "titleTa": "வருமானம்",
+          "rule": "A",
+          "ta": "வருமானம் எவ்வளவு? உங்கள் தற்போதைய வார்டு உறுப்பினர் அல்லது கவுன்சிலர் பெயர் தெரியுமா?",
+          "source": "Income certificate; local representative",
+          "box": [
+            27.8,
+            465.08,
+            73.16,
+            476.08
+          ]
+        },
+        {
+          "id": "kerala-ign-old-age-pension-ml-07",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Payment method: bank/EMO/direct home; bank IFSC, name, branch, account",
+          "titleTa": "பென்ஷன் வழங்கும் முறை",
+          "rule": "A method; bank details C only if bank selected",
+          "ta": "பென்ஷன் எப்படி பெறணும்? வங்கியா தேர்வு செய்தா பாஸ்புக்கில இருக்கும் IFSC, வங்கி, கிளை, கணக்கு எண்ணை சரிபார்த்து எழுதுங்க.",
+          "source": "Bank passbook if bank transfer",
+          "box": [
+            30.9,
+            483.18,
+            119.29,
+            494.18
+          ]
+        },
+        {
+          "id": "kerala-ign-old-age-pension-ml-08",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Service pension, income tax, EPF pension, family land area, years in Kerala",
+          "titleTa": "மற்ற பென்ஷன் மற்றும் நிலம்",
+          "rule": "A eligibility questions; no automated yes/no",
+          "ta": "வேறு அரசு/EPF பென்ஷன் வருதா, வரி கட்டுறீங்களா, குடும்ப நிலம் எவ்வளவு, கேரளாவில் எத்தனை வருடம் வசிக்கிறீங்க என்று உண்மையா சொல்லுங்க.",
+          "source": "Applicant facts; relevant records",
+          "box": [
+            27.8,
+            583.08,
+            124.58,
+            594.08
+          ]
+        },
+        {
+          "id": "kerala-ign-old-age-pension-ml-09",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Other benefits/pension, destitute, beggar, destitute-home resident, dependent, BPL, married",
+          "titleTa": "உதவித்தொகை மற்றும் நிலை",
+          "rule": "A eligibility/background questions; BPL if available",
+          "ta": "வேறு உதவித்தொகை, ஆதரவற்ற நிலை, BPL பதிவு, திருமண நிலை போன்ற கேள்விகளை ஒவ்வொன்றாகக் கேட்டு உங்க பதிலை மட்டும் குறிக்கிறேன்.",
+          "source": "Ration/BPL record if available; applicant confirmation",
+          "box": [
+            27.8,
+            715.28,
+            131.86,
+            726.28
+          ]
+        },
+        {
+          "id": "kerala-ign-old-age-pension-ml-10",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Age-proof choice: school/church/birth/electoral/Aadhaar/medical officer",
+          "titleTa": "வயது சான்று",
+          "rule": "A, choose available",
+          "ta": "வயதை நிரூபிக்க உங்களிடம் எந்தச் சான்று இருக்கிறது? பட்டியலில இருப்பதை மட்டும் தேர்வு செய்வோம்.",
+          "source": "Listed age proofs; electoral both-side copy if chosen",
+          "box": [
+            63.3,
+            178.98,
+            85.91,
+            189.98
+          ]
+        },
+        {
+          "id": "kerala-ign-old-age-pension-ml-11",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Physical-disability medical certificate",
+          "titleTa": "மருத்துவச் சான்று",
+          "rule": "C if applicable/required",
+          "ta": "உடல் குறைபாட்டுக்கான மருத்துவச் சான்று இருந்தா மட்டும் அதைப் பற்றிச் சொல்லுங்க.",
+          "source": "Medical certificate",
+          "box": [
+            63.3,
+            242.58,
+            152.42,
+            253.58
+          ]
+        },
+        {
+          "id": "kerala-ign-old-age-pension-ml-12",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Income certificate yes/no, number, date, village office",
+          "titleTa": "வருமானச் சான்று",
+          "rule": "A",
+          "ta": "வருமானச் சான்றிதழ் இருக்கா? இருந்தா அதன் எண், தேதி, வழங்கிய வில்லேஜ் ஆபீஸ் சொல்லுங்க.",
+          "source": "Income certificate and copy",
+          "box": [
+            49.0,
+            263.78,
+            256.25,
+            274.78
+          ]
+        },
+        {
+          "id": "kerala-ign-old-age-pension-ml-13",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Place, date, applicant signature",
+          "titleTa": "கையெழுத்து",
+          "rule": "A",
+          "ta": "இடம், தேதி, உங்க கையெழுத்தை முடிவில் சேர்க்கவும்.",
+          "source": "Applicant",
+          "box": [
+            27.8,
+            612.14,
+            64.3,
+            624.14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kerala-agricultural-labour-pension-ml-supplied",
+      "title": "Agricultural labour pension",
+      "sha256": "c2d1f3cf301ff124668c56402acf33506d253a2cb49004cf82c5589e7674c8df",
+      "pages": 2,
+      "pageSizes": [
+        [
+          595,
+          842
+        ],
+        [
+          595,
+          842
+        ]
+      ],
+      "fields": [
+        {
+          "id": "kerala-agricultural-labour-pension-ml-01",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Photo; office application number, pension code/date",
+          "titleTa": "புகைப்படம்",
+          "rule": "Photo A; office numbers X",
+          "ta": "புகைப்படம் சேர்க்கலாம்; அலுவலக எண்களை நீங்க நிரப்ப வேண்டாம்.",
+          "source": "Passport-size photo",
+          "box": [
+            436.5,
+            50.57,
+            480.12,
+            57.57
+          ]
+        },
+        {
+          "id": "kerala-agricultural-labour-pension-ml-02",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Gender, social category, names in English/Malayalam, C/o",
+          "titleTa": "பெயர் மற்றும் சமூகப் பிரிவு",
+          "rule": "A",
+          "ta": "பாலினம், சமூகப் பிரிவு, பெயர், பராமரிப்பாளர் பெயரை ஆவணத்தோட சரிபார்த்து இரண்டு மொழியிலும் எழுதுங்க.",
+          "source": "Identity/community records",
+          "box": [
+            74.8,
+            202.69,
+            106.47,
+            215.69
+          ]
+        },
+        {
+          "id": "kerala-agricultural-labour-pension-ml-03",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Ward, house, address, PIN, post office",
+          "titleTa": "வீட்டு முகவரி",
+          "rule": "A",
+          "ta": "இப்போ வாழும் வார்டு, வீட்டு எண், முழு முகவரி என்ன?",
+          "source": "Residence record",
+          "box": [
+            32.2,
+            321.98,
+            97.31,
+            332.98
+          ]
+        },
+        {
+          "id": "kerala-agricultural-labour-pension-ml-04",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Mobile, electoral, ration, Aadhaar numbers; income; ward representative",
+          "titleTa": "அட்டை மற்றும் வருமானம்",
+          "rule": "As printed",
+          "ta": "ஒவ்வொரு அட்டையில உள்ள எண்ணையும் தனித்தனியா பார்க்கலாம்; வருமானமும் வார்டு உறுப்பினர் பெயரும் சொல்லுங்க.",
+          "source": "Respective cards, income certificate",
+          "box": [
+            32.2,
+            429.38,
+            120.72,
+            440.38
+          ]
+        },
+        {
+          "id": "kerala-agricultural-labour-pension-ml-05",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Payment method; IFSC, bank/branch/account",
+          "titleTa": "பென்ஷன் வழங்கும் முறை",
+          "rule": "Bank details C",
+          "ta": "வங்கியில் பணம் வாங்கணும்னா மட்டும் பாஸ்புக்கில உள்ள கணக்கு, IFSC, கிளை விவரம் தேவை.",
+          "source": "Bank passbook",
+          "box": [
+            35.2,
+            520.08,
+            123.59,
+            531.08
+          ]
+        },
+        {
+          "id": "kerala-agricultural-labour-pension-ml-06",
+          "page": 1,
+          "skip": false,
+          "branch": 0,
+          "label": "Service pension, tax, EPF pension, family land area, years in Kerala",
+          "titleTa": "மற்ற பென்ஷன் மற்றும் நிலம்",
+          "rule": "A eligibility questions",
+          "ta": "மற்ற பென்ஷன், வரி, குடும்ப நிலம், கேரளாவில் வாழ்ந்த காலம்—ஒவ்வொன்றையும் உண்மையாகக் கேட்டு எழுதுவோம்.",
+          "source": "Applicant facts/records",
+          "box": [
+            32.2,
+            623.08,
+            128.88,
+            634.08
+          ]
+        },
+        {
+          "id": "kerala-agricultural-labour-pension-ml-07",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Landowner name, address, serial number, period worked as farm labourer",
+          "titleTa": "நில உரிமையாளர் விவரம்",
+          "rule": "A for this pension type",
+          "ta": "நீங்க வேலை செய்த நில உரிமையாளர்களின் பெயர், முகவரி, அவர்களிடம் விவசாயத் தொழிலாளியா வேலை செய்த காலம் சொல்லுங்க.",
+          "source": "Landowner/work history and supporting certification",
+          "box": [
+            81.59,
+            105.26,
+            159.35,
+            115.76
+          ]
+        },
+        {
+          "id": "kerala-agricultural-labour-pension-ml-08",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Total agricultural-labour years; welfare-fund registration number",
+          "titleTa": "விவசாயக் கூலி வேலை காலம்",
+          "rule": "A / C if registered",
+          "ta": "மொத்தம் எத்தனை ஆண்டுகள் விவசாயக் கூலி வேலை செய்தீங்க? நலநிதி பதிவு இருந்தா அதன் எண்ணைச் சொல்லுங்க.",
+          "source": "Welfare fund registration record if held",
+          "box": [
+            32.2,
+            199.64,
+            194.52,
+            211.64
+          ]
+        },
+        {
+          "id": "kerala-agricultural-labour-pension-ml-09",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "BPL and marriage yes/no",
+          "titleTa": "BPL மற்றும் திருமண நிலை",
+          "rule": "A",
+          "ta": "BPL பட்டியலில் பெயர் இருக்கா? திருமணமானவரா? தெரிந்த உண்மையான பதிலை மட்டும் குறிக்கலாம்.",
+          "source": "BPL record if available",
+          "box": [
+            96.26,
+            245.34,
+            199.65,
+            257.34
+          ]
+        },
+        {
+          "id": "kerala-agricultural-labour-pension-ml-10",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Age-proof choice and disability certificate",
+          "titleTa": "வயது மற்றும் மருத்துவச் சான்று",
+          "rule": "Age proof A; disability C",
+          "ta": "வயதை நிரூபிக்க எந்தச் சான்று இருக்கிறது? உடல் குறைபாடு இருந்தா மருத்துவச் சான்றும் பார்க்கலாம்.",
+          "source": "Listed age proofs; medical certificate if applicable",
+          "box": [
+            67.6,
+            336.74,
+            92.2,
+            348.74
+          ]
+        },
+        {
+          "id": "kerala-agricultural-labour-pension-ml-11",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Income certificate presence, number, date, village office",
+          "titleTa": "வருமானச் சான்று",
+          "rule": "A",
+          "ta": "வருமானச் சான்று இருக்கா? எண், தேதி, வழங்கிய அலுவலகம் சொல்லுங்க.",
+          "source": "Income certificate",
+          "box": [
+            55.1,
+            428.64,
+            281.14,
+            440.64
+          ]
+        },
+        {
+          "id": "kerala-agricultural-labour-pension-ml-12",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Welfare-fund registration proof attached? Agricultural-labour certificate attached?",
+          "titleTa": "விவசாயத் தொழிலாளர் சான்றுகள்",
+          "rule": "A to determine availability",
+          "ta": "நலநிதி பதிவுச் சான்றும், விவசாயத் தொழிலாளி என்பதற்கான சான்றும் இருக்கா? இணைத்திருக்கீங்களா?",
+          "source": "Registration document; labour certificate",
+          "box": [
+            55.4,
+            474.84,
+            316.94,
+            486.84
+          ]
+        },
+        {
+          "id": "kerala-agricultural-labour-pension-ml-13",
+          "page": 2,
+          "skip": false,
+          "branch": 0,
+          "label": "Place, date, signature",
+          "titleTa": "கையெழுத்து",
+          "rule": "A",
+          "ta": "இடம், தேதி, கையெழுத்து சேர்க்கவும்.",
+          "source": "Applicant",
+          "box": [
+            32.2,
+            746.24,
+            68.7,
+            758.24
+          ]
+        }
+      ]
+    }
+  ]
+}

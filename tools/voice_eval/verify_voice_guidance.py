@@ -19,6 +19,7 @@ def main() -> None:
     english = load("official_field_text.json")["fields"]
     translations = load("active_guidance_multilingual.json")["fields"]
     tokens = load("tts/guide_tokens.json")["languages"]
+    fixed_ids = {field["id"]: field["ta"] for form in load("fixed_form_reference.json")["forms"] for field in form["fields"] if not field["skip"]}
     active_ids = {field["id"] for form in forms for field in form["fields"]}
     assert active_ids == set(english) == set(translations), "Active guide coverage differs from the form catalog"
     vague_phrases = (
@@ -30,7 +31,8 @@ def main() -> None:
         "ఫారమ్ సూచన చదివి సరైన సమాచారం",
     )
     for language in ("en", "hi", "ta", "ml", "te", "kn"):
-        assert set(tokens[language]) == active_ids, f"Missing voice token entries for {language}"
+        expected = active_ids | (set(fixed_ids) if language == "ta" else set())
+        assert set(tokens[language]) == expected, f"Missing voice token entries for {language}"
         for field_id in active_ids:
             text = english[field_id]["en"] if language == "en" else translations[field_id][language]
             assert text.strip(), (language, field_id, "empty guidance")
@@ -39,7 +41,11 @@ def main() -> None:
             assert hashlib.sha256(text.encode("utf-8")).hexdigest() == entry["sha256"], (language, field_id, "stale spoken text")
             assert entry["chunks"] and all(chunk for chunk in entry["chunks"]), (language, field_id, "empty speech chunk")
             assert all(len(chunk) <= 2048 for chunk in entry["chunks"]), (language, field_id, "model token limit")
-    print(f"PASS: {len(active_ids)} supported fields x 6 languages; displayed guidance matches spoken tokens")
+    for field_id, text in fixed_ids.items():
+        entry = tokens["ta"][field_id]
+        assert hashlib.sha256(text.encode("utf-8")).hexdigest() == entry["sha256"], (field_id, "stale fixed-form speech")
+        assert entry["chunks"] and all(chunk for chunk in entry["chunks"]), field_id
+    print(f"PASS: {len(active_ids)} supported fields x 6 languages and {len(fixed_ids)} fixed-form Tamil groups; text matches spoken tokens")
 
 
 if __name__ == "__main__":

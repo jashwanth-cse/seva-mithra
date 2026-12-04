@@ -8,6 +8,8 @@ Updated **3 December 2026**. This is the current handoff for product, design, en
 
 **Decided flow :** A person opens a form and does not know what a field means or which document has the answer. SevaMithra reads the form on their phone, highlights one field at a time, explains it in their language, and shows a reviewed checklist of required documents. The user can add their own documents. The phone proposes values and shows a filled form for the person to check and use as a guide. Forms, identity documents, OCR text, and answers stay on the phone.
 
+**Prototype update, 3 December 2026:** The app accepts a complete PDF and renders its pages in sequence. Five exact blank PDFs have SHA-256-pinned printed-label positions and draft Tamil guidance for 85 grouped steps, with Form 8 purpose branching. This reference path is local and avoids OCR misses on those precise PDF bytes. It is not model training, proof of 100% individual-field OCR, or support for photographed/modified copies. See [five-form audit](testing/FIVE_FORM_FIELD_AUDIT_2026-12-03.md) and [implementation record](testing/FIVE_FORM_DEVICE_IMPLEMENTATION_2026-12-03.md). Human review and individual subfield expansion remain required.
+
 ## 2. Problem
 
 - **Decided** — Government forms can be hard for people facing language barriers, limited digital literacy, unfamiliar document requirements, and unreliable connectivity.

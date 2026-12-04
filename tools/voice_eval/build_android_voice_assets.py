@@ -23,6 +23,7 @@ REVISIONS = {
 }
 GUIDE = json.loads((ROOT / "offline-demo/src/main/assets/active_guidance_multilingual.json").read_text(encoding="utf-8"))["fields"]
 OFFICIAL = json.loads((ROOT / "offline-demo/src/main/assets/official_field_text.json").read_text(encoding="utf-8"))
+FIXED = json.loads((ROOT / "offline-demo/src/main/assets/fixed_form_reference.json").read_text(encoding="utf-8"))["forms"]
 
 
 def digest(path: Path) -> dict:
@@ -74,6 +75,16 @@ def main() -> None:
             if not chunks:
                 raise ValueError(f"No speech tokens for {code}/{field_id}")
             entries[field_id] = {"sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "chunks": chunks}
+        if code == "ta":
+            for form in FIXED:
+                for field in form["fields"]:
+                    if field["skip"]:
+                        continue
+                    text = field["ta"]
+                    chunks = [tts._ids(chunk) for chunk in tts._chunks(tts.normalize(text))]
+                    if not chunks:
+                        raise ValueError(f"No speech tokens for {code}/{field['id']}")
+                    entries[field["id"]] = {"sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "chunks": chunks}
         tokens["languages"][code] = entries
         sys.path.pop(0)
         for key in tuple(sys.modules):
