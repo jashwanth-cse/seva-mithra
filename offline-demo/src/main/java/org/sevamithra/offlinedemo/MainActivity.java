@@ -74,7 +74,7 @@ public class MainActivity extends Activity {
   static volatile Model cachedTokenizer;
   final Object tokenizerLock=new Object();
   JSONObject log=new JSONObject();
-  static class Match { String id,text,guidance; Rect box; double score,ms; }
+  static class Match { String id,text,guidance; Rect box; double score,ms; DynamicFormGuide.Field dynamicField; }
   @Override public void onCreate(Bundle b) {
     super.onCreate(b);
     if(!ALLOW_DEMO_CAPTURE)getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
@@ -198,6 +198,8 @@ public class MainActivity extends Activity {
   }
   String tr(String key){try{return uiStrings.getJSONObject(language).getString(key);}catch(Exception e){return key;}}
   String name(String id){if(fixedForm!=null&&fixedForm.byId.containsKey(id))return fixedForm.byId.get(id).title(language);try{return fieldNames.getJSONObject(id).getString(language);}catch(Exception ignored){}try{String type=officialText.getJSONObject("fields").getJSONObject(id).getString("type");return officialText.getJSONObject("types").getJSONObject(type).getString(language);}catch(Exception e){return id.replace('_',' ');}}
+  String matchName(Match m){return m.dynamicField==null?name(m.id):DynamicFormGuide.title(m.dynamicField,language);}
+  String matchGuidance(Match m){return m.dynamicField==null?guidance(m.id):DynamicFormGuide.guidance(m.dynamicField,language);}
   String guidance(String id){if(fixedForm!=null&&fixedForm.byId.containsKey(id)){if(language.equals("ta"))return fixedForm.byId.get(id).tamil;try{return fixedGuidanceByLanguage.getJSONObject(id).getString(language);}catch(Exception ignored){return guidanceUnavailable();}}try{if(language.equals("en"))return officialText.getJSONObject("fields").getJSONObject(id).getString("en");return guidanceByLanguage.getJSONObject(id).getString(language);}catch(Exception ignored){}return guidanceUnavailable();}
   String guidanceUnavailable(){switch(language){case "ta":return "இந்தப் பகுதிக்கான வழிகாட்டுதல் இன்னும் சரிபார்க்கப்படவில்லை. ஊகித்து நிரப்ப வேண்டாம்.";case "hi":return "इस हिस्से की मदद अभी जाँची नहीं गई है। अनुमान से न भरें।";case "ml":return "ഈ ഭാഗത്തിനുള്ള മാർഗനിർദേശം ഇനിയും പരിശോധിച്ചിട്ടില്ല. ഊഹിച്ച് പൂരിപ്പിക്കരുത്.";case "kn":return "ಈ ಭಾಗದ ಮಾರ್ಗದರ್ಶನ ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ. ಊಹಿಸಿ ತುಂಬಬೇಡಿ.";case "te":return "ఈ భాగానికి మార్గదర్శకం ఇంకా పరిశీలించలేదు. ఊహించి నింపవద్దు.";default:return "Guidance for this field has not been reviewed. Please do not guess.";}}
   String voiceRetryMessage(){switch(language){case "ta":return "குரல் நடுவில் நின்றுவிட்டது. மீண்டும் கேளுங்கள்.";case "hi":return "आवाज़ बीच में रुक गई। फिर से सुनें।";case "ml":return "ശബ്ദം ഇടയിൽ നിന്നു. വീണ്ടും കേൾക്കൂ.";case "kn":return "ಧ್ವನಿ ಮಧ್ಯದಲ್ಲಿ ನಿಂತಿತು. ಮತ್ತೆ ಕೇಳಿ.";case "te":return "వాయిస్ మధ్యలో ఆగింది. మళ్లీ వినండి.";default:return "The voice stopped early. Tap Listen to try again.";}}
@@ -222,7 +224,7 @@ public class MainActivity extends Activity {
     LinearLayout bottom=new LinearLayout(this);bottom.setPadding(dp(12),0,dp(12),dp(12));root.addView(bottom);
     previous=button("‹  "+tr("previous_short"),false);bottom.addView(previous,new LinearLayout.LayoutParams(0,dp(72),1));previous.setOnClickListener(v->{if(cursor>0){cursor--;showMatch();}else if(pageNumber>0)openPage(pageNumber-1);});previous.setContentDescription(tr("previous"));
     next=button(tr("next_short")+"  ›",true);LinearLayout.LayoutParams nextParams=new LinearLayout.LayoutParams(0,dp(72),1);nextParams.leftMargin=dp(8);bottom.addView(next,nextParams);next.setOnClickListener(v->{if(matches.isEmpty())return;if(cursor+1<matches.size()){cursor++;showMatch();}else if(pageNumber+1<pageCount)openPage(pageNumber+1);else showCompletionScreen();});next.setContentDescription(tr("next"));
-    if(!matches.isEmpty()){for(Match m:matches)m.guidance=guidance(m.id);setBusy(false);showMatch();}else{setBusy(false);guidanceText.setText(tr("working"));}
+    if(!matches.isEmpty()){for(Match m:matches)m.guidance=matchGuidance(m);setBusy(false);showMatch();if(matches.get(0).dynamicField!=null)message(tr("dynamic_notice"));}else{setBusy(false);guidanceText.setText(tr("working"));}
   }
   @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(req==PICK&&result==RESULT_OK&&data!=null&&!busy)try{
       long importStart=System.nanoTime();
@@ -256,8 +258,8 @@ public class MainActivity extends Activity {
       Bitmap rendered=Bitmap.createBitmap(width,height,Bitmap.Config.ARGB_8888);rendered.eraseColor(Color.WHITE);
       page.render(rendered,null,null,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);return rendered;
     }}
-  void openPage(int index){if(busy||pdfRenderer==null||index<0||index>=pageCount)return;try{replaceBitmap(renderPdfPage(index));pageNumber=index;updateDocumentTitle();ArrayList<Match> cached=pageCache.get(index);if(cached!=null){matches=cached;cursor=0;for(Match m:matches)m.guidance=guidance(m.id);setBusy(false);if(matches.isEmpty())guidanceText.setText(tr("no_fields"));else showMatch();pageView.invalidate();}else process(sourceName);}catch(Exception e){showNoticeScreen(tr("error"));}}
-  void updateDocumentTitle(){if(documentTitle==null)return;String title=fixedForm!=null?fixedForm.title:(activeForm==null?"":activeForm.title);documentTitle.setText(title+(pageCount>1?"  ·  "+tr("page")+" "+(pageNumber+1)+"/"+pageCount:""));}
+  void openPage(int index){if(busy||pdfRenderer==null||index<0||index>=pageCount)return;try{replaceBitmap(renderPdfPage(index));pageNumber=index;updateDocumentTitle();ArrayList<Match> cached=pageCache.get(index);if(cached!=null){matches=cached;cursor=0;for(Match m:matches)m.guidance=matchGuidance(m);setBusy(false);if(matches.isEmpty())guidanceText.setText(tr("no_fields"));else{showMatch();if(matches.get(0).dynamicField!=null)message(tr("dynamic_notice"));}pageView.invalidate();}else process(sourceName);}catch(Exception e){showNoticeScreen(tr("error"));}}
+  void updateDocumentTitle(){if(documentTitle==null)return;String title=fixedForm!=null?fixedForm.title:(activeForm==null?(matches.isEmpty()?"":tr("dynamic_form")):activeForm.title);documentTitle.setText(title+(pageCount>1?"  ·  "+tr("page")+" "+(pageNumber+1)+"/"+pageCount:""));}
   Bitmap decodePhoto(Uri uri)throws IOException{BitmapFactory.Options bounds=new BitmapFactory.Options();bounds.inJustDecodeBounds=true;try(InputStream in=getContentResolver().openInputStream(uri)){BitmapFactory.decodeStream(in,null,bounds);}int longest=Math.max(bounds.outWidth,bounds.outHeight);int sample=1;while(longest/sample>2400)sample*=2;BitmapFactory.Options options=new BitmapFactory.Options();options.inSampleSize=sample;try(InputStream in=getContentResolver().openInputStream(uri)){return BitmapFactory.decodeStream(in,null,options);}}
   void replaceBitmap(Bitmap nextBitmap){if(bitmap!=null&&bitmap!=nextBitmap&&!bitmap.isRecycled())bitmap.recycle();bitmap=nextBitmap;if(pageView!=null){pageView.zoom=1;pageView.panX=pageView.panY=0;pageView.invalidate();}}
   void loadAsset(String file){if(busy)return;try(InputStream in=getAssets().open(file)){replaceBitmap(BitmapFactory.decodeStream(in));process(file);}catch(Exception e){message(tr("error"));android.util.Log.e("SevaMithra","Sample load failed",e);}}
@@ -295,7 +297,7 @@ public class MainActivity extends Activity {
     try{
       FormCatalog.Form form=activeForm;
       if(pageNumber==0||form==null)form=catalog.identify(text);
-      if(form==null){boolean obsolete=catalog.isKnownUnsupported(text);final String outcome=obsolete?"unsupported_form":"unknown_form";
+      if(form==null){boolean obsolete=catalog.isKnownUnsupported(text);if(!obsolete&&(language.equals("en")||language.equals("ta"))){showDynamicPage(source,text,ocrMs);return;}final String outcome=obsolete?"unsupported_form":"unknown_form";
         log=new JSONObject();log.put("source",source);log.put("page",pageNumber+1);log.put("ocrMs",ocrMs);log.put("ocrLines",countLines(text));log.put("totalMs",(System.nanoTime()-processingStartNs)/1e6);log.put("status",outcome);saveLog();
         runOnUiThread(()->{activeForm=null;matches.clear();setBusy(false);showNoticeScreen(tr(outcome));});return;
       }
@@ -338,6 +340,19 @@ public class MainActivity extends Activity {
       runOnUiThread(()->{activeForm=selected;matches=found;pageCache.put(pageNumber,found);updateDocumentTitle();setBusy(false);message("");if(!found.isEmpty())showMatch();else if(pageNumber+1>=pageCount)showCompletionScreen();else guidanceText.setText(tr("no_fields"));});
     }catch(Throwable e){saveError(e);runOnUiThread(()->{setBusy(false);showNoticeScreen(tr("error"));});}
   }
+  void showDynamicPage(String source,Text text,double ocrMs){
+    ArrayList<DynamicFormGuide.Line> lines=new ArrayList<>();
+    for(Text.TextBlock block:text.getTextBlocks())for(Text.Line line:block.getLines()){
+      Rect box=line.getBoundingBox();if(box!=null)lines.add(new DynamicFormGuide.Line(line.getText(),box.left,box.top,box.right,box.bottom));
+    }
+    List<DynamicFormGuide.Field> detected=DynamicFormGuide.detect(lines);
+    ArrayList<Match> found=new ArrayList<>();
+    for(DynamicFormGuide.Field field:detected){
+      Match m=new Match();m.id="dynamic_"+found.size();m.text=field.label;m.box=new Rect(field.left,field.top,field.right,field.bottom);m.dynamicField=field;m.guidance=DynamicFormGuide.guidance(field,language);m.score=1;found.add(m);
+    }
+    try{Debug.MemoryInfo memory=new Debug.MemoryInfo();Debug.getMemoryInfo(memory);log=new JSONObject();log.put("source",source);log.put("page",pageNumber+1);log.put("pages",pageCount);log.put("language",language);log.put("matchMode","dynamic-local-field-types");log.put("ocrMs",ocrMs);log.put("ocrLines",lines.size());log.put("guidedFields",found.size());log.put("sampledPssKb",memory.getTotalPss());log.put("totalMs",(System.nanoTime()-processingStartNs)/1e6);log.put("status","ok");saveLog();}catch(Exception ignored){}
+    runOnUiThread(()->{activeForm=null;matches=found;cursor=0;pageCache.put(pageNumber,found);setBusy(false);message(found.isEmpty()?"":tr("dynamic_notice"));updateDocumentTitle();if(found.isEmpty())guidanceText.setText(tr("no_fields"));else showMatch();});
+  }
   int countLines(Text text){int n=0;for(Text.TextBlock b:text.getTextBlocks())n+=b.getLines().size();return n;}
   boolean candidate(String s){
     String v=s.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+"," ").trim();
@@ -366,18 +381,20 @@ public class MainActivity extends Activity {
     float[][] output=new float[1][768];model.run(input,output);return output[0];
   }
   double cos(float[] a,float[] b){double sum=0,aa=0,bb=0;for(int i=0;i<a.length;i++){sum+=a[i]*b[i];aa+=a[i]*a[i];bb+=b[i]*b[i];}return sum/Math.sqrt(aa*bb);}
-  void showMatch(){if(matches.isEmpty())return;if(voiceEngine!=null)voiceEngine.stop();Match m=matches.get(cursor);fieldTitle.setText(name(m.id)+"  ·  "+(cursor+1)+"/"+matches.size());guidanceText.setText(m.guidance);guidanceText.setContentDescription(name(m.id)+". "+m.guidance);pageView.invalidate();setBusy(false);}
-  void showGuidanceSheet(){if(matches.isEmpty())return;Match m=matches.get(cursor);LinearLayout content=new LinearLayout(this);content.setOrientation(1);content.setPadding(dp(24),dp(20),dp(24),dp(20));content.setBackgroundColor(CREAM);TextView heading=label(name(m.id),24,FOREST,true);content.addView(heading);TextView explanation=label(m.guidance,20,INK,false);explanation.setPadding(0,dp(18),0,dp(14));content.addView(explanation);new android.app.AlertDialog.Builder(this).setView(content).setPositiveButton(tr("close"),(d,w)->d.dismiss()).show();}
+  void showMatch(){if(matches.isEmpty())return;if(voiceEngine!=null)voiceEngine.stop();Match m=matches.get(cursor);fieldTitle.setText(matchName(m)+"  ·  "+(cursor+1)+"/"+matches.size());guidanceText.setText(m.guidance);guidanceText.setContentDescription(matchName(m)+". "+m.guidance);pageView.invalidate();setBusy(false);}
+  void showGuidanceSheet(){if(matches.isEmpty())return;Match m=matches.get(cursor);LinearLayout content=new LinearLayout(this);content.setOrientation(1);content.setPadding(dp(24),dp(20),dp(24),dp(20));content.setBackgroundColor(CREAM);TextView heading=label(matchName(m),24,FOREST,true);content.addView(heading);if(m.dynamicField!=null){TextView source=label(tr("printed_label")+": "+m.dynamicField.label,17,INK,false);source.setPadding(0,dp(8),0,dp(4));content.addView(source);}TextView explanation=label(m.guidance,20,INK,false);explanation.setPadding(0,dp(18),0,dp(14));content.addView(explanation);new android.app.AlertDialog.Builder(this).setView(content).setPositiveButton(tr("close"),(d,w)->d.dismiss()).show();}
   void showCaptions(){if(matches.isEmpty())return;Match m=matches.get(cursor);android.app.Dialog dialog=new android.app.Dialog(this);LinearLayout panel=new LinearLayout(this);panel.setOrientation(1);panel.setPadding(28,28,28,32);GradientDrawable background=new GradientDrawable();background.setColor(0xFF18202B);background.setCornerRadii(new float[]{32,32,32,32,0,0,0,0});panel.setBackground(background);TextView heading=new TextView(this);heading.setText(name(m.id));heading.setTextColor(Color.WHITE);heading.setTextSize(22);panel.addView(heading);ScrollView scroll=new ScrollView(this);TextView lines=new TextView(this);lines.setText(m.guidance);lines.setTextColor(0xFFFFF5CC);lines.setTextSize(24);lines.setLineSpacing(12,1);lines.setPadding(0,24,0,24);scroll.addView(lines);panel.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));Button close=new Button(this);close.setText(tr("close"));close.setOnClickListener(v->dialog.dismiss());panel.addView(close);dialog.setContentView(panel);android.view.Window window=dialog.getWindow();if(window!=null){window.setBackgroundDrawableResource(android.R.color.transparent);window.setLayout(-1,(int)(getResources().getDisplayMetrics().heightPixels*0.67));window.setGravity(Gravity.BOTTOM);}dialog.show();window=dialog.getWindow();if(window!=null){window.setLayout(-1,(int)(getResources().getDisplayMetrics().heightPixels*0.67));window.setGravity(Gravity.BOTTOM);}}
   void speak(){
     if(voiceEngine==null||matches.isEmpty()){message(tr("voice_wait"));return;}
     message(tr("working"));speak.setEnabled(false);
-    String field=matches.get(cursor).id;
-    voiceEngine.speak(language,field,matches.get(cursor).guidance,(success,error)->runOnUiThread(()->{
-      speak.setEnabled(true);message(success?"":voiceRetryMessage());
+    Match selected=matches.get(cursor);String field=selected.id;
+    IndicVoiceEngine.Result onDone=(success,error)->runOnUiThread(()->{
+      speak.setEnabled(true);message(success?(selected.dynamicField!=null?tr("dynamic_notice"):""):voiceRetryMessage());
       if(success)android.util.Log.i("SevaMithraVoice",voiceEngine.metrics()+" language="+language+" field="+field);
       else android.util.Log.e("SevaMithraVoice","Playback failed: "+error);
-    }));
+    });
+    if(selected.dynamicField!=null)voiceEngine.speakDynamic(language,selected.guidance,onDone);
+    else voiceEngine.speak(language,field,selected.guidance,onDone);
   }
   void saveError(Throwable e){try{log.put("status","error");log.put("errorType",e.getClass().getSimpleName());saveLog();}catch(Exception ignored){}}
   void saveLog(){try(FileOutputStream f=openFileOutput("offline-run.json",MODE_PRIVATE)){f.write(log.toString(2).getBytes(StandardCharsets.UTF_8));}catch(Exception ignored){}}

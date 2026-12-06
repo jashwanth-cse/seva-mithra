@@ -35,6 +35,7 @@ final class IndicVoiceEngine {
   private static final int OUTPUT_TAIL_MS=700;
   private final Context context;
   private final JSONObject catalog, tokens;
+  private final RuntimeVoiceTokenizer runtimeTokenizer;
   private final ExecutorService worker=Executors.newSingleThreadExecutor();
   private final OrtEnvironment env=OrtEnvironment.getEnvironment();
   private OrtSession encoder, decoder, vocoder;
@@ -47,6 +48,7 @@ final class IndicVoiceEngine {
     this.context=context.getApplicationContext();
     catalog=new JSONObject(new String(context.getAssets().open("tts/catalog.json").readAllBytes(),java.nio.charset.StandardCharsets.UTF_8));
     tokens=new JSONObject(new String(context.getAssets().open("tts/guide_tokens.json").readAllBytes(),java.nio.charset.StandardCharsets.UTF_8));
+    runtimeTokenizer=new RuntimeVoiceTokenizer(context.getAssets());
   }
 
   void prepare(String language,Progress progress,Result result) {
@@ -107,22 +109,28 @@ final class IndicVoiceEngine {
     callback.update("Voice ready",100);
   }
 
-  void speak(String code,String field,String visibleText,Result result){
+  void speak(String code,String field,String visibleText,Result result){speakPrepared(code,field,visibleText,false,result);}
+  void speakDynamic(String code,String visibleText,Result result){speakPrepared(code,"dynamic",visibleText,true,result);}
+  private void speakPrepared(String code,String field,String visibleText,boolean dynamic,Result result){
     final int request=++generation;AudioTrack old=track;if(old!=null){try{old.pause();old.flush();}catch(Exception ignored){}}
     worker.execute(()->{
       try {
         if(request!=generation)return;
-        JSONObject langTokens=tokens.getJSONObject("languages").getJSONObject(code);
-        if(!langTokens.has(field))throw new IllegalArgumentException("No voice guidance for this field");
-        JSONObject entry=langTokens.getJSONObject(field);
-        MessageDigest digest=MessageDigest.getInstance("SHA-256");
-        StringBuilder textHash=new StringBuilder();
-        for(byte b:digest.digest(visibleText.getBytes(java.nio.charset.StandardCharsets.UTF_8)))textHash.append(String.format(java.util.Locale.US,"%02x",b&255));
-        if(!textHash.toString().equals(entry.getString("sha256")))throw new java.io.IOException("Voice text is out of date. Please reinstall the latest app.");
+        JSONArray chunks;
+        if(dynamic)chunks=runtimeTokenizer.chunks(code,visibleText);
+        else {
+          JSONObject langTokens=tokens.getJSONObject("languages").getJSONObject(code);
+          if(!langTokens.has(field))throw new IllegalArgumentException("No voice guidance for this field");
+          JSONObject entry=langTokens.getJSONObject(field);
+          MessageDigest digest=MessageDigest.getInstance("SHA-256");
+          StringBuilder textHash=new StringBuilder();
+          for(byte b:digest.digest(visibleText.getBytes(java.nio.charset.StandardCharsets.UTF_8)))textHash.append(String.format(java.util.Locale.US,"%02x",b&255));
+          if(!textHash.toString().equals(entry.getString("sha256")))throw new java.io.IOException("Voice text is out of date. Please reinstall the latest app.");
+          chunks=entry.getJSONArray("chunks");
+        }
         ensureFiles(code,(message,percent)->{});
         load(code);
         JSONObject info=languageInfo(code);
-        JSONArray chunks=entry.getJSONArray("chunks");
         long start=System.nanoTime(),computeNs=0,submittedSamples=0;boolean first=true;int completedChunks=0;
         AudioTrack player=new AudioTrack.Builder()
           .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())

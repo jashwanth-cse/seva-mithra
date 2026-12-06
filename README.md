@@ -20,7 +20,7 @@
 
 Government forms can be difficult when a field is unfamiliar, the user prefers another language, or the right supporting document is unclear. SevaMithra is designed to guide the person through a form one field at a time. It highlights the printed field, explains what it asks in simple language, and speaks the guidance aloud. Its intended document workflow reads a person's supporting documents **on their phone**, proposes answers with visible source evidence, and lets the person review a filled-form preview.
 
-> **Current state:** This repository contains a testable Android form-guidance MVP, not a finished identity-document product. It has an OCR-matched catalog for selected fields on ECI Form 6, ECI Form 8, and UIDAI Form 1, plus exact-version guides for five pinned blank PDFs. Their guide text is an **unreviewed draft** in six languages. The legacy PAN Form 49A remains unsupported. Supporting-document extraction, filled preview, and the full security controls in the architecture still need implementation. See the [project context](docs/PROJECT_CONTEXT.md) for decisions and status.
+> **Current state:** This repository contains a testable Android form-guidance MVP, not a finished identity-document product. It has an OCR-matched catalog for selected fields on ECI Form 6, ECI Form 8, and UIDAI Form 1, plus exact-version guides for five pinned blank PDFs. A v0.2.0 fallback detects common fields on unfamiliar **English-printed** forms and composes general English or Tamil guidance locally. Existing guide text is an **unreviewed draft**. The legacy PAN Form 49A remains unsupported. Supporting-document extraction, filled preview, Tamil-printed form OCR, and the full security controls in the architecture still need implementation. See the [project context](docs/PROJECT_CONTEXT.md) for decisions and status.
 
 ## Product flow
 
@@ -56,10 +56,13 @@ The target design keeps citizen forms, document images, OCR text, extracted valu
 | Text recognition | Bundled ML Kit **Latin** OCR; text plus bounding boxes | Validate other scripts and document types on target devices |
 | Field matching | ML Kit + EmbeddingGemma for cataloged forms; exact SHA-256 reference positions for the five pinned blank test PDFs | Version and geometry checks for photographed forms and changed PDFs |
 | Guidance | Draft six-language text for 26 OCR catalog fields and 85 groups in five pinned PDFs; text and speech tokens checked for consistency | Native-speaker and form-expert review of each language and document rule |
+| Unknown forms | Runtime label classification and conditional English/Tamil guidance for common fields on English-printed forms; local OCR boxes supply highlights | Measure held-out form recall and add an independently validated Tamil OCR path |
 | Speech | Indic Tiny TTS ONNX with English and a shared vocoder bundled; the other five voices download once when selected | Review pronunciation and timing on 4 GB phones; never speak extracted ID values |
 | Private documents | No identity-document retention feature yet | Encrypted app-private retention, user review, deletion, and security tests |
 
 The initial voice integration was tested on a Vivo T3 5G with all six language packs installed in app-private storage. The first-audio and storage measurements are in the [voice integration report](docs/testing/VOICE_INTEGRATION_REPORT.md). The [six-language end-to-end report](docs/testing/SIX_LANGUAGE_E2E_2026-12-04.md), [five-form audit](docs/testing/FIVE_FORM_FIELD_AUDIT_2026-12-03.md), and [PDF implementation report](docs/testing/FIVE_FORM_DEVICE_IMPLEMENTATION_2026-12-03.md) state measured results and limits. App text needs native-speaker and form-expert review. Real camera photos and full privacy release tests remain validation work.
+
+The [dynamic offline MVP plan](docs/DYNAMIC_OFFLINE_MVP_PLAN.md) and [scripted validation](docs/testing/DYNAMIC_OFFLINE_MVP_REPORT_2026-12-06.md) describe the unfamiliar-form fallback. It classifies only common labels and deliberately withholds unverified document lists. EmbeddingGemma remains a matcher for cataloged forms; unknown-form guidance is composed from detected field types and printed optional/conditional cues. English and Tamil speech for this path use the installed on-device voices with runtime character tokenization.
 
 ## Build and run the prototype
 

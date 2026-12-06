@@ -1,0 +1,14 @@
+{
+  "en": {
+    "loadMs": 497,
+    "synthesisMs": 5030,
+    "audioSeconds": 12.01,
+    "rms": 0.1449
+  },
+  "ta": {
+    "loadMs": 1225,
+    "synthesisMs": 5315,
+    "audioSeconds": 12.23,
+    "rms": 0.0422
+  }
+}
