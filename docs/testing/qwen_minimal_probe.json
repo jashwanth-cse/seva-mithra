@@ -1,0 +1,46 @@
+{
+  "model": "qwen3-0.6b-int4.litertlm",
+  "model_bytes": 343490560,
+  "prompt_style": "minimal",
+  "init_s": 1.06,
+  "desktop_only": true,
+  "network": "Python sockets blocked",
+  "cases": [
+    {
+      "document": "PASSPORT_FORM.pdf",
+      "page": 1,
+      "language": "ta",
+      "label": "6. Father/Legal Guardian's Full Name (including surname, if any): Initials not allowed)",
+      "context": "In words. | 5. Place of Birth: Village / Town, District, State, Country (with Documentary Proof) | 6. Father/Legal Guardian's Full Name (including surname, if any): Initials not allowed) | 7. Mother’s Full Name (including surname, if any): (Initials not allowed) | 8. If married, Full Name of wife/husband (including surname, if any). (Initials not allowed). | @",
+      "source": "desktop-ocr",
+      "found": true,
+      "output": "- **Father/Legal Guardian's Full Name**: [Your Name]\n- **Initials**: [Your Initials]\n\n**Field**: 6  \n**What you need to do**:  \n- Ensure both you and your partner are in the same field (e.g., \"Field: 6\" or \"Field: 6.1\").\n\nLet me know if you'd like this to be formatted in a different way for clarity!",
+      "generation_s": 12.49,
+      "peak_working_set_mib": 719.2
+    },
+    {
+      "document": "learner's license.pdf",
+      "page": 2,
+      "language": "en",
+      "label": "Aadhaar Card Number",
+      "context": "already available with the | applicant | Aadhaar Card Number | Details of Aadhaar | application number if applied | Aadhaar Card application number",
+      "source": "pdf-text",
+      "found": true,
+      "output": "The applicant should write the Aadhaar card number in the correct format and ensure it's accurate and valid. The applicant should write the Aadhaar card number in the correct format and ensure it's accurate and valid.",
+      "generation_s": 6.13,
+      "peak_working_set_mib": 719.3
+    },
+    {
+      "document": "Form-93 New PAN.pdf",
+      "page": 1,
+      "language": "ta",
+      "label": "B. Name (as per Aadhaar)",
+      "context": "Middle Name | Last Name | B. Name (as per Aadhaar) | 2. | Gender (select one) | Tick",
+      "source": "pdf-text",
+      "found": true,
+      "output": "மாநாட்டுரியான் கார்ந்தியைப்பொழுதுநிகழ்வத்தைய் சொல்லுங்கள், தெரியாதவிதிகளை உருவாக்க வேண்டும், அன்பொருதியான் கா",
+      "generation_s": 15.21,
+      "peak_working_set_mib": 719.4
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "model": "qwen3-0.6b-int4.litertlm",
+  "model_bytes": 343490560,
+  "init_s": 1.6,
+  "desktop_only": true,
+  "network": "Python sockets blocked",
+  "cases": [
+    {
+      "document": "PASSPORT_FORM.pdf",
+      "page": 1,
+      "language": "ta",
+      "label": "6. Father/Legal Guardian's Full Name (including surname, if any): Initials not allowed)",
+      "context": "In words. | 5. Place of Birth: Village / Town, District, State, Country (with Documentary Proof) | 6. Father/Legal Guardian's Full Name (including surname, if any): Initials not allowed) | 7. Mother’s Full Name (including surname, if any): (Initials not allowed) | 8. If married, Full Name of wife/husband (including surname, if any). (Initials not allowed). | @",
+      "source": "desktop-ocr",
+      "found": true,
+      "output": "For 6: Write the full name (including surname) of the father or legal guardian, and initials are not allowed.  \nFor 5: Write the place of birth, and include documentary proof wherever applicable.",
+      "generation_s": 10.65,
+      "peak_working_set_mib": 719.0
+    }
+  ]
+}

@@ -24,6 +24,8 @@ public final class DynamicFormGuideScriptTest {
     DynamicFormGuide.Field aadhaar=one("Aadhaar Number (if allotted)","aadhaar");
     check(aadhaar.conditional,"conditional cue was lost");
     check(DynamicFormGuide.guidance(aadhaar,"ta").contains("பொருந்தினால்"),"Tamil condition missing");
+    check(!one("Father/Legal Guardian's Full Name (including surname, if any)","relative_name").optional,
+          "A surname qualifier must not make the whole father/guardian name optional");
     check(!DynamicFormGuide.guidance(one("Proof of Identity","proof"),"en").contains("accepted: "),"No accepted-document list may be invented");
     List<DynamicFormGuide.Line> rejected=Arrays.asList(line("For office use only",10),line("Application Number",40),line("Signature of verifying officer",70),line("Please attach proof of address",100),line("நிரப்ப வேண்டிய பெயர்",130),line("Random unexplained clause",160),line("I hereby declare that the information is true",190));
     check(DynamicFormGuide.detect(rejected).isEmpty(),"Non-user fields or unsupported script were assigned guidance");

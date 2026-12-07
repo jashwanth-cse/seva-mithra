@@ -20,7 +20,8 @@ final class DynamicFormGuide {
     Field(String type,Line line,boolean optional,boolean conditional){this.type=type;this.label=line.text.trim();this.left=line.left;this.top=line.top;this.right=line.right;this.bottom=line.bottom;this.optional=optional;this.conditional=conditional;}
   }
   private static final Pattern OFFICE=Pattern.compile("(?i)\\b(for office use|to be filled by (the )?office|official use only|application (no|number)|form (no|number)|acknowledg(e)?ment|receipt no|signature of (the )?(verifying )?(officer|verifier)|fee paid|verification by officer)\\b");
-  private static final Pattern OPTIONAL=Pattern.compile("(?i)\\b(optional|if available|if any|not mandatory)\\b");
+  // "if any" often qualifies only a subpart (e.g. surname), not the whole field.
+  private static final Pattern OPTIONAL=Pattern.compile("(?i)\\b(optional|if available|not mandatory)\\b");
   private static final Pattern CONDITIONAL=Pattern.compile("(?i)\\b(if applicable|where applicable|only if|if allotted|if married)\\b");
   private static final Pattern SENTENCE=Pattern.compile("(?i)^(please|note|instructions?|attach|enclose|submit|read|i hereby|i declare|you must)\\b");
 

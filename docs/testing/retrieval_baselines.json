@@ -1,0 +1,329 @@
+{
+  "bm25": {
+    "top1": 16,
+    "top3": 17,
+    "count": 17,
+    "cases": [
+      {
+        "text": "Full Name (Full expanded name to be mentioned as appearing in proof of identity/date of birthladdress documents: initials are not permitted)",
+        "expected": "full_name",
+        "predicted": "full_name",
+        "rank": 1
+      },
+      {
+        "text": "2 Abbreviations of the above name, as you would like it, to be printed on the PAN card",
+        "expected": "pan_card_name",
+        "predicted": "pan_card_name",
+        "rank": 1
+      },
+      {
+        "text": "3 Have you ever been known by any other name?",
+        "expected": "other_name",
+        "predicted": "other_name",
+        "rank": 1
+      },
+      {
+        "text": "4 Gender (for Individual applicants only)",
+        "expected": "gender",
+        "predicted": "gender",
+        "rank": 1
+      },
+      {
+        "text": "Date of Birth/Incorporation/Agreement/Partnership or Trust Deed/ Formation of Body of individuals or Association of Persons",
+        "expected": "date_of_birth",
+        "predicted": "date_of_birth",
+        "rank": 1
+      },
+      {
+        "text": "Father's Name (Mandatory except where mother is a single parent and PAN is applied by furnishing the name of mother only)",
+        "expected": "father_name",
+        "predicted": "father_name",
+        "rank": 1
+      },
+      {
+        "text": "Mother's Name (optional except where mother is a single parent and PAN is applied by furnishing the name of mother only)",
+        "expected": "mother_name",
+        "predicted": "mother_name",
+        "rank": 1
+      },
+      {
+        "text": "Residence Address",
+        "expected": "residence_address",
+        "predicted": "residence_address",
+        "rank": 1
+      },
+      {
+        "text": "Ofice Address",
+        "expected": "office_address",
+        "predicted": "residence_address",
+        "rank": 2
+      },
+      {
+        "text": "9 Telephone Number & Email ID details",
+        "expected": "contact",
+        "predicted": "contact",
+        "rank": 1
+      },
+      {
+        "text": "10 Status of applicant",
+        "expected": "applicant_status",
+        "predicted": "applicant_status",
+        "rank": 1
+      },
+      {
+        "text": "11 Registration Number (for company, firms, LLPs etc.)",
+        "expected": "registration_number",
+        "predicted": "registration_number",
+        "rank": 1
+      },
+      {
+        "text": "Please mention your AADHAAR number (if allotted)",
+        "expected": "aadhaar_number",
+        "predicted": "aadhaar_number",
+        "rank": 1
+      },
+      {
+        "text": "Name as per AADHAAR letter or card or as per the Enrolment ID of Aadhaar application form",
+        "expected": "aadhaar_name",
+        "predicted": "aadhaar_name",
+        "rank": 1
+      },
+      {
+        "text": "Source of Income",
+        "expected": "income_source",
+        "predicted": "income_source",
+        "rank": 1
+      },
+      {
+        "text": "14 Representative Assessee (RA)",
+        "expected": "representative_assessee",
+        "predicted": "representative_assessee",
+        "rank": 1
+      },
+      {
+        "text": "15 Documents submitted as Proof of ldentity (POI), Proof of Address (POA) and Proof of Date of Birth (POB)",
+        "expected": "proof_documents",
+        "predicted": "proof_documents",
+        "rank": 1
+      }
+    ]
+  },
+  "fuzzy": {
+    "top1": 15,
+    "top3": 15,
+    "count": 17,
+    "cases": [
+      {
+        "text": "Full Name (Full expanded name to be mentioned as appearing in proof of identity/date of birthladdress documents: initials are not permitted)",
+        "expected": "full_name",
+        "predicted": "full_name",
+        "rank": 1
+      },
+      {
+        "text": "2 Abbreviations of the above name, as you would like it, to be printed on the PAN card",
+        "expected": "pan_card_name",
+        "predicted": "pan_card_name",
+        "rank": 1
+      },
+      {
+        "text": "3 Have you ever been known by any other name?",
+        "expected": "other_name",
+        "predicted": "other_name",
+        "rank": 1
+      },
+      {
+        "text": "4 Gender (for Individual applicants only)",
+        "expected": "gender",
+        "predicted": "gender",
+        "rank": 1
+      },
+      {
+        "text": "Date of Birth/Incorporation/Agreement/Partnership or Trust Deed/ Formation of Body of individuals or Association of Persons",
+        "expected": "date_of_birth",
+        "predicted": "date_of_birth",
+        "rank": 1
+      },
+      {
+        "text": "Father's Name (Mandatory except where mother is a single parent and PAN is applied by furnishing the name of mother only)",
+        "expected": "father_name",
+        "predicted": "aadhaar_name",
+        "rank": 6
+      },
+      {
+        "text": "Mother's Name (optional except where mother is a single parent and PAN is applied by furnishing the name of mother only)",
+        "expected": "mother_name",
+        "predicted": "pan_card_name",
+        "rank": 6
+      },
+      {
+        "text": "Residence Address",
+        "expected": "residence_address",
+        "predicted": "residence_address",
+        "rank": 1
+      },
+      {
+        "text": "Ofice Address",
+        "expected": "office_address",
+        "predicted": "office_address",
+        "rank": 1
+      },
+      {
+        "text": "9 Telephone Number & Email ID details",
+        "expected": "contact",
+        "predicted": "contact",
+        "rank": 1
+      },
+      {
+        "text": "10 Status of applicant",
+        "expected": "applicant_status",
+        "predicted": "applicant_status",
+        "rank": 1
+      },
+      {
+        "text": "11 Registration Number (for company, firms, LLPs etc.)",
+        "expected": "registration_number",
+        "predicted": "registration_number",
+        "rank": 1
+      },
+      {
+        "text": "Please mention your AADHAAR number (if allotted)",
+        "expected": "aadhaar_number",
+        "predicted": "aadhaar_number",
+        "rank": 1
+      },
+      {
+        "text": "Name as per AADHAAR letter or card or as per the Enrolment ID of Aadhaar application form",
+        "expected": "aadhaar_name",
+        "predicted": "aadhaar_name",
+        "rank": 1
+      },
+      {
+        "text": "Source of Income",
+        "expected": "income_source",
+        "predicted": "income_source",
+        "rank": 1
+      },
+      {
+        "text": "14 Representative Assessee (RA)",
+        "expected": "representative_assessee",
+        "predicted": "representative_assessee",
+        "rank": 1
+      },
+      {
+        "text": "15 Documents submitted as Proof of ldentity (POI), Proof of Address (POA) and Proof of Date of Birth (POB)",
+        "expected": "proof_documents",
+        "predicted": "proof_documents",
+        "rank": 1
+      }
+    ]
+  },
+  "bm25_fuzzy_tiebreak": {
+    "top1": 17,
+    "top3": 17,
+    "count": 17,
+    "cases": [
+      {
+        "text": "Full Name (Full expanded name to be mentioned as appearing in proof of identity/date of birthladdress documents: initials are not permitted)",
+        "expected": "full_name",
+        "predicted": "full_name",
+        "rank": 1
+      },
+      {
+        "text": "2 Abbreviations of the above name, as you would like it, to be printed on the PAN card",
+        "expected": "pan_card_name",
+        "predicted": "pan_card_name",
+        "rank": 1
+      },
+      {
+        "text": "3 Have you ever been known by any other name?",
+        "expected": "other_name",
+        "predicted": "other_name",
+        "rank": 1
+      },
+      {
+        "text": "4 Gender (for Individual applicants only)",
+        "expected": "gender",
+        "predicted": "gender",
+        "rank": 1
+      },
+      {
+        "text": "Date of Birth/Incorporation/Agreement/Partnership or Trust Deed/ Formation of Body of individuals or Association of Persons",
+        "expected": "date_of_birth",
+        "predicted": "date_of_birth",
+        "rank": 1
+      },
+      {
+        "text": "Father's Name (Mandatory except where mother is a single parent and PAN is applied by furnishing the name of mother only)",
+        "expected": "father_name",
+        "predicted": "father_name",
+        "rank": 1
+      },
+      {
+        "text": "Mother's Name (optional except where mother is a single parent and PAN is applied by furnishing the name of mother only)",
+        "expected": "mother_name",
+        "predicted": "mother_name",
+        "rank": 1
+      },
+      {
+        "text": "Residence Address",
+        "expected": "residence_address",
+        "predicted": "residence_address",
+        "rank": 1
+      },
+      {
+        "text": "Ofice Address",
+        "expected": "office_address",
+        "predicted": "office_address",
+        "rank": 1
+      },
+      {
+        "text": "9 Telephone Number & Email ID details",
+        "expected": "contact",
+        "predicted": "contact",
+        "rank": 1
+      },
+      {
+        "text": "10 Status of applicant",
+        "expected": "applicant_status",
+        "predicted": "applicant_status",
+        "rank": 1
+      },
+      {
+        "text": "11 Registration Number (for company, firms, LLPs etc.)",
+        "expected": "registration_number",
+        "predicted": "registration_number",
+        "rank": 1
+      },
+      {
+        "text": "Please mention your AADHAAR number (if allotted)",
+        "expected": "aadhaar_number",
+        "predicted": "aadhaar_number",
+        "rank": 1
+      },
+      {
+        "text": "Name as per AADHAAR letter or card or as per the Enrolment ID of Aadhaar application form",
+        "expected": "aadhaar_name",
+        "predicted": "aadhaar_name",
+        "rank": 1
+      },
+      {
+        "text": "Source of Income",
+        "expected": "income_source",
+        "predicted": "income_source",
+        "rank": 1
+      },
+      {
+        "text": "14 Representative Assessee (RA)",
+        "expected": "representative_assessee",
+        "predicted": "representative_assessee",
+        "rank": 1
+      },
+      {
+        "text": "15 Documents submitted as Proof of ldentity (POI), Proof of Address (POA) and Proof of Date of Birth (POB)",
+        "expected": "proof_documents",
+        "predicted": "proof_documents",
+        "rank": 1
+      }
+    ]
+  }
+}
