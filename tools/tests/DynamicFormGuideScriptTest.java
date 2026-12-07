@@ -15,7 +15,7 @@ public final class DynamicFormGuideScriptTest {
     return result.get(0);
   }
   public static void main(String[] args){
-    String[][] examples={{"Applicant's full name","name"},{"Father's name","relative_name"},{"Date of birth (DD/MM/YYYY)","dob"},{"Email ID (if available)","email"},{"Mobile Number","mobile"},{"Present Residential Address","address"},{"PIN Code","pin"},{"PAN Number","pan"},{"Aadhaar Number (if allotted)","aadhaar"},{"EPIC No.","epic"},{"Proof of Address","proof"},{"Gender","gender"},{"Signature of Applicant","signature"}};
+    String[][] examples={{"Applicant's full name","name"},{"Father's name","relative_name"},{"Date of birth (DD/MM/YYYY)","dob"},{"Email ID (if available)","email"},{"Mobile Number","mobile"},{"Present Residential Address","address"},{"PIN Code","pin"},{"PAN Number","pan"},{"Aadhaar Number (if allotted)","aadhaar"},{"EPIC No.","epic"},{"Proof of Address","proof"},{"Gender","gender"},{"Signature of Applicant","signature"},{"Place of Birth","birth_place"},{"Marital Status","marital_status"},{"Nationality","nationality"},{"Educational Qualification","education"},{"Occupation","occupation"},{"Previous Passport Number","previous_document"},{"Class of Vehicle (COV)","vehicle_class"}};
     for(String[] pair:examples){DynamicFormGuide.Field field=one(pair[0],pair[1]);for(String lang:new String[]{"en","ta"}){check(!DynamicFormGuide.title(field,lang).isEmpty(),pair[0]+" title");check(DynamicFormGuide.guidance(field,lang).length()>35,pair[0]+" guidance");}}
     DynamicFormGuide.Field email=one("Email ID (if available)","email");
     check(email.optional,"optional cue was lost");
@@ -32,6 +32,7 @@ public final class DynamicFormGuideScriptTest {
     List<DynamicFormGuide.Line> noisy=new ArrayList<>();noisy.add(line("No. & Name of Assembly Constituency",15));noisy.add(line("First Name followed by Middle Name",80));noisy.add(line("Surname (if any)",120));noisy.add(line("(4) Email ID of Self (if available)",170));
     List<DynamicFormGuide.Field> noisyResult=DynamicFormGuide.detect(noisy);
     check(noisyResult.size()>=2,"OCR-like form labels should be recoverable");
-    System.out.println("PASS: 13 typed fields, English/Tamil dynamic guidance, optional/conditional cues, abstention, geometry order, OCR-like labels");
+    check(one("Have you ever been issued a previous passport? If yes, give the previous passport number and place and date of issue as printed on the old passport.","previous_document").label.length()>105,"Long conditional questions must remain candidates");
+    System.out.println("PASS: 20 typed fields, English/Tamil dynamic guidance, long questions, optional/conditional cues, abstention, geometry order, OCR-like labels");
   }
 }

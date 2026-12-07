@@ -1,0 +1,177 @@
+[
+  {
+    "document": "learner's license.pdf",
+    "page": 1,
+    "text_source": "pdf-text",
+    "lines": 45,
+    "candidate_count": 5,
+    "types": [
+      "vehicle_class",
+      "address",
+      "vehicle_class",
+      "address",
+      "vehicle_class"
+    ]
+  },
+  {
+    "document": "learner's license.pdf",
+    "page": 2,
+    "text_source": "pdf-text",
+    "lines": 58,
+    "candidate_count": 16,
+    "types": [
+      "education",
+      "aadhaar",
+      "name",
+      "name",
+      "dob",
+      "gender",
+      "dob",
+      "education",
+      "email",
+      "mobile",
+      "relative_name",
+      "name",
+      "name",
+      "proof",
+      "address",
+      "address"
+    ]
+  },
+  {
+    "document": "learner's license.pdf",
+    "page": 3,
+    "text_source": "pdf-text",
+    "lines": 36,
+    "candidate_count": 6,
+    "types": [
+      "pin",
+      "vehicle_class",
+      "previous_document",
+      "vehicle_class",
+      "signature",
+      "signature"
+    ]
+  },
+  {
+    "document": "learner's license.pdf",
+    "page": 4,
+    "text_source": "pdf-text",
+    "lines": 59,
+    "candidate_count": 5,
+    "types": [
+      "signature",
+      "signature",
+      "signature",
+      "relative_name",
+      "signature"
+    ]
+  },
+  {
+    "document": "learner's license.pdf",
+    "page": 5,
+    "text_source": "pdf-text",
+    "lines": 76,
+    "candidate_count": 5,
+    "types": [
+      "signature",
+      "proof",
+      "signature",
+      "signature",
+      "address"
+    ]
+  },
+  {
+    "document": "learner's license.pdf",
+    "page": 6,
+    "text_source": "pdf-text",
+    "lines": 16,
+    "candidate_count": 1,
+    "types": [
+      "proof"
+    ]
+  },
+  {
+    "document": "PASSPORT_FORM.pdf",
+    "page": 1,
+    "text_source": "desktop-ocr",
+    "lines": 35,
+    "candidate_count": 10,
+    "types": [
+      "signature",
+      "signature",
+      "signature",
+      "name",
+      "name",
+      "gender",
+      "dob",
+      "birth_place",
+      "relative_name",
+      "relative_name"
+    ]
+  },
+  {
+    "document": "PASSPORT_FORM.pdf",
+    "page": 2,
+    "text_source": "desktop-ocr",
+    "lines": 26,
+    "candidate_count": 7,
+    "types": [
+      "marital_status",
+      "address",
+      "mobile",
+      "address",
+      "address",
+      "previous_document",
+      "education"
+    ]
+  },
+  {
+    "document": "PASSPORT_FORM.pdf",
+    "page": 3,
+    "text_source": "desktop-ocr",
+    "lines": 29,
+    "candidate_count": 3,
+    "types": [
+      "nationality",
+      "address",
+      "email"
+    ]
+  },
+  {
+    "document": "PASSPORT_FORM.pdf",
+    "page": 4,
+    "text_source": "desktop-ocr",
+    "lines": 21,
+    "candidate_count": 8,
+    "types": [
+      "signature",
+      "nationality",
+      "signature",
+      "signature",
+      "dob",
+      "education",
+      "signature",
+      "signature"
+    ]
+  },
+  {
+    "document": "PASSPORT_FORM.pdf",
+    "page": 5,
+    "text_source": "desktop-ocr",
+    "lines": 32,
+    "candidate_count": 10,
+    "types": [
+      "gender",
+      "birth_place",
+      "occupation",
+      "address",
+      "address",
+      "address",
+      "address",
+      "nationality",
+      "previous_document",
+      "signature"
+    ]
+  }
+]

@@ -43,6 +43,7 @@ secrets.properties
 keystore.properties
 
 # Device captures and runtime logs, which may contain personal data
+sample_docs/
 *.log
 *logcat*.txt
 *phone-run*.json
