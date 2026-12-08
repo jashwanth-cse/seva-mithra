@@ -1,0 +1,43 @@
+{
+  "model": "minmini-1b-IQ4_XS.gguf",
+  "style": "minimal",
+  "desktop_only": true,
+  "cases": [
+    {
+      "document": "PASSPORT_FORM.pdf",
+      "page": 1,
+      "label": "6. Father/Legal Guardian's Full Name (including surname, if any): Initials not allowed)",
+      "language": "ta",
+      "text_source": "desktop-ocr",
+      "output": "விடை: \nஅரசு [end of text]",
+      "exit_code": 0,
+      "generation_s": 2.22,
+      "peak_working_set_mib": 1117.6,
+      "tamil_letters": 8
+    },
+    {
+      "document": "learner's license.pdf",
+      "page": 2,
+      "label": "Aadhaar Card Number",
+      "language": "en",
+      "text_source": "pdf-text",
+      "output": "The information that belongs to this field is the Aadhaar card number. The field should be written as \"Aadhaar Card Number\". [end of text]",
+      "exit_code": 0,
+      "generation_s": 2.71,
+      "peak_working_set_mib": 1115.1,
+      "tamil_letters": 0
+    },
+    {
+      "document": "Form-93 New PAN.pdf",
+      "page": 1,
+      "label": "B. Name (as per Aadhaar)",
+      "language": "ta",
+      "text_source": "pdf-text",
+      "output": "விடை: இந்த இடத்தில் யாருடைய எந்தத் தகவலை எழுத வேண்டும் என்று இரண்டு வாக்கியங்களில் சொல்லுங்கள். ஊகித்து விதிகள் சொல்ல வேண்டாம். Field: B. Name (as per Aadhaar) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+      "exit_code": 0,
+      "generation_s": 6.17,
+      "peak_working_set_mib": 1116.7,
+      "tamil_letters": 109
+    }
+  ]
+}

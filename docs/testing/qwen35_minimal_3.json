@@ -1,0 +1,49 @@
+{
+  "model": "Qwen3.5-0.8B_mixed48_h1024.litertlm",
+  "model_bytes": 486539264,
+  "prompt_style": "minimal",
+  "init_s": 0.75,
+  "desktop_only": true,
+  "network": "Python sockets blocked",
+  "cases": [
+    {
+      "document": "PASSPORT_FORM.pdf",
+      "page": 1,
+      "language": "ta",
+      "label": "6. Father/Legal Guardian's Full Name (including surname, if any): Initials not allowed)",
+      "context": "In words. | 5. Place of Birth: Village / Town, District, State, Country (with Documentary Proof) | 6. Father/Legal Guardian's Full Name (including surname, if any): Initials not allowed) | 7. Mother’s Full Name (including surname, if any): (Initials not allowed) | 8. If married, Full Name of wife/husband (including surname, if any). (Initials not allowed). | @",
+      "source": "desktop-ocr",
+      "found": true,
+      "output": "இந்தப் படிவத்தில் **6. Father/Legal Guardian's Full Name (including surname, if any)** என்பது பின்வரும் எளிய வாக்கியங்களில் ஒன்று ஆகும்:\n\n**Father's Full Name (including Surname, if any):**\n\n**காட்டான், பிள்ளையன்**",
+      "generation_s": 5.66,
+      "peak_working_set_mib": 732.5,
+      "tamil_letters": 76
+    },
+    {
+      "document": "learner's license.pdf",
+      "page": 2,
+      "language": "en",
+      "label": "Aadhaar Card Number",
+      "context": "already available with the | applicant | Aadhaar Card Number | Details of Aadhaar | application number if applied | Aadhaar Card application number",
+      "source": "pdf-text",
+      "found": true,
+      "output": "In two simple sentences, say what the applicant should write in this field.\n\n**Answer:**\nThe applicant should write their **Aadhaar Card Number** in the field.",
+      "generation_s": 3.75,
+      "peak_working_set_mib": 732.6,
+      "tamil_letters": 0
+    },
+    {
+      "document": "Form-93 New PAN.pdf",
+      "page": 1,
+      "language": "ta",
+      "label": "B. Name (as per Aadhaar)",
+      "context": "Middle Name | Last Name | B. Name (as per Aadhaar) | 2. | Gender (select one) | Tick",
+      "source": "pdf-text",
+      "found": true,
+      "output": "இதோ தமிழில் இரண்டு உருவாக்கிகளைப் படித்தால்:\n\n1.  **படிவ இடத்தில் என்ன எழுத வேண்டும்?**\n    *   **படிவ இடம் (Place):** \"படிவ இடம்\" (தொடர்ப்புறையில் \"படிவ\" எனில் \"படிவ இடம்\" என்று சொல்லுவது மிகவும் பொதுவானது).\n    *   **எழுத வேண்டியது (Action):** \"எழுத\" (தொடர்ப்ப",
+      "generation_s": 8.95,
+      "peak_working_set_mib": 732.7,
+      "tamil_letters": 170
+    }
+  ]
+}

@@ -25,6 +25,12 @@ CASES = [
     ("test forms/Voter ID Correction.pdf", 2, "Relation Name", "en"),
     ("test forms/Indira Gandhi National Old Age Pension.pdf", 1, "പമസാബബൈല്‍ നമ്പര്‍", "ta"),
     ("test forms/Agricultural Labour Pension form.pdf", 1, "പമസാബബൈല്‍ നമ്പര്‍", "en"),
+    ("sample_docs/PASSPORT_FORM.pdf", 1, "Mother’s Full Name", "en"),
+    ("sample_docs/PASSPORT_FORM.pdf", 1, "Place of Birth", "ta"),
+    ("sample_docs/learner's license.pdf", 1, "Class of Vehicles (COV)", "ta"),
+    ("sample_docs/learner's license.pdf", 3, "Particulars of existing Licence", "en"),
+    ("test forms/Form_6_Voter ID.pdf", 2, "Document for proof  of residence", "en"),
+    ("test forms/Voter ID Correction.pdf", 2, "Please correct my following details", "ta"),
 ]
 
 def deny_network():
@@ -82,7 +88,7 @@ def main():
     parser.add_argument("--model", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--limit", type=int, default=len(CASES))
-    parser.add_argument("--prompt-style", choices=("context", "minimal"), default="context")
+    parser.add_argument("--prompt-style", choices=("context", "minimal", "focused"), default="context")
     args = parser.parse_args()
     deny_network()
     from litert_lm import Engine, interfaces
@@ -101,7 +107,17 @@ def main():
         if not row["found"]:
             continue
         language = "spoken Tamil" if row["language"] == "ta" else "simple spoken English"
-        if args.prompt_style == "minimal":
+        if args.prompt_style == "focused":
+            language_rule = ("தமிழ் எழுத்துகளில் மட்டும் இரண்டு எளிய வாக்கியங்கள் எழுதுங்கள். "
+                             if row["language"] == "ta" else "Write exactly two simple English sentences. ")
+            prompt = (language_rule + "You are helping the applicant fill only the FIELD named below. "
+                      "Nearby text can contain other fields; do not tell the user to fill any other field. "
+                      "Explain whose information belongs here and what to copy or choose. "
+                      "Use a printed condition only when it applies to this exact field. "
+                      "Do not invent required documents, eligibility, or form rules. "
+                      "If the field meaning is unclear, say so.\n"
+                      f"FIELD: {row['label']}\nPRINTED CONTEXT: {row['context']}")
+        elif args.prompt_style == "minimal":
             instruction = ("இந்தப் படிவ இடத்தில் என்ன எழுத வேண்டும் என்று தமிழில் இரண்டு எளிய வாக்கியங்களில் சொல்லுங்கள். "
                            "தெரியாத விதிகளை உருவாக்க வேண்டாம். " if row["language"] == "ta" else
                            "In two simple sentences, say what the applicant should write in this field. "
@@ -121,6 +137,7 @@ def main():
             row["output"] = str(conversation.send_message(prompt)).strip()
             row["generation_s"] = round(time.perf_counter() - began, 2)
             row["peak_working_set_mib"] = peak_mib()
+            row["tamil_letters"] = sum(0x0B80 <= ord(char) <= 0x0BFF for char in row["output"])
         except Exception as error:
             row["error"] = type(error).__name__ + ": " + str(error)[:200]
         finally:

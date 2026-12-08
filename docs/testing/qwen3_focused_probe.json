@@ -1,0 +1,49 @@
+{
+  "model": "qwen3-0.6b-int4.litertlm",
+  "model_bytes": 343490560,
+  "prompt_style": "focused",
+  "init_s": 1.37,
+  "desktop_only": true,
+  "network": "Python sockets blocked",
+  "cases": [
+    {
+      "document": "PASSPORT_FORM.pdf",
+      "page": 1,
+      "language": "ta",
+      "label": "6. Father/Legal Guardian's Full Name (including surname, if any): Initials not allowed)",
+      "context": "In words. | 5. Place of Birth: Village / Town, District, State, Country (with Documentary Proof) | 6. Father/Legal Guardian's Full Name (including surname, if any): Initials not allowed) | 7. Mother’s Full Name (including surname, if any): (Initials not allowed) | 8. If married, Full Name of wife/husband (including surname, if any). (Initials not allowed). | @",
+      "source": "desktop-ocr",
+      "found": true,
+      "output": "If the field is 6. Father/Legal Guardian's Full Name (including surname, if any): Initials not allowed), then the information includes:\n\n- **Full Name** of the father or legal guardian, including surname, if available.  \n- **Initials** are not allowed for this field.  \n- **No other fields** (e.g., 5. Place of Birth, 7. Mother’s Full Name, 8. If married, Full Name of wife/husband) should be filled in other fields.  \n\nUse the **PRINTED CONTEXT** provided:  \n**\"In words. | 5.",
+      "generation_s": 20.09,
+      "peak_working_set_mib": 719.6,
+      "tamil_letters": 0
+    },
+    {
+      "document": "learner's license.pdf",
+      "page": 2,
+      "language": "en",
+      "label": "Aadhaar Card Number",
+      "context": "already available with the | applicant | Aadhaar Card Number | Details of Aadhaar | application number if applied | Aadhaar Card application number",
+      "source": "pdf-text",
+      "found": true,
+      "output": "If the field is \"Aadhaar Card Number\", then:  \n**The | applicant | Aadhaar Card Number** should be used, and the **details of Aadhaar** can be found in the printed context.",
+      "generation_s": 8.78,
+      "peak_working_set_mib": 719.7,
+      "tamil_letters": 0
+    },
+    {
+      "document": "Form-93 New PAN.pdf",
+      "page": 1,
+      "language": "ta",
+      "label": "B. Name (as per Aadhaar)",
+      "context": "Middle Name | Last Name | B. Name (as per Aadhaar) | 2. | Gender (select one) | Tick",
+      "source": "pdf-text",
+      "found": true,
+      "output": "If you are filling in the \"B. Name (as per Aadhaar)\" field, then the information that needs to be filled is:  \n- **Middle Name**  \n- **Last Name**  \n- **B. Name (as per Aadhaar)**  \n\nIf you are filling in the \"Gender\" field, then:  \n- **Gender** (select one)  \n\nPlease make sure to only fill in the field as specified. If you are unsure, say so.",
+      "generation_s": 13.25,
+      "peak_working_set_mib": 719.8,
+      "tamil_letters": 0
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "model": "Qwen3.5-0.8B_mixed48_h1024.litertlm",
+  "model_bytes": 486539264,
+  "prompt_style": "focused",
+  "init_s": 0.86,
+  "desktop_only": true,
+  "network": "Python sockets blocked",
+  "cases": [
+    {
+      "document": "PASSPORT_FORM.pdf",
+      "page": 1,
+      "language": "ta",
+      "label": "6. Father/Legal Guardian's Full Name (including surname, if any): Initials not allowed)",
+      "context": "In words. | 5. Place of Birth: Village / Town, District, State, Country (with Documentary Proof) | 6. Father/Legal Guardian's Full Name (including surname, if any): Initials not allowed) | 7. Mother’s Full Name (including surname, if any): (Initials not allowed) | 8. If married, Full Name of wife/husband (including surname, if any). (Initials not allowed). | @",
+      "source": "desktop-ocr",
+      "found": true,
+      "output": "Here are two simple Tamil sentences that fit **Field: 6. Father/Legal Guardian's Full Name (including surname, if any): Initials not allowed**.\n\n### Option 1: A typical scenario for a father\n**தமிழ் எழுத்துகளில் இரண்டு எளிய வாக்கியங்கள்:**\n\n1. ஒரு மக்கள் காலத்தில் உணர்ந்துள்ளான் என்னும் தந்திரம்.\n2. ஒரு மக்கள் காலத்தில் உணர்ந்துள்ளான் என்னும் தந்திரம்.\n\n*(Note: These sentences are very generic and do not include a",
+      "generation_s": 9.73,
+      "peak_working_set_mib": 723.0,
+      "tamil_letters": 133
+    }
+  ]
+}
