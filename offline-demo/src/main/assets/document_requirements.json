@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-12-08",
+  "forms": [
+    {
+      "ids": ["eci-form-6-en-supplied"],
+      "source": "https://voters.eci.gov.in/formspdf/Form_6_English.pdf",
+      "requirements": [
+        {"id":"photo","kind":"required","options":["recent_photo"],"reason":"Recent unsigned colour passport-size photograph"},
+        {"id":"age_proof","kind":"any_one","options":["birth_certificate","aadhaar_card","pan_card","driving_licence","class_10_or_12_certificate","indian_passport"],"reason":"Proof of date of birth; the form also describes an other-document route"},
+        {"id":"residence_proof","kind":"any_one","options":["utility_bill_1y","aadhaar_card","current_bank_or_post_passbook","indian_passport","land_record","registered_rent_lease","registered_sale_deed"],"reason":"Proof of present ordinary residence; the form also describes an other-document or field-verification route"}
+      ]
+    },
+    {
+      "ids": ["eci-form-8-en-supplied"],
+      "source": "https://voters.eci.gov.in/formspdf/Form_8_English.pdf",
+      "requirements": [
+        {"id":"existing_epic_number","kind":"information","options":["epic_number"],"reason":"The form asks for the applicant's existing EPIC number"},
+        {"id":"shift_address_proof","when":"shift","kind":"any_one","options":["utility_bill_1y","aadhaar_card","current_bank_or_post_passbook","indian_passport","land_record","registered_rent_lease","registered_sale_deed"],"reason":"Proof of the new ordinary residence"},
+        {"id":"correction_evidence","when":"correct","kind":"conditional","options":["document_supporting_correction"],"reason":"Documentary proof for the particular entry being corrected"},
+        {"id":"old_or_lost_epic","when":"replace","kind":"conditional","options":["old_epic_or_police_report"],"reason":"Return the old EPIC or provide a police report for a lost EPIC, as applicable"},
+        {"id":"disability_certificate","when":"disability","kind":"conditional","options":["disability_certificate_if_held"],"reason":"The form asks whether a certificate is attached; do not assert that every applicant has one"}
+      ]
+    }
+  ]
+}

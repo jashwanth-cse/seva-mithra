@@ -1,6 +1,8 @@
 # SevaMithra — current project context
 
-Updated **3 December 2026**. This is the current handoff for product, design, engineering, and pitch work. The [earlier plan](archive/PROJECT_CONTEXT_2026-11-27.md) is archived because its cloud dummy-document catalog and Verba speech decision have been superseded. In this file, **Decided** means agreed product behavior, **Built and tested** means observed in the Android prototype, and **Tentative / needs validation** means planned but unproven.
+Updated **8 December 2026**. This is the current handoff for product, design, engineering, and pitch work. The [earlier plan](archive/PROJECT_CONTEXT_2026-11-27.md) is archived because its cloud dummy-document catalog and Verba speech decision have been superseded. In this file, **Decided** means agreed product behavior, **Built and tested** means observed in the Android prototype, and **Tentative / needs validation** means planned but unproven.
+
+**New feature status, 8 December 2026:** A local, official-source-backed checklist is integrated for ECI Form 6 and purpose-specific Form 8. It has six-language draft labels, alternatives, and a route into existing manual field guidance. The assisted-filling action explicitly says it is unavailable while document capture, verified extraction, answer-coordinate mapping, and PDF output remain unvalidated. The workspace contains **seven** sample PDFs, although the new feature brief says six. Five exact PDFs have label highlights; none of the seven has fillable AcroForm fields. No current build should claim automatic form filling or private supporting-document processing. See [implementation plan](DOCUMENT_ASSISTED_MVP_PLAN.md) and [official-source audit](DOCUMENT_REQUIREMENTS_AUDIT.md).
 
 ## 1. One-line summary and elevator pitch
 

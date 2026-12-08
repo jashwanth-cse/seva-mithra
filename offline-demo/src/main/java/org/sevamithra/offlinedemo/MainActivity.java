@@ -64,6 +64,10 @@ public class MainActivity extends Activity {
   JSONObject fixedGuidanceByLanguage,tourStrings;
   JSONObject uiStrings, fieldNames;
   JSONObject officialText;
+  DocumentRequirements documentRequirements;
+  JSONObject documentUi;
+  JSONObject localizedDocumentNames;
+  boolean checklistShown=false;
   String language="en";
   static final boolean ALLOW_DEMO_CAPTURE=true;
   boolean languageReturnToGuide=false;
@@ -81,7 +85,7 @@ public class MainActivity extends Activity {
     getWindow().setStatusBarColor(FOREST);getWindow().setNavigationBarColor(INK);
     root=new LinearLayout(this); root.setOrientation(1);root.setBackgroundColor(CREAM);setContentView(root);
     if(android.os.Build.VERSION.SDK_INT<31)showBrandedSplash();
-    try{guide=new JSONObject(new String(getAssets().open("guide.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");guidanceByLanguage=new JSONObject(new String(getAssets().open("active_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");fixedGuidanceByLanguage=new JSONObject(new String(getAssets().open("fixed_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");tourStrings=new JSONObject(new String(getAssets().open("tour_strings.json").readAllBytes(),StandardCharsets.UTF_8));uiStrings=new JSONObject(new String(getAssets().open("ui_strings.json").readAllBytes(),StandardCharsets.UTF_8));fieldNames=new JSONObject(new String(getAssets().open("field_names.json").readAllBytes(),StandardCharsets.UTF_8));officialText=new JSONObject(new String(getAssets().open("official_field_text.json").readAllBytes(),StandardCharsets.UTF_8));catalog=new FormCatalog(getAssets());fixedReferences=new FixedFormReference(getAssets());}catch(Exception e){android.util.Log.e("SevaMithra","Cannot load guide",e);}
+    try{guide=new JSONObject(new String(getAssets().open("guide.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");guidanceByLanguage=new JSONObject(new String(getAssets().open("active_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");fixedGuidanceByLanguage=new JSONObject(new String(getAssets().open("fixed_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");tourStrings=new JSONObject(new String(getAssets().open("tour_strings.json").readAllBytes(),StandardCharsets.UTF_8));uiStrings=new JSONObject(new String(getAssets().open("ui_strings.json").readAllBytes(),StandardCharsets.UTF_8));fieldNames=new JSONObject(new String(getAssets().open("field_names.json").readAllBytes(),StandardCharsets.UTF_8));officialText=new JSONObject(new String(getAssets().open("official_field_text.json").readAllBytes(),StandardCharsets.UTF_8));catalog=new FormCatalog(getAssets());fixedReferences=new FixedFormReference(getAssets());documentRequirements=new DocumentRequirements(getAssets());documentUi=new JSONObject(new String(getAssets().open("document_ui.json").readAllBytes(),StandardCharsets.UTF_8));localizedDocumentNames=new JSONObject(new String(getAssets().open("document_names_localized.json").readAllBytes(),StandardCharsets.UTF_8));}catch(Exception e){android.util.Log.e("SevaMithra","Cannot load guide",e);}
     try{voiceEngine=new IndicVoiceEngine(this);}catch(Exception e){android.util.Log.e("SevaMithra","Cannot initialize offline voice",e);}
     language=getPreferences(MODE_PRIVATE).getString("language","");
     Runnable open=()->{root.setGravity(Gravity.TOP);if(language.isEmpty())showLanguageScreen();else selectLanguage(language);};
@@ -165,7 +169,7 @@ public class MainActivity extends Activity {
   void showHomeScreen(){
     homeVisible=true;
     if(voiceEngine!=null)voiceEngine.stop();
-    closePdf();if(bitmap!=null&&!bitmap.isRecycled())bitmap.recycle();bitmap=null;matches.clear();pageCache.clear();activeForm=null;fixedForm=null;fixedPurpose=0;pageNumber=0;pageCount=1;
+    closePdf();if(bitmap!=null&&!bitmap.isRecycled())bitmap.recycle();bitmap=null;matches.clear();pageCache.clear();activeForm=null;fixedForm=null;fixedPurpose=0;pageNumber=0;pageCount=1;checklistShown=false;
     root.removeAllViews();root.setPadding(0,0,0,0);addHeader(false);
     LinearLayout body=new LinearLayout(this);body.setOrientation(1);body.setGravity(Gravity.CENTER);body.setPadding(dp(22),dp(16),dp(22),dp(22));root.addView(body,new LinearLayout.LayoutParams(-1,0,1));
     ImageView icon=new ImageView(this);icon.setImageResource(R.drawable.app_logo);icon.setPadding(dp(12),dp(12),dp(12),dp(12));icon.setBackground(shape(SOFT,0));icon.setContentDescription(null);body.addView(icon,new LinearLayout.LayoutParams(dp(150),dp(150)));
@@ -197,6 +201,46 @@ public class MainActivity extends Activity {
     Button review=button(tr("review_again"),false);LinearLayout.LayoutParams reviewParams=new LinearLayout.LayoutParams(-1,dp(64));reviewParams.topMargin=dp(12);content.addView(review,reviewParams);review.setOnClickListener(v->{if(bitmap==null){showHomeScreen();return;}showAppScreen();if(pageCount>1)openPage(0);else{cursor=0;showMatch();}});
   }
   String tr(String key){try{return uiStrings.getJSONObject(language).getString(key);}catch(Exception e){return key;}}
+  String docTr(String key){try{return documentUi.getJSONObject(language).getString(key);}catch(Exception e){return key;}}
+  String localizedDocName(String category,String id){try{return localizedDocumentNames.getJSONObject(category).getJSONObject(id).getString(language);}catch(Exception e){return id.replace('_',' ');}}
+  String documentPurpose(){if(fixedPurpose==1)return "shift";if(fixedPurpose==2)return "correct";if(fixedPurpose==3)return "replace";if(fixedPurpose==4)return "disability";return "";}
+  void maybeShowChecklist(){
+    if(checklistShown||documentRequirements==null||documentUi==null)return;
+    String id=fixedForm!=null?fixedForm.id:(activeForm!=null?activeForm.id:null);
+    if(id==null)return;
+    if((id.equals("eci-form-8-en-supplied")||id.equals("eci-form-8-en"))&&fixedPurpose==0)return;
+    checklistShown=true;showDocumentChecklist(id);
+  }
+  void showDocumentChecklist(String formId){
+    homeVisible=false;root.removeAllViews();root.setPadding(0,0,0,0);addHeader(true);
+    ScrollView scroll=new ScrollView(this);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+    LinearLayout body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(18),dp(20),dp(18),dp(24));scroll.addView(body);
+    TextView title=label(docTr("title"),27,FOREST,true);body.addView(title);
+    TextView hint=label(docTr("hint"),18,INK,false);hint.setPadding(0,dp(12),0,dp(16));body.addView(hint);
+    List<DocumentRequirements.Requirement> list=documentRequirements.forForm(formId,documentPurpose());
+    if(list.isEmpty()){
+      TextView unverified=label(docTr("unverified"),18,INK,false);unverified.setPadding(dp(16),dp(16),dp(16),dp(16));unverified.setBackground(shape(SOFT,0));body.addView(unverified);
+    }else for(DocumentRequirements.Requirement item:list){
+      LinearLayout card=new LinearLayout(this);card.setOrientation(1);card.setPadding(dp(18),dp(14),dp(18),dp(14));card.setBackground(shape(Color.WHITE,0xFFDCE7DE));LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.bottomMargin=dp(12);body.addView(card,p);
+      String heading=localizedDocName("requirements",item.id);
+      TextView name=label(heading,19,FOREST,true);card.addView(name);
+      String state=item.kind.equals("any_one")?docTr("one"):item.kind.equals("conditional")?docTr("conditional"):item.kind.equals("information")?docTr("information"):docTr("required");
+      TextView stateText=label(state,15,FOREST,false);card.addView(stateText);
+      for(String option:item.options){TextView row=label("•  "+localizedDocName("documents",option),17,INK,false);row.setPadding(0,dp(6),0,0);card.addView(row);}
+      if(item.id.equals("age_proof")||item.id.equals("residence_proof")){
+        TextView other=label(docTr("other_route"),15,INK,false);other.setPadding(0,dp(8),0,0);card.addView(other);
+      }
+      Button listen=button("▶  "+tr("listen_short"),false);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(52));lp.topMargin=dp(10);card.addView(listen,lp);
+      listen.setOnClickListener(v->{
+        if(voiceEngine==null||!voiceEngine.isInstalled(language))return;
+        StringBuilder speech=new StringBuilder(heading).append(". ").append(state).append(". ");
+        for(String option:item.options)speech.append(localizedDocName("documents",option)).append(". ");
+        voiceEngine.speakDynamic(language,speech.toString(),(success,error)->{});
+      });
+    }
+    Button manual=button(docTr("manual"),true);LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(-1,dp(66));mp.topMargin=dp(8);body.addView(manual,mp);manual.setOnClickListener(v->showAppScreen());
+    Button assist=button(docTr("assist"),false);LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(-1,dp(66));ap.topMargin=dp(12);body.addView(assist,ap);assist.setOnClickListener(v->new android.app.AlertDialog.Builder(this).setMessage(docTr("assist_unavailable")).setPositiveButton(docTr("continue"),(d,w)->showAppScreen()).setNegativeButton(tr("close"),null).show());
+  }
   String name(String id){if(fixedForm!=null&&fixedForm.byId.containsKey(id))return fixedForm.byId.get(id).title(language);try{return fieldNames.getJSONObject(id).getString(language);}catch(Exception ignored){}try{String type=officialText.getJSONObject("fields").getJSONObject(id).getString("type");return officialText.getJSONObject("types").getJSONObject(type).getString(language);}catch(Exception e){return id.replace('_',' ');}}
   String matchName(Match m){return m.dynamicField==null?name(m.id):DynamicFormGuide.title(m.dynamicField,language);}
   String matchGuidance(Match m){return m.dynamicField==null?guidance(m.id):DynamicFormGuide.guidance(m.dynamicField,language);}
@@ -230,7 +274,7 @@ public class MainActivity extends Activity {
       long importStart=System.nanoTime();
       Uri uri=data.getData();if(uri==null)throw new IOException("No document selected");
       String mime=getContentResolver().getType(uri);if(mime==null)throw new IOException("Unknown document type");
-      activeForm=null;fixedForm=null;fixedPurpose=0;pageNumber=0;sourceName=mime.equals("application/pdf")?"selected-pdf":"selected-image";
+      activeForm=null;fixedForm=null;fixedPurpose=0;checklistShown=false;pageNumber=0;sourceName=mime.equals("application/pdf")?"selected-pdf":"selected-image";
       if(mime.equals("application/pdf")){
         closePdf();pdfDescriptor=getContentResolver().openFileDescriptor(uri,"r");
         if(pdfDescriptor==null)throw new IOException("Unreadable PDF");
@@ -281,15 +325,17 @@ public class MainActivity extends Activity {
     found.sort(Comparator.comparingInt(m->m.box.top));
     matches=found;pageCache.put(pageNumber,found);
     try{Debug.MemoryInfo memory=new Debug.MemoryInfo();Debug.getMemoryInfo(memory);log=new JSONObject();log.put("source",source);log.put("formId",fixedForm.id);log.put("page",pageNumber+1);log.put("pages",pageCount);log.put("referenceFields",found.size());log.put("matchMode","exact-pdf-sha256-reference");log.put("pdfLoadMs",pdfLoadMs);log.put("matchMs",(System.nanoTime()-begin)/1e6);log.put("sampledPssKb",memory.getTotalPss());log.put("status","ok");saveLog();}catch(Exception ignored){}
-    setBusy(false);message("");updateDocumentTitle();if(!found.isEmpty())showMatch();else guidanceText.setText(tr("no_fields"));
+    setBusy(false);message("");updateDocumentTitle();if(!found.isEmpty())showMatch();else guidanceText.setText(tr("no_fields"));maybeShowChecklist();
   }
   boolean fixedFieldApplies(FixedFormReference.Field field){
     return field.branch==0||field.branch==fixedPurpose;
   }
   void chooseVoterPurpose(){
-    String[] choices=language.equals("ta")?new String[]{"முகவரி மாற்றம்", "விவரத் திருத்தம்", "மாற்று வாக்காளர் அட்டை", "மாற்றுத்திறன் குறியீடு"}:new String[]{"Change address", "Correct details", "Replace voter card", "Mark disability"};
+    String[] choices=new String[4];
+    try{JSONArray values=documentUi.getJSONObject(language).getJSONArray("form8_purpose_choices");for(int i=0;i<4;i++)choices[i]=values.getString(i);}
+    catch(Exception e){choices=new String[]{"Change address","Correct details","Replace voter card","Mark disability"};}
     new android.app.AlertDialog.Builder(this)
-      .setTitle(language.equals("ta")?"Form 8: உங்களுக்கு எந்த உதவி தேவை?":"Form 8: What do you need to change?")
+      .setTitle("Form 8: "+docTr("form8_purpose_title"))
       .setSingleChoiceItems(choices,-1,(dialog,which)->{fixedPurpose=which+1;pageCache.clear();dialog.dismiss();process(sourceName);})
       .setCancelable(false).show();
   }
@@ -337,7 +383,7 @@ public class MainActivity extends Activity {
       Debug.MemoryInfo mem=new Debug.MemoryInfo();Debug.getMemoryInfo(mem);
       log=new JSONObject();log.put("source",source);log.put("formId",form.id);log.put("page",pageNumber+1);log.put("pages",pageCount);log.put("language",language);log.put("offlinePermission",true);log.put("ocrMs",ocrMs);log.put("ocrLines",countLines(text));log.put("modelInitMs",modelInitMs);log.put("modelCalls",modelCalls);log.put("matchedCandidates",rows);log.put("sampledPssKb",mem.getTotalPss());log.put("totalMs",(System.nanoTime()-processingStartNs)/1e6);log.put("status","ok");saveLog();
       FormCatalog.Form selected=form;
-      runOnUiThread(()->{activeForm=selected;matches=found;pageCache.put(pageNumber,found);updateDocumentTitle();setBusy(false);message("");if(!found.isEmpty())showMatch();else if(pageNumber+1>=pageCount)showCompletionScreen();else guidanceText.setText(tr("no_fields"));});
+      runOnUiThread(()->{activeForm=selected;matches=found;pageCache.put(pageNumber,found);updateDocumentTitle();setBusy(false);message("");if(!found.isEmpty())showMatch();else if(pageNumber+1>=pageCount)showCompletionScreen();else guidanceText.setText(tr("no_fields"));if(selected.id.equals("eci-form-8-en")&&fixedPurpose==0)chooseVoterPurpose();else maybeShowChecklist();});
     }catch(Throwable e){saveError(e);runOnUiThread(()->{setBusy(false);showNoticeScreen(tr("error"));});}
   }
   void showDynamicPage(String source,Text text,double ocrMs){

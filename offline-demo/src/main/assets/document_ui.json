@@ -1,0 +1,156 @@
+{
+  "en": {
+    "title": "Documents you need",
+    "hint": "Keep these ready. Choose one from each group where shown.",
+    "manual": "Fill it myself",
+    "assist": "Help me fill it",
+    "one": "Any one of these",
+    "required": "Required",
+    "conditional": "If applicable",
+    "information": "Information to have ready",
+    "unverified": "The document checklist for this form is not verified yet. You can still use field guidance.",
+    "assist_unavailable": "Assisted filling is still being checked for accuracy. Use the field guide for now.",
+    "continue": "Continue to field guidance",
+    "other_route": "The official form also describes another-document or verification route if these are unavailable.",
+    "form8_purpose_title": "What do you need to change?",
+    "form8_purpose_choices": [
+      "Change address",
+      "Correct details",
+      "Replace voter card",
+      "Mark disability"
+    ]
+  },
+  "ta": {
+    "title": "தேவையான ஆவணங்கள்",
+    "hint": "இவற்றைத் தயாராக வைத்துக்கொள்ளுங்கள். ஒரு குழுவில் ஏதேனும் ஒன்றைத் தேர்ந்தெடுக்கலாம்.",
+    "manual": "நானே நிரப்புகிறேன்",
+    "assist": "நிரப்ப உதவுங்கள்",
+    "one": "இவற்றில் ஏதேனும் ஒன்று",
+    "required": "தேவை",
+    "conditional": "பொருந்தினால்",
+    "information": "தயாராக வைத்திருக்க வேண்டிய தகவல்",
+    "unverified": "இந்தப் படிவத்திற்கான ஆவணப் பட்டியல் இன்னும் சரிபார்க்கப்படவில்லை. புல வழிகாட்டுதலைப் பயன்படுத்தலாம்.",
+    "assist_unavailable": "உதவியுடன் நிரப்பும் வசதியின் துல்லியம் இன்னும் சரிபார்க்கப்படுகிறது. இப்போது புல வழிகாட்டுதலைப் பயன்படுத்துங்கள்.",
+    "continue": "புல வழிகாட்டுதலுக்குச் செல்லவும்",
+    "other_route": "இவை இல்லாவிட்டால், வேறு ஆவணம் அல்லது சரிபார்ப்பு வழியைப் படிவம் குறிப்பிடுகிறது.",
+    "form8_purpose_title": "எதை மாற்ற வேண்டும்?",
+    "form8_purpose_choices": [
+      "முகவரி மாற்றம்",
+      "விவரத் திருத்தம்",
+      "மாற்று வாக்காளர் அட்டை",
+      "மாற்றுத்திறன் குறியீடு"
+    ]
+  },
+  "hi": {
+    "title": "ज़रूरी दस्तावेज़",
+    "hint": "इन्हें तैयार रखें। जहाँ विकल्प हों, उनमें से कोई एक चुनें।",
+    "manual": "मैं खुद भरूँगा",
+    "assist": "भरने में मदद करें",
+    "one": "इनमें से कोई एक",
+    "required": "ज़रूरी",
+    "conditional": "यदि लागू हो",
+    "information": "तैयार रखने की जानकारी",
+    "unverified": "इस फ़ॉर्म के दस्तावेज़ों की सूची अभी जाँची नहीं गई है। आप फ़ील्ड मार्गदर्शन देख सकते हैं।",
+    "assist_unavailable": "सहायता से फ़ॉर्म भरने की सटीकता अभी जाँची जा रही है। फिलहाल फ़ील्ड मार्गदर्शन का उपयोग करें।",
+    "continue": "फ़ील्ड मार्गदर्शन देखें",
+    "other_route": "ये न हों तो फ़ॉर्म में दूसरे दस्तावेज़ या जाँच का रास्ता भी दिया गया है।",
+    "form8_purpose_title": "आप क्या बदलना चाहते हैं?",
+    "form8_purpose_choices": [
+      "पता बदलना",
+      "जानकारी सुधारना",
+      "नया मतदाता कार्ड",
+      "दिव्यांगता दर्ज करना"
+    ]
+  },
+  "ml": {
+    "title": "ആവശ്യമായ രേഖകൾ",
+    "hint": "ഇവ തയ്യാറാക്കി വയ്ക്കുക. ഒരു കൂട്ടത്തിൽ നിന്ന് ഏതെങ്കിലും ഒന്ന് തിരഞ്ഞെടുക്കാം.",
+    "manual": "ഞാൻ തന്നെ പൂരിപ്പിക്കാം",
+    "assist": "പൂരിപ്പിക്കാൻ സഹായിക്കൂ",
+    "one": "ഇവയിൽ ഏതെങ്കിലും ഒന്ന്",
+    "required": "ആവശ്യം",
+    "conditional": "ബാധകമെങ്കിൽ",
+    "information": "തയ്യാറാക്കേണ്ട വിവരം",
+    "unverified": "ഈ ഫോമിനുള്ള രേഖകളുടെ പട്ടിക ഇതുവരെ പരിശോധിച്ചിട്ടില്ല. ഫീൽഡ് മാർഗ്ഗനിർദ്ദേശം ഉപയോഗിക്കാം.",
+    "assist_unavailable": "സഹായത്തോടെ പൂരിപ്പിക്കുന്നതിന്റെ കൃത്യത ഇനിയും പരിശോധിക്കുന്നു. ഇപ്പോൾ ഫീൽഡ് മാർഗ്ഗനിർദ്ദേശം ഉപയോഗിക്കുക.",
+    "continue": "ഫീൽഡ് മാർഗ്ഗനിർദ്ദേശത്തിലേക്ക്",
+    "other_route": "ഇവ ഇല്ലെങ്കിൽ മറ്റൊരു രേഖയോ പരിശോധനാ മാർഗമോ ഫോമിൽ പറയുന്നു.",
+    "form8_purpose_title": "എന്താണ് മാറ്റേണ്ടത്?",
+    "form8_purpose_choices": [
+      "വിലാസം മാറ്റുക",
+      "വിവരങ്ങൾ തിരുത്തുക",
+      "പകരം വോട്ടർ കാർഡ്",
+      "ഭിന്നശേഷി രേഖപ്പെടുത്തുക"
+    ]
+  },
+  "kn": {
+    "title": "ಬೇಕಾದ ದಾಖಲೆಗಳು",
+    "hint": "ಇವುಗಳನ್ನು ಸಿದ್ಧವಾಗಿಡಿ. ಒಂದು ಗುಂಪಿನಲ್ಲಿ ಯಾವುದಾದರೂ ಒಂದನ್ನು ಆಯ್ಕೆ ಮಾಡಿ.",
+    "manual": "ನಾನೇ ತುಂಬುತ್ತೇನೆ",
+    "assist": "ತುಂಬಲು ಸಹಾಯ ಮಾಡಿ",
+    "one": "ಇವುಗಳಲ್ಲಿ ಯಾವುದಾದರೂ ಒಂದು",
+    "required": "ಅಗತ್ಯ",
+    "conditional": "ಅನ್ವಯಿಸಿದರೆ",
+    "information": "ಸಿದ್ಧವಾಗಿಡಬೇಕಾದ ಮಾಹಿತಿ",
+    "unverified": "ಈ ನಮೂನೆಯ ದಾಖಲೆಗಳ ಪಟ್ಟಿ ಇನ್ನೂ ಪರಿಶೀಲನೆಯಾಗಿಲ್ಲ. ಕ್ಷೇತ್ರ ಮಾರ್ಗದರ್ಶನ ಬಳಸಬಹುದು.",
+    "assist_unavailable": "ಸಹಾಯದಿಂದ ತುಂಬುವ ನಿಖರತೆ ಇನ್ನೂ ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ. ಈಗ ಕ್ಷೇತ್ರ ಮಾರ್ಗದರ್ಶನ ಬಳಸಿ.",
+    "continue": "ಕ್ಷೇತ್ರ ಮಾರ್ಗದರ್ಶನಕ್ಕೆ",
+    "other_route": "ಇವು ಇಲ್ಲದಿದ್ದರೆ ಬೇರೆ ದಾಖಲೆ ಅಥವಾ ಪರಿಶೀಲನೆಯ ಮಾರ್ಗವನ್ನು ನಮೂನೆ ಹೇಳುತ್ತದೆ.",
+    "form8_purpose_title": "ಏನು ಬದಲಾಯಿಸಬೇಕು?",
+    "form8_purpose_choices": [
+      "ವಿಳಾಸ ಬದಲಾವಣೆ",
+      "ವಿವರ ತಿದ್ದುಪಡಿ",
+      "ಬದಲಿ ಮತದಾರರ ಚೀಟಿ",
+      "ಅಂಗವೈಕಲ್ಯ ಗುರುತು"
+    ]
+  },
+  "te": {
+    "title": "అవసరమైన పత్రాలు",
+    "hint": "వీటిని సిద్ధంగా ఉంచండి. ఒక సమూహంలో ఏదైనా ఒకటి ఎంచుకోండి.",
+    "manual": "నేనే నింపుతాను",
+    "assist": "నింపడానికి సహాయం చేయండి",
+    "one": "వీటిలో ఏదైనా ఒకటి",
+    "required": "అవసరం",
+    "conditional": "వర్తిస్తే",
+    "information": "సిద్ధంగా ఉంచాల్సిన సమాచారం",
+    "unverified": "ఈ ఫారమ్‌కు అవసరమైన పత్రాల జాబితా ఇంకా ధృవీకరించబడలేదు. ఫీల్డ్ మార్గదర్శకం ఉపయోగించవచ్చు.",
+    "assist_unavailable": "సహాయంతో నింపే ఖచ్చితత్వం ఇంకా పరీక్షలో ఉంది. ప్రస్తుతం ఫీల్డ్ మార్గదర్శకం ఉపయోగించండి.",
+    "continue": "ఫీల్డ్ మార్గదర్శకానికి",
+    "other_route": "ఇవి లేకపోతే మరో పత్రం లేదా పరిశీలన మార్గాన్ని ఫారమ్ సూచిస్తుంది.",
+    "form8_purpose_title": "ఏం మార్చాలి?",
+    "form8_purpose_choices": [
+      "చిరునామా మార్చడం",
+      "వివరాలు సవరించడం",
+      "ప్రత్యామ్నాయ ఓటరు కార్డు",
+      "దివ్యాంగత్వాన్ని నమోదు చేయడం"
+    ]
+  },
+  "requirements": {
+    "photo": "Recent photograph",
+    "age_proof": "Proof of date of birth",
+    "residence_proof": "Proof of present address",
+    "existing_epic_number": "Existing voter ID number",
+    "shift_address_proof": "Proof of new address",
+    "correction_evidence": "Proof of corrected detail",
+    "old_or_lost_epic": "Old voter card or police report",
+    "disability_certificate": "Disability certificate, if held"
+  },
+  "documents": {
+    "recent_photo": "Recent photograph",
+    "birth_certificate": "Birth certificate",
+    "aadhaar_card": "Aadhaar card",
+    "pan_card": "PAN card",
+    "driving_licence": "Driving licence",
+    "class_10_or_12_certificate": "Class 10 or 12 certificate with date of birth",
+    "indian_passport": "Indian passport",
+    "utility_bill_1y": "Water, electricity or gas bill for that address (at least one year)",
+    "current_bank_or_post_passbook": "Current bank or post-office passbook",
+    "land_record": "Land ownership record, including Kisan Bahi",
+    "registered_rent_lease": "Registered rent or lease deed (tenant)",
+    "registered_sale_deed": "Registered sale deed (owner)",
+    "epic_number": "EPIC number on voter card",
+    "document_supporting_correction": "Document supporting the selected correction",
+    "old_epic_or_police_report": "Old EPIC or police report, as applicable",
+    "disability_certificate_if_held": "Certificate, if available"
+  }
+}
