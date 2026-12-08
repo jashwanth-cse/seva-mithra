@@ -2,7 +2,7 @@
 
 ## Decision
 
-No tested general-purpose model is ready to generate authoritative, human-like guidance for arbitrary government forms on the 4 GB target phone. The exact model to **prototype next** is **Qwen3-1.7B-Instruct, Q3_K_M GGUF, llama.cpp Android CPU**, using a 1,024-token context and short outputs. This is a research candidate, not an approved replacement for the reviewed guide. Its approximately 1.073 GB weight file leaves little room inside the assumed 1.5 GB whole-app budget; peak Android memory, speed, Tamil quality, and factuality still require measurement. Do not route accepted-document rules or legal decisions through it.
+No tested general-purpose model is ready to generate authoritative, human-like guidance for arbitrary government forms on the 4 GB target phone. The exact model to **prototype next** is **Qwen/Qwen3-1.7B, Q3_K_M GGUF, llama.cpp Android CPU**, using a 1,024-token context and short outputs. This is a research candidate, not an approved replacement for the reviewed guide. Its approximately 1.073 GB weight file leaves little room inside the assumed 1.5 GB whole-app budget; peak Android memory, speed, Tamil quality, and factuality still require measurement. Do not route accepted-document rules or legal decisions through it.
 
 The production architecture remains: local OCR → field/section detection → retrieve a reviewed, versioned local guide → show and speak reviewed guidance. An optional LLM may rephrase only retrieved facts after validation. For unknown forms, show the identified field text and ask for review where the app has no verified guidance; avoid invented instructions.
 
@@ -44,3 +44,4 @@ If it fails the RAM or language gate, the workable route is a small task-specifi
 - [Minmini-1B IQ4_XS artifact](https://huggingface.co/Docglasses-AI/minmini-1b-gguf)
 - [llama.cpp Android integration](https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md)
 - [Gemma 3n E2B memory description](https://gemma.ai/models/gemma-3n/)
+
