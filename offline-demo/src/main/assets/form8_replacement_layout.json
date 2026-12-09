@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "formId": "eci-form-8-en-supplied",
+  "purpose": "replacement_epic_without_correction",
+  "sha256": "0d13376771469c665a10913e4d27cddd137d1a138078f1be9fd434f6c6be3fc7",
+  "pageSize": [
+    612,
+    841.68
+  ],
+  "cells": {
+    "applicant_name": {
+      "page": 1,
+      "top": 219.41,
+      "bottom": 232.87,
+      "edges": [
+        145.97,
+        165.19,
+        184.15,
+        203.59,
+        215.35,
+        242.02,
+        260.98,
+        280.18,
+        299.4,
+        318.6,
+        338.04,
+        357.26,
+        376.7,
+        396.14,
+        415.34,
+        434.81,
+        454.25,
+        473.69,
+        493.63,
+        513.07,
+        532.51,
+        551.98,
+        572.14
+      ]
+    },
+    "aadhaar_number": {
+      "page": 1,
+      "top": 271.0,
+      "bottom": 284.44,
+      "edges": [
+        205.51,
+        224.74,
+        243.94,
+        263.14,
+        282.34,
+        301.56,
+        320.76,
+        340.2,
+        359.66,
+        378.86,
+        398.3,
+        417.74,
+        436.97
+      ]
+    },
+    "mobile_self": {
+      "page": 1,
+      "top": 318.3,
+      "bottom": 331.75,
+      "edges": [
+        337.08,
+        355.58,
+        374.3,
+        392.78,
+        411.26,
+        429.77,
+        448.49,
+        466.97,
+        485.47,
+        503.95,
+        522.67
+      ]
+    }
+  },
+  "lines": {
+    "assembly_number": {
+      "page": 1,
+      "x": 303,
+      "baseline": 181,
+      "maxWidth": 22,
+      "fontSize": 9
+    },
+    "assembly_name": {
+      "page": 1,
+      "x": 385,
+      "baseline": 181,
+      "maxWidth": 217,
+      "fontSize": 9
+    },
+    "epic_number": {
+      "page": 1,
+      "x": 102,
+      "baseline": 250,
+      "maxWidth": 155,
+      "fontSize": 10
+    },
+    "email_self": {
+      "page": 1,
+      "x": 136,
+      "baseline": 368,
+      "maxWidth": 384,
+      "fontSize": 9
+    },
+    "declaration_date": {
+      "page": 2,
+      "x": 46,
+      "baseline": 638,
+      "maxWidth": 72,
+      "fontSize": 9
+    },
+    "declaration_place": {
+      "page": 2,
+      "x": 47,
+      "baseline": 652,
+      "maxWidth": 155,
+      "fontSize": 9
+    }
+  },
+  "checks": {
+    "aadhaar_provided": {
+      "page": 1,
+      "x": 60,
+      "y": 279
+    },
+    "aadhaar_unavailable": {
+      "page": 1,
+      "x": 60,
+      "y": 297
+    },
+    "replacement_purpose": {
+      "page": 1,
+      "x": 51,
+      "y": 460
+    },
+    "reason_lost": {
+      "page": 2,
+      "x": 33,
+      "y": 408
+    },
+    "reason_destroyed": {
+      "page": 2,
+      "x": 162,
+      "y": 408
+    },
+    "reason_mutilated": {
+      "page": 2,
+      "x": 33,
+      "y": 437
+    }
+  },
+  "manualOnly": [
+    "applicant_signature_or_thumb_impression",
+    "required_attachment_or_old_epic"
+  ]
+}

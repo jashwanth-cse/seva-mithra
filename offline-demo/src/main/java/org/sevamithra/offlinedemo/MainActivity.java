@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.content.res.AssetFileDescriptor;
 import android.graphics.*;
 import android.graphics.pdf.PdfRenderer;
+import android.graphics.pdf.PdfDocument;
 import android.net.Uri;
 import android.view.View;
 import android.view.TextureView;
@@ -35,7 +36,7 @@ import java.security.MessageDigest;
 import java.util.*;
 
 public class MainActivity extends Activity {
-  static final int PICK=10,PICK_SUPPORT=11,CAMERA_PERMISSION=200;
+  static final int PICK=10,PICK_SUPPORT=11,SAVE_FILLED=12,CAMERA_PERMISSION=200;
   LinearLayout root;
   TextView status, fieldTitle;
   ProgressBar progress;
@@ -70,6 +71,11 @@ public class MainActivity extends Activity {
   JSONObject documentUi;
   JSONObject localizedDocumentNames;
   JSONObject intakeUi;
+  JSONObject fillUi;
+  Form8Autofill form8Autofill;
+  Form8Autofill.Answers form8Answers;
+  Bitmap filledPreviewBitmap;
+  int filledPreviewPage=0;
   PrivateDocumentCamera privateCamera;
   boolean cameraInterrupted=false;
   Bitmap documentBitmap;
@@ -114,8 +120,9 @@ public class MainActivity extends Activity {
     getWindow().setStatusBarColor(FOREST);getWindow().setNavigationBarColor(INK);
     root=new LinearLayout(this); root.setOrientation(1);root.setBackgroundColor(CREAM);setContentView(root);
     if(android.os.Build.VERSION.SDK_INT<31)showBrandedSplash();
-    try{guide=new JSONObject(new String(getAssets().open("guide.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");guidanceByLanguage=new JSONObject(new String(getAssets().open("active_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");fixedGuidanceByLanguage=new JSONObject(new String(getAssets().open("fixed_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");tourStrings=new JSONObject(new String(getAssets().open("tour_strings.json").readAllBytes(),StandardCharsets.UTF_8));uiStrings=new JSONObject(new String(getAssets().open("ui_strings.json").readAllBytes(),StandardCharsets.UTF_8));fieldNames=new JSONObject(new String(getAssets().open("field_names.json").readAllBytes(),StandardCharsets.UTF_8));officialText=new JSONObject(new String(getAssets().open("official_field_text.json").readAllBytes(),StandardCharsets.UTF_8));catalog=new FormCatalog(getAssets());fixedReferences=new FixedFormReference(getAssets());documentRequirements=new DocumentRequirements(getAssets());verifiedFieldMapping=new VerifiedFieldMapping(getAssets());documentUi=new JSONObject(new String(getAssets().open("document_ui.json").readAllBytes(),StandardCharsets.UTF_8));localizedDocumentNames=new JSONObject(new String(getAssets().open("document_names_localized.json").readAllBytes(),StandardCharsets.UTF_8));intakeUi=new JSONObject(new String(getAssets().open("document_intake_ui.json").readAllBytes(),StandardCharsets.UTF_8));}catch(Exception e){android.util.Log.e("SevaMithra","Cannot load guide",e);}
+    try{guide=new JSONObject(new String(getAssets().open("guide.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");guidanceByLanguage=new JSONObject(new String(getAssets().open("active_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");fixedGuidanceByLanguage=new JSONObject(new String(getAssets().open("fixed_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");tourStrings=new JSONObject(new String(getAssets().open("tour_strings.json").readAllBytes(),StandardCharsets.UTF_8));uiStrings=new JSONObject(new String(getAssets().open("ui_strings.json").readAllBytes(),StandardCharsets.UTF_8));fieldNames=new JSONObject(new String(getAssets().open("field_names.json").readAllBytes(),StandardCharsets.UTF_8));officialText=new JSONObject(new String(getAssets().open("official_field_text.json").readAllBytes(),StandardCharsets.UTF_8));catalog=new FormCatalog(getAssets());fixedReferences=new FixedFormReference(getAssets());documentRequirements=new DocumentRequirements(getAssets());verifiedFieldMapping=new VerifiedFieldMapping(getAssets());documentUi=new JSONObject(new String(getAssets().open("document_ui.json").readAllBytes(),StandardCharsets.UTF_8));localizedDocumentNames=new JSONObject(new String(getAssets().open("document_names_localized.json").readAllBytes(),StandardCharsets.UTF_8));intakeUi=new JSONObject(new String(getAssets().open("document_intake_ui.json").readAllBytes(),StandardCharsets.UTF_8));form8Autofill=new Form8Autofill(getAssets());}catch(Exception e){android.util.Log.e("SevaMithra","Cannot load guide",e);}
     try{voiceEngine=new IndicVoiceEngine(this);}catch(Exception e){android.util.Log.e("SevaMithra","Cannot initialize offline voice",e);}
+    try{fillUi=new JSONObject(new String(getAssets().open("form8_autofill_ui.json").readAllBytes(),StandardCharsets.UTF_8));}catch(Exception e){android.util.Log.e("SevaMithra","Cannot load fill labels",e);}
     language=getPreferences(MODE_PRIVATE).getString("language","");
     Runnable open=()->{root.setGravity(Gravity.TOP);if(language.isEmpty())showLanguageScreen();else selectLanguage(language);};
     if(android.os.Build.VERSION.SDK_INT<31)root.postDelayed(open,650);else open.run();
@@ -202,7 +209,7 @@ public class MainActivity extends Activity {
     supportScanGeneration++;
     homeVisible=true;
     if(voiceEngine!=null)voiceEngine.stop();
-    closePrivateCamera();cameraInterrupted=false;clearDocumentBitmap();confirmedDocuments.clear();expectedDocumentType="";setSensitiveScreen(false);
+    closePrivateCamera();cameraInterrupted=false;clearDocumentBitmap();clearFilledPreview();form8Answers=null;confirmedDocuments.clear();expectedDocumentType="";setSensitiveScreen(false);
     closePdf();if(bitmap!=null&&!bitmap.isRecycled())bitmap.recycle();bitmap=null;matches.clear();pageCache.clear();activeForm=null;fixedForm=null;fixedPurpose=0;pageNumber=0;pageCount=1;checklistShown=false;
     root.removeAllViews();root.setPadding(0,0,0,0);addHeader(false);
     LinearLayout body=new LinearLayout(this);body.setOrientation(1);body.setGravity(Gravity.CENTER);body.setPadding(dp(22),dp(16),dp(22),dp(22));root.addView(body,new LinearLayout.LayoutParams(-1,0,1));
@@ -231,12 +238,112 @@ public class MainActivity extends Activity {
     ImageView icon=new ImageView(this);icon.setImageResource(R.drawable.ic_check);icon.setPadding(dp(36),dp(36),dp(36),dp(36));icon.setBackground(shape(SOFT,0));icon.setContentDescription(null);content.addView(icon,new LinearLayout.LayoutParams(dp(150),dp(150)));
     TextView title=label(tr("complete_title"),27,INK,true);title.setGravity(Gravity.CENTER);title.setPadding(0,dp(24),0,dp(10));content.addView(title);
     TextView detail=label(tr("complete_hint"),19,INK,false);detail.setGravity(Gravity.CENTER);content.addView(detail);
+    if(form8Autofill!=null&&form8Autofill.eligible(fixedForm,fixedPurpose)&&(language.equals("en")||language.equals("ta"))){
+      Button fill=button(fillTr("fill_draft"),true);LinearLayout.LayoutParams fp=new LinearLayout.LayoutParams(-1,dp(64));fp.topMargin=dp(24);content.addView(fill,fp);fill.setOnClickListener(v->showForm8AutofillInput());
+    }
     Button another=button(tr("add_form"),true);LinearLayout.LayoutParams action=new LinearLayout.LayoutParams(-1,dp(64));action.topMargin=dp(28);content.addView(another,action);another.setOnClickListener(v->pickForm());
     Button review=button(tr("review_again"),false);LinearLayout.LayoutParams reviewParams=new LinearLayout.LayoutParams(-1,dp(64));reviewParams.topMargin=dp(12);content.addView(review,reviewParams);review.setOnClickListener(v->{if(bitmap==null){showHomeScreen();return;}showAppScreen();if(pageCount>1)openPage(0);else{cursor=0;showMatch();}});
+  }
+  void clearFilledPreview(){if(filledPreviewBitmap!=null&&!filledPreviewBitmap.isRecycled())filledPreviewBitmap.recycle();filledPreviewBitmap=null;}
+  String confirmedValue(String document,String key){Map<String,SessionValue> values=confirmedDocuments.get(document);SessionValue value=values==null?null:values.get(key);return value==null?"":value.value;}
+  EditText fillInput(LinearLayout body,String key,String value,int inputType){
+    TextView title=label(fillTr(key),17,FOREST,true);title.setPadding(0,dp(18),0,dp(4));body.addView(title);
+    EditText input=new EditText(this);input.setTextSize(19);input.setSingleLine(true);input.setInputType(inputType);input.setSaveEnabled(false);input.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);input.setText(value);
+    body.addView(input,new LinearLayout.LayoutParams(-1,dp(58)));return input;
+  }
+  void showForm8AutofillInput(){
+    if(form8Autofill==null||!form8Autofill.eligible(fixedForm,fixedPurpose))return;
+    setSensitiveScreen(true);homeVisible=false;root.removeAllViews();root.setPadding(0,0,0,0);addHeader(true);
+    ScrollView scroll=new ScrollView(this);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+    LinearLayout body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(18),dp(12),dp(18),dp(28));scroll.addView(body);
+    body.addView(label(fillTr("title"),25,FOREST,true));TextView intro=label(fillTr("intro"),17,INK,false);intro.setPadding(0,dp(8),0,dp(8));body.addView(intro);
+    if(form8Answers==null){
+      form8Answers=new Form8Autofill.Answers();
+      String voterName=confirmedValue(DocumentTextRules.VOTER,"full_name"),aadhaarName=confirmedValue(DocumentTextRules.AADHAAR,"full_name");
+      if(voterName.isEmpty()||aadhaarName.isEmpty()||voterName.equalsIgnoreCase(aadhaarName))form8Answers.applicantName=voterName.isEmpty()?aadhaarName:voterName;
+      form8Answers.epicNumber=confirmedValue(DocumentTextRules.VOTER,"epic_number");
+      form8Answers.aadhaarNumber=confirmedValue(DocumentTextRules.AADHAAR,"aadhaar_number");
+      form8Answers.date=java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy",Locale.ROOT));
+    }
+    String voterName=confirmedValue(DocumentTextRules.VOTER,"full_name"),aadhaarName=confirmedValue(DocumentTextRules.AADHAAR,"full_name");
+    if(!voterName.isEmpty()&&!aadhaarName.isEmpty()&&!voterName.equalsIgnoreCase(aadhaarName)){
+      TextView conflict=label(fillTr("conflict"),17,INK,false);conflict.setPadding(dp(12),dp(12),dp(12),dp(12));conflict.setBackground(shape(YELLOW,0));body.addView(conflict);
+    }
+    final int textType=android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS;
+    EditText assemblyNumber=fillInput(body,"assembly_number",form8Answers.assemblyNumber,android.text.InputType.TYPE_CLASS_NUMBER);
+    EditText assemblyName=fillInput(body,"assembly_name",form8Answers.assemblyName,textType);
+    EditText applicantName=fillInput(body,"applicant_name",form8Answers.applicantName,textType);
+    EditText epic=fillInput(body,"epic_number",form8Answers.epicNumber,textType);
+    EditText aadhaar=fillInput(body,"aadhaar_number",form8Answers.aadhaarNumber,android.text.InputType.TYPE_CLASS_NUMBER|android.text.InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+    CheckBox noAadhaar=new CheckBox(this);noAadhaar.setText(fillTr("no_aadhaar"));noAadhaar.setTextColor(INK);noAadhaar.setTextSize(17);noAadhaar.setChecked(form8Answers.noAadhaar);aadhaar.setEnabled(!form8Answers.noAadhaar);body.addView(noAadhaar);
+    noAadhaar.setOnCheckedChangeListener((button,checked)->aadhaar.setEnabled(!checked));
+    EditText mobile=fillInput(body,"mobile_self",form8Answers.mobile,android.text.InputType.TYPE_CLASS_PHONE);
+    EditText email=fillInput(body,"email_self",form8Answers.email,android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+    TextView reasonLabel=label(fillTr("reason"),17,FOREST,true);reasonLabel.setPadding(0,dp(18),0,dp(4));body.addView(reasonLabel);
+    Spinner reason=new Spinner(this);String[] choices={fillTr("reason_lost"),fillTr("reason_destroyed"),fillTr("reason_mutilated")};ArrayAdapter<String> adapter=new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,choices);reason.setAdapter(adapter);reason.setSelection(form8Answers.reason);body.addView(reason,new LinearLayout.LayoutParams(-1,dp(60)));
+    EditText date=fillInput(body,"declaration_date",form8Answers.date,android.text.InputType.TYPE_CLASS_DATETIME|android.text.InputType.TYPE_DATETIME_VARIATION_DATE);
+    EditText place=fillInput(body,"declaration_place",form8Answers.place,textType);
+    Button review=button(fillTr("check_answers"),true);LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(-1,dp(68));rp.topMargin=dp(24);body.addView(review,rp);
+    review.setOnClickListener(v->{
+      Form8Autofill.Answers a=new Form8Autofill.Answers();a.assemblyNumber=assemblyNumber.getText().toString().trim();a.assemblyName=assemblyName.getText().toString().trim();a.applicantName=applicantName.getText().toString().trim();a.epicNumber=epic.getText().toString().trim().toUpperCase(Locale.ROOT);a.noAadhaar=noAadhaar.isChecked();a.aadhaarNumber=a.noAadhaar?"":aadhaar.getText().toString().trim();a.mobile=mobile.getText().toString().trim();a.email=email.getText().toString().trim();a.reason=reason.getSelectedItemPosition();a.date=date.getText().toString().trim();a.place=place.getText().toString().trim();form8Answers=a;
+      List<String> errors=form8Autofill.validateAnswers(a);
+      if(a.noAadhaar&&confirmedDocuments.containsKey(DocumentTextRules.AADHAAR)&&!errors.contains("aadhaar_number"))errors.add("aadhaar_number");
+      if(!errors.isEmpty()){
+        Map<String,EditText> inputs=new HashMap<>();inputs.put("assembly_number",assemblyNumber);inputs.put("assembly_name",assemblyName);inputs.put("applicant_name",applicantName);inputs.put("epic_number",epic);inputs.put("aadhaar_number",aadhaar);inputs.put("mobile_self",mobile);inputs.put("email_self",email);inputs.put("declaration_date",date);inputs.put("declaration_place",place);
+        EditText first=inputs.get(errors.get(0));if(first!=null){first.setError(fillTr("missing"));first.requestFocus();}else new android.app.AlertDialog.Builder(this).setMessage(fillTr("missing")).setPositiveButton(tr("close"),null).show();return;
+      }
+      showForm8FilledPreview(0);
+    });
+  }
+  void showForm8FilledPreview(int page){
+    if(form8Answers==null||form8Autofill==null||!form8Autofill.eligible(fixedForm,fixedPurpose)||pdfRenderer==null)return;
+    Bitmap original=null;
+    try{original=renderPdfPage(page);Bitmap ready=form8Autofill.preview(original,page+1,form8Answers);clearFilledPreview();filledPreviewBitmap=ready;filledPreviewPage=page;}
+    catch(Exception error){new android.app.AlertDialog.Builder(this).setMessage(fillTr("missing")).setPositiveButton(tr("close"),null).show();return;}
+    finally{if(original!=null&&!original.isRecycled())original.recycle();}
+    setSensitiveScreen(true);root.removeAllViews();root.setPadding(0,0,0,0);addHeader(true);
+    TextView title=label(fillTr("draft_title"),24,FOREST,true);title.setPadding(dp(18),dp(8),dp(18),dp(4));root.addView(title);
+    android.widget.FrameLayout frame=new android.widget.FrameLayout(this);LinearLayout.LayoutParams fp=new LinearLayout.LayoutParams(-1,0,1);fp.setMargins(dp(10),0,dp(10),dp(8));root.addView(frame,fp);
+    FilledPreviewView view=new FilledPreviewView();view.setBackground(shape(Color.WHITE,0xFFDCE7DE));frame.addView(view,new android.widget.FrameLayout.LayoutParams(-1,-1));
+    Button prior=button("‹",false);prior.setContentDescription(tr("previous_page"));android.widget.FrameLayout.LayoutParams left=new android.widget.FrameLayout.LayoutParams(dp(48),dp(58),Gravity.START|Gravity.CENTER_VERTICAL);frame.addView(prior,left);prior.setEnabled(page>0);prior.setOnClickListener(v->showForm8FilledPreview(page-1));
+    Button later=button("›",false);later.setContentDescription(tr("next_page"));android.widget.FrameLayout.LayoutParams right=new android.widget.FrameLayout.LayoutParams(dp(48),dp(58),Gravity.END|Gravity.CENTER_VERTICAL);frame.addView(later,right);later.setEnabled(page<1);later.setOnClickListener(v->showForm8FilledPreview(page+1));
+    TextView count=label(fillTr("page")+" "+(page+1)+" / 2",16,FOREST,true);count.setGravity(Gravity.CENTER);root.addView(count);
+    TextView note=label(fillTr("draft_note"),16,INK,false);note.setPadding(dp(18),dp(4),dp(18),dp(8));root.addView(note);
+    LinearLayout actions=new LinearLayout(this);actions.setPadding(dp(12),0,dp(12),dp(12));root.addView(actions);
+    Button edit=button(fillTr("edit"),false);actions.addView(edit,new LinearLayout.LayoutParams(0,dp(68),1));edit.setOnClickListener(v->showForm8AutofillInput());
+    Button save=button(fillTr("save"),true);LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(0,dp(68),1);sp.leftMargin=dp(8);actions.addView(save,sp);
+    save.setOnClickListener(v->{Intent intent=new Intent(Intent.ACTION_CREATE_DOCUMENT);intent.addCategory(Intent.CATEGORY_OPENABLE);intent.setType("application/pdf");intent.putExtra(Intent.EXTRA_TITLE,"SevaMithra-Form8-draft.pdf");startActivityForResult(intent,SAVE_FILLED);});
+  }
+  final class FilledPreviewView extends View {
+    final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
+    final ScaleGestureDetector detector;
+    float zoom=1,panX=0,panY=0,lastX,lastY;
+    FilledPreviewView(){super(MainActivity.this);detector=new ScaleGestureDetector(MainActivity.this,new ScaleGestureDetector.SimpleOnScaleGestureListener(){@Override public boolean onScale(ScaleGestureDetector d){zoom=Math.max(1,Math.min(5,zoom*d.getScaleFactor()));invalidate();return true;}});}
+    @Override public boolean onTouchEvent(MotionEvent e){detector.onTouchEvent(e);if(e.getActionMasked()==MotionEvent.ACTION_DOWN){lastX=e.getX();lastY=e.getY();return true;}if(e.getActionMasked()==MotionEvent.ACTION_MOVE&&e.getPointerCount()==1){panX+=e.getX()-lastX;panY+=e.getY()-lastY;lastX=e.getX();lastY=e.getY();invalidate();return true;}return true;}
+    @Override protected void onDraw(Canvas canvas){super.onDraw(canvas);if(filledPreviewBitmap==null||filledPreviewBitmap.isRecycled())return;float scale=Math.min((float)getWidth()/filledPreviewBitmap.getWidth(),(float)getHeight()/filledPreviewBitmap.getHeight());float dx=(getWidth()-filledPreviewBitmap.getWidth()*scale)/2,dy=(getHeight()-filledPreviewBitmap.getHeight()*scale)/2;canvas.save();canvas.translate(getWidth()/2f+panX,getHeight()/2f+panY);canvas.scale(zoom,zoom);canvas.translate(-getWidth()/2f,-getHeight()/2f);canvas.drawBitmap(filledPreviewBitmap,null,new RectF(dx,dy,dx+filledPreviewBitmap.getWidth()*scale,dy+filledPreviewBitmap.getHeight()*scale),paint);canvas.restore();}
+  }
+  void saveFilledPdf(Uri uri){
+    String authority=uri==null?"":uri.getAuthority();
+    if(!("com.android.externalstorage.documents".equals(authority)||"com.android.providers.downloads.documents".equals(authority))){
+      new android.app.AlertDialog.Builder(this).setMessage(fillTr("local_only")).setPositiveButton(tr("close"),null).show();return;
+    }
+    if(form8Answers==null||form8Autofill==null||!form8Autofill.eligible(fixedForm,fixedPurpose)||pdfRenderer==null){
+      new android.app.AlertDialog.Builder(this).setMessage(fillTr("save_failed")).setPositiveButton(tr("close"),null).show();return;
+    }
+    Bitmap[] originals=new Bitmap[2];
+    try{
+      originals[0]=renderPdfPage(0);originals[1]=renderPdfPage(1);
+      try(OutputStream out=getContentResolver().openOutputStream(uri,"w")){
+        if(out==null)throw new IOException("No output stream");form8Autofill.writePdf(originals,form8Answers,out);
+      }
+      new android.app.AlertDialog.Builder(this).setMessage(fillTr("saved")).setPositiveButton(tr("close"),null).show();
+    }catch(Exception e){new android.app.AlertDialog.Builder(this).setMessage(fillTr("save_failed")).setPositiveButton(tr("close"),null).show();}
+    finally{for(Bitmap item:originals)if(item!=null&&!item.isRecycled())item.recycle();}
   }
   String tr(String key){try{return uiStrings.getJSONObject(language).getString(key);}catch(Exception e){return key;}}
   String docTr(String key){try{return documentUi.getJSONObject(language).getString(key);}catch(Exception e){return key;}}
   String intakeTr(String key){try{return intakeUi.getJSONObject(language).getString(key);}catch(Exception e){return key;}}
+  String fillTr(String key){try{return fillUi.getJSONObject(language).getString(key);}catch(Exception e){return key.replace('_',' ');}}
   void setSensitiveScreen(boolean sensitive){
     if(sensitive||!ALLOW_DEMO_CAPTURE)getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
     else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
@@ -292,7 +399,8 @@ public class MainActivity extends Activity {
     String formId=fixedForm!=null?fixedForm.id:(activeForm!=null?activeForm.id:null);
     Set<String> options=new LinkedHashSet<>();if(documentRequirements!=null)for(DocumentRequirements.Requirement r:documentRequirements.forForm(formId,documentPurpose()))options.addAll(r.options);
     boolean supported=false;
-    for(String type:new String[]{DocumentTextRules.AADHAAR,DocumentTextRules.PAN,DocumentTextRules.DL,DocumentTextRules.VOTER})if(options.contains(type)||(type.equals(DocumentTextRules.VOTER)&&options.contains("epic_number"))){
+    for(String type:new String[]{DocumentTextRules.AADHAAR,DocumentTextRules.PAN,DocumentTextRules.DL,DocumentTextRules.VOTER})if(options.contains(type)||(type.equals(DocumentTextRules.VOTER)&&options.contains("epic_number"))||
+      (type.equals(DocumentTextRules.AADHAAR)&&form8Autofill!=null&&form8Autofill.eligible(fixedForm,fixedPurpose))){
       supported=true;String label=intakeTr(type.equals(DocumentTextRules.AADHAAR)?"add_aadhaar":type.equals(DocumentTextRules.PAN)?"add_pan":type.equals(DocumentTextRules.DL)?"add_dl":"add_voter");
       Button add=button(label,false);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,dp(72));p.bottomMargin=dp(4);body.addView(add,p);add.setOnClickListener(v->showCaptureGuide(type));
       if(confirmedDocuments.containsKey(type)){boolean partial=!confirmedDocuments.get(type).containsKey(DocumentTextRules.numberKey(type));TextView confirmed=label("✓  "+intakeTr(partial?"partial_confirmed":"confirmed"),16,FOREST,false);LinearLayout.LayoutParams state=new LinearLayout.LayoutParams(-1,-2);state.bottomMargin=dp(12);body.addView(confirmed,state);}
@@ -359,7 +467,13 @@ public class MainActivity extends Activity {
       }
       if(index+1<pages.size()){scanSupportPage(recognizer,pages,index+1,lines,boxes,pageOfLine,token);return;}
       recognizer.close();
-      DocumentTextRules.Result result=DocumentTextRules.analyze(expectedDocumentType,lines);
+      ArrayList<DocumentTextRules.LocatedLine> located=new ArrayList<>();
+      for(int lineIndex=0;lineIndex<lines.size();lineIndex++){
+        Rect box=boxes.get(lineIndex);
+        located.add(new DocumentTextRules.LocatedLine(lines.get(lineIndex),box==null?0:box.left,box==null?0:box.top,
+          box==null?0:box.right,box==null?0:box.bottom,pageOfLine.get(lineIndex)));
+      }
+      DocumentTextRules.Result result=DocumentTextRules.analyzeLocated(expectedDocumentType,located);
       if(result.status.equals("wrong_type_or_unreadable")||result.status.equals("unreadable")||result.status.equals("unsupported_type")){
         String warning=result.status.equals("wrong_type_or_unreadable")?intakeTr("wrong_type"):intakeTr("unreadable");recycleSupportPages(pages);showCaptureGuide(expectedDocumentType);new android.app.AlertDialog.Builder(this).setMessage(warning).setPositiveButton(tr("close"),null).show();
       }else{
@@ -490,6 +604,7 @@ public class MainActivity extends Activity {
     if(!matches.isEmpty()){for(Match m:matches)m.guidance=matchGuidance(m);setBusy(false);showMatch();if(matches.get(0).dynamicField!=null)message(tr("dynamic_notice"));}else{setBusy(false);guidanceText.setText(tr("working"));}
   }
   @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);
+    if(req==SAVE_FILLED){if(result==RESULT_OK&&data!=null)saveFilledPdf(data.getData());return;}
     if(req==PICK_SUPPORT){
       if(result==RESULT_OK&&data!=null&&data.getData()!=null){
         Uri uri=data.getData();String mime=getContentResolver().getType(uri);boolean selectedPdf="application/pdf".equals(mime);int token=++supportScanGeneration;
@@ -511,7 +626,7 @@ public class MainActivity extends Activity {
       long importStart=System.nanoTime();
       Uri uri=data.getData();if(uri==null)throw new IOException("No document selected");
       String mime=getContentResolver().getType(uri);if(mime==null)throw new IOException("Unknown document type");
-      closePrivateCamera();clearDocumentBitmap();confirmedDocuments.clear();setSensitiveScreen(false);activeForm=null;fixedForm=null;fixedPurpose=0;checklistShown=false;pageNumber=0;sourceName=mime.equals("application/pdf")?"selected-pdf":"selected-image";
+      closePrivateCamera();clearDocumentBitmap();clearFilledPreview();form8Answers=null;confirmedDocuments.clear();setSensitiveScreen(false);activeForm=null;fixedForm=null;fixedPurpose=0;checklistShown=false;pageNumber=0;sourceName=mime.equals("application/pdf")?"selected-pdf":"selected-image";
       if(mime.equals("application/pdf")){
         closePdf();pdfDescriptor=getContentResolver().openFileDescriptor(uri,"r");
         if(pdfDescriptor==null)throw new IOException("Unreadable PDF");
@@ -700,7 +815,7 @@ public class MainActivity extends Activity {
   @Override public void onBackPressed(){if(busy)return;if(!homeVisible&&!language.isEmpty())showHomeScreen();else super.onBackPressed();}
   @Override protected void onPause(){if(privateCamera!=null){cameraInterrupted=true;closePrivateCamera();}super.onPause();}
   @Override protected void onResume(){super.onResume();if(cameraInterrupted&&!expectedDocumentType.isEmpty()){cameraInterrupted=false;root.post(()->showCaptureGuide(expectedDocumentType));}}
-  @Override protected void onDestroy(){closePrivateCamera();clearDocumentBitmap();confirmedDocuments.clear();closePdf();if(voiceEngine!=null)voiceEngine.release();super.onDestroy();}
+  @Override protected void onDestroy(){closePrivateCamera();clearDocumentBitmap();clearFilledPreview();confirmedDocuments.clear();closePdf();if(voiceEngine!=null)voiceEngine.release();super.onDestroy();}
   class PageView extends View {
     Paint paint=new Paint(3);ScaleGestureDetector detector;float zoom=1,panX=0,panY=0,lastX,lastY;
     PageView(){super(MainActivity.this);detector=new ScaleGestureDetector(MainActivity.this,new ScaleGestureDetector.SimpleOnScaleGestureListener(){@Override public boolean onScale(ScaleGestureDetector d){zoom=Math.max(1,Math.min(5,zoom*d.getScaleFactor()));invalidate();return true;}});}

@@ -38,6 +38,26 @@ public final class DocumentTextRulesTest {
     check(DocumentTextRules.validDateOfBirth("29/02/2000"));
     check(!DocumentTextRules.validDateOfBirth("31/02/2000"));
     check(!DocumentTextRules.validDateOfBirth("01/01/2099"));
+    DocumentTextRules.Result splitAadhaar=DocumentTextRules.analyzeLocated("aadhaar_card",Arrays.asList(
+      new DocumentTextRules.LocatedLine("UIDAI",10,0,90,18,0),
+      new DocumentTextRules.LocatedLine("Name",10,50,70,68,0),
+      new DocumentTextRules.LocatedLine("Gender",10,95,80,113,0),
+      new DocumentTextRules.LocatedLine("Ravi Kumar",110,51,230,69,0),
+      new DocumentTextRules.LocatedLine("1234 5678 9012",110,145,280,166,0)));
+    check(splitAadhaar.values.get("full_name").value.equals("RAVI KUMAR"));
+    DocumentTextRules.Result splitLicence=DocumentTextRules.analyzeLocated("driving_licence",Arrays.asList(
+      new DocumentTextRules.LocatedLine("DRIVING LICENCE",10,0,240,20,0),
+      new DocumentTextRules.LocatedLine("DL NO TN 01 2020 1234567",10,40,300,60,0),
+      new DocumentTextRules.LocatedLine("Date of Birth",10,100,125,118,0),
+      new DocumentTextRules.LocatedLine("26/06/2006",180,101,290,119,0),
+      new DocumentTextRules.LocatedLine("Date of Issue",10,145,125,163,0),
+      new DocumentTextRules.LocatedLine("01/01/2020",180,146,290,164,0)));
+    check(splitLicence.values.get("date_of_birth").value.equals("26/06/2006"));
+    DocumentTextRules.Result splitPages=DocumentTextRules.analyzeLocated("aadhaar_card",Arrays.asList(
+      new DocumentTextRules.LocatedLine("UIDAI",10,0,90,18,0),
+      new DocumentTextRules.LocatedLine("Name",10,50,70,68,0),
+      new DocumentTextRules.LocatedLine("UNRELATED PERSON",10,0,230,18,1)));
+    check(!splitPages.values.containsKey("full_name"));
     System.out.println("Conservative document extraction: PASS");
   }
 }

@@ -19,6 +19,13 @@ final class DocumentTextRules {
     final int line;
     Candidate(String field,String value,int line){this.field=field;this.value=value;this.line=line;}
   }
+  static final class LocatedLine {
+    final String text;
+    final int left,top,right,bottom,page;
+    LocatedLine(String text,int left,int top,int right,int bottom,int page){
+      this.text=text;this.left=left;this.top=top;this.right=right;this.bottom=bottom;this.page=page;
+    }
+  }
   static final class Result {
     final String type,status;
     final Map<String,Candidate> values;
@@ -66,7 +73,12 @@ final class DocumentTextRules {
     return false;
   }
 
-  static Result analyze(String expected,List<String> rawLines){
+  static Result analyze(String expected,List<String> rawLines){return analyzeCore(expected,rawLines,null);}
+  static Result analyzeLocated(String expected,List<LocatedLine> located){
+    List<String> text=new ArrayList<>();if(located!=null)for(LocatedLine line:located)text.add(line.text);
+    return analyzeCore(expected,text,located);
+  }
+  private static Result analyzeCore(String expected,List<String> rawLines,List<LocatedLine> located){
     if(numberKey(expected).isEmpty())return new Result(expected,"unsupported_type",new LinkedHashMap<>());
     if(rawLines==null||rawLines.isEmpty())return new Result(expected,"unreadable",new LinkedHashMap<>());
     List<String> lines=new ArrayList<>();StringBuilder all=new StringBuilder();
@@ -95,8 +107,9 @@ final class DocumentTextRules {
       String line=lines.get(i);
       if(!(line.contains("DATE OF BIRTH")||line.matches(".*\\bD\\.?O\\.?B\\.?\\b.*")))continue;
       for(int j=i;j<=Math.min(i+1,lines.size()-1);j++){
+        if(!adjacentCompatible(located,i,j))continue;
         Matcher m=DATE.matcher(lines.get(j));
-        while(m.find())if(validDateOfBirth(m.group())&&dates.stream().noneMatch(c->c.value.equals(m.group())))dates.add(new Candidate("date_of_birth",m.group(),j));
+        while(m.find())if(validDateOfBirth(m.group())&&!competingDateLabel(lines,located,i,j)&&dates.stream().noneMatch(c->c.value.equals(m.group())))dates.add(new Candidate("date_of_birth",m.group(),j));
       }
     }
     if(dates.size()==1)values.put("date_of_birth",dates.get(0));
@@ -105,16 +118,84 @@ final class DocumentTextRules {
       Matcher m=NAME.matcher(lines.get(i));
       if(m.matches()){
         String name=m.group(1).trim();
-        if(name.length()>=2&&name.length()<=60&&name.matches("[\\p{L} .'-]+")&&names.stream().noneMatch(c->c.value.equals(name)))names.add(new Candidate("full_name",name,i));
-      }else if(lines.get(i).matches("NAME[: .-]*")&&i+1<lines.size()){
+        if(plausibleName(name)&&names.stream().noneMatch(c->c.value.equals(name)))names.add(new Candidate("full_name",name,i));
+      }else if(lines.get(i).matches("NAME[: .-]*")&&i+1<lines.size()&&adjacentCompatible(located,i,i+1)){
         String name=lines.get(i+1).trim();
-        if(name.length()>=2&&name.length()<=60&&name.matches("[\\p{L} .'-]+")&&!name.equals("DATE OF BIRTH")&&names.stream().noneMatch(c->c.value.equals(name)))names.add(new Candidate("full_name",name,i+1));
+        if(plausibleName(name)&&names.stream().noneMatch(c->c.value.equals(name)))names.add(new Candidate("full_name",name,i+1));
       }
     }
     if(names.size()==1)values.put("full_name",names.get(0));
+    // OCR may put a printed label and its answer in separate spatial regions.
+    // Only use a nearby value on the same page, and abstain on equal candidates.
+    if(located!=null&&located.size()==lines.size()){
+      if(!values.containsKey("date_of_birth")){
+        Candidate near=nearLabel(lines,located,true);
+        if(near!=null)values.put("date_of_birth",near);
+      }
+      if(!values.containsKey("full_name")){
+        Candidate near=nearLabel(lines,located,false);
+        if(near!=null)values.put("full_name",near);
+      }
+    }
     boolean masked=AADHAAR.equals(expected)&&found.isEmpty()&&
       (full.contains("MASKED AADHAAR")||full.matches("(?s).*[X*•]{4}[ -]*[X*•]{4}[ -]*[0-9]{4}.*"));
     String status=!identified?"type_unverified":found.isEmpty()?(masked?"number_masked":"number_missing"):found.size()>1?"ambiguous_numbers":"needs_user_review";
     return new Result(expected,status,values);
+  }
+  private static Candidate nearLabel(List<String> lines,List<LocatedLine> placed,boolean date){
+    Candidate best=null;double bestScore=Double.POSITIVE_INFINITY,second=Double.POSITIVE_INFINITY;
+    for(int i=0;i<lines.size();i++){
+      String label=lines.get(i).trim();
+      boolean labelMatch=date?(label.contains("DATE OF BIRTH")||label.matches(".*\\bD\\.?O\\.?B\\.?\\b.*")):
+        (label.equals("NAME")||label.equals("NAME:")||label.equals("APPLICANT NAME")||label.equals("HOLDER NAME")||label.equals("NAME OF HOLDER")||label.equals("NAME OF APPLICANT"));
+      if(!labelMatch)continue;
+      LocatedLine anchor=placed.get(i);if(anchor.right<=anchor.left||anchor.bottom<=anchor.top)continue;
+      for(int j=0;j<lines.size();j++){
+        if(i==j)continue;
+        LocatedLine value=placed.get(j);if(value.page!=anchor.page||value.right<=value.left||value.bottom<=value.top)continue;
+        String text=lines.get(j).trim();String candidateText;
+        if(date){
+          if(text.contains("ISSUE")||text.contains("VALID")||text.contains("EXPIR")||text.contains("PRINT"))continue;
+          Matcher m=DATE.matcher(text);if(!m.find()||!validDateOfBirth(m.group())||competingDateLabel(lines,placed,i,j))continue;
+          candidateText=m.group();
+        }else{
+          if(!plausibleName(text))continue;
+          candidateText=text;
+        }
+        int height=Math.max(12,anchor.bottom-anchor.top);
+        boolean sameRow=Math.abs(value.top-anchor.top)<=height&&value.left>=anchor.left;
+        boolean below=value.top>=anchor.bottom&&value.top-anchor.bottom<=height*4&&Math.abs(value.left-anchor.left)<=height*10;
+        if(!sameRow&&!below)continue;
+        double score=sameRow?Math.abs(value.top-anchor.top)*2+Math.max(0,value.left-anchor.right):
+          (value.top-anchor.bottom)*3+Math.abs(value.left-anchor.left);
+        if(score<bestScore){second=bestScore;bestScore=score;best=new Candidate(date?"date_of_birth":"full_name",candidateText,j);}
+        else if(score<second)second=score;
+      }
+    }
+    return best!=null&&(second==Double.POSITIVE_INFINITY||second-bestScore>Math.max(12,bestScore*0.15))?best:null;
+  }
+  private static boolean plausibleName(String text){
+    return text.length()>=2&&text.length()<=60&&text.matches("[\\p{L} .'-]+")&&
+      !text.matches(".*\\b(?:FATHER|MOTHER|SPOUSE|ADDRESS|GENDER|BIRTH|INDIA|LICENCE|LICENSE|AUTHORITY|GOVERNMENT|MALE|FEMALE|NAME|DATE|ISSUE|VALID|DIGILOCKER|UIDAI)\\b.*");
+  }
+  private static boolean adjacentCompatible(List<LocatedLine> placed,int label,int value){
+    if(placed==null||label==value)return true;
+    LocatedLine a=placed.get(label),b=placed.get(value);
+    if(a.page!=b.page)return false;
+    if(a.bottom<=a.top||b.bottom<=b.top)return true;
+    int height=Math.max(12,a.bottom-a.top);
+    return Math.abs(b.top-a.top)<=height||(b.top>=a.bottom&&b.top-a.bottom<=height*4);
+  }
+  private static boolean competingDateLabel(List<String> lines,List<LocatedLine> placed,int birthLabel,int value){
+    if(placed==null)return false;
+    LocatedLine candidate=placed.get(value),birth=placed.get(birthLabel);
+    for(int k=0;k<lines.size();k++){
+      if(k==birthLabel||placed.get(k).page!=candidate.page)continue;
+      String text=lines.get(k);
+      if(!(text.contains("DATE OF ISSUE")||text.contains("ISSUE DATE")||text.contains("D.O.I")||text.contains("VALID")||text.contains("EXPIR")||text.contains("PRINT DATE")))continue;
+      LocatedLine other=placed.get(k);
+      if(Math.abs(other.top-candidate.top)<Math.abs(birth.top-candidate.top)&&other.left<=candidate.left)return true;
+    }
+    return false;
   }
 }
