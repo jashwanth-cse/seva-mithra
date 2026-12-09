@@ -1,12 +1,12 @@
 # Document-assisted filling: implementation plan
 
-Status: in progress, 8 December 2026. Scope is the seven PDFs currently in `sample_docs/` and `test forms/`; the request's count of six does not match the workspace.
+Status: in progress, 9 December 2026. Scope is the seven PDFs currently in `sample_docs/` and `test forms/`; the request's count of six does not match the workspace.
 
 Implementation update: Phase B's ECI checklist is integrated. A limited Phase C–E path for Aadhaar/PAN image capture, conservative number extraction, and editable review is compiled and rule-tested, but has **not** been exercised on a phone. It does not satisfy the full document catalog or any autofill gate.
 
 ## Existing app integration
 
-The Android app is `offline-demo/`, a single Activity with local ML Kit OCR, an exact-PDF SHA-256 reference for five PDFs, a small OCR form catalog, field highlighting, PDF page rendering, and offline voice. The five fixed references locate **printed labels**, not the empty answer regions. All seven test PDFs have zero AcroForm widgets. No supporting-document OCR, session vault, or PDF filling exists yet. The current build allows screenshots for demonstrations. Sensitive document screens require a separate secure policy.
+The Android app is `offline-demo/`, a single Activity with local ML Kit OCR, an exact-PDF SHA-256 reference for five PDFs, a small OCR form catalog, field highlighting, PDF page rendering, and offline voice. The five fixed references locate **printed labels**, not the empty answer regions. All seven test PDFs have zero AcroForm widgets. A limited supporting-document OCR and editable review flow exists for Aadhaar and PAN. Confirmed values can be matched to a few reviewed Form 6/Form 8 field IDs, with cross-document conflicts flagged. PDF filling, a persistent session vault, and phone validation of this flow do not exist yet. The current build allows screenshots for demonstrations. Sensitive document screens require a separate secure policy.
 
 ## Dependencies and phases
 
@@ -22,7 +22,7 @@ The Android app is `offline-demo/`, a single Activity with local ML Kit OCR, an 
 ## Release blockers
 
 - Official rules for the supplied PAN Form 93, two Kerala pension forms, passport form, and learner's-licence form need revision-specific sign-off; generic online requirements are not enough for every condition.
-- No verified answer coordinates exist. Rasterizing the source PDF would violate the original-layout requirement.
+- Three synthetic Form 6 placements were visually probed on the exact supplied PDF, but no complete reviewed answer-coordinate map or Android PDF writer exists. Rasterizing the source PDF would violate the original-layout requirement.
 - OCR accuracy for real supporting-document photos and secure in-app camera capture are untested.
 - The target Vivo phone previously reported about 7.25 GiB physical RAM, so it cannot establish behavior on a 4 GB device.
 - Current demonstration screenshot setting must be disabled on screens with real identity or bank information.

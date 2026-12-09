@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "editorialStatus": "REVIEWED_EXACT_FORM_FIELD_SEMANTICS_NOT_PDF_PLACEMENT",
+  "forms": [
+    {"id":"eci-form-6-en-supplied","rules":[
+      {"fieldId":"eci-form-6-en-12","semantic":"aadhaar_number","sources":["aadhaar_card"]},
+      {"fieldId":"eci-form-6-en-14","semantic":"date_of_birth","sources":["aadhaar_card","pan_card"]}
+    ]},
+    {"id":"eci-form-8-en-supplied","rules":[
+      {"fieldId":"eci-form-8-en-03","semantic":"aadhaar_number","sources":["aadhaar_card"]}
+    ]}
+  ]
+}

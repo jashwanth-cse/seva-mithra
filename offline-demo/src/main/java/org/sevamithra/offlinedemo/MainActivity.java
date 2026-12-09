@@ -66,6 +66,7 @@ public class MainActivity extends Activity {
   JSONObject uiStrings, fieldNames;
   JSONObject officialText;
   DocumentRequirements documentRequirements;
+  VerifiedFieldMapping verifiedFieldMapping;
   JSONObject documentUi;
   JSONObject localizedDocumentNames;
   JSONObject intakeUi;
@@ -78,6 +79,20 @@ public class MainActivity extends Activity {
     SessionValue(String value,String sourceDocument,int sourceLine,boolean corrected){this.value=value;this.sourceDocument=sourceDocument;this.sourceLine=sourceLine;this.corrected=corrected;}
   }
   final Map<String,Map<String,SessionValue>> confirmedDocuments=new HashMap<>();
+  ConfirmedFieldMapper.Result confirmedFormValues(){
+    String formId=fixedForm!=null?fixedForm.id:(activeForm!=null?activeForm.id:null);
+    if(verifiedFieldMapping==null)return ConfirmedFieldMapper.map(java.util.Collections.emptyList(),java.util.Collections.emptyMap());
+    Map<String,Map<String,ConfirmedFieldMapper.Value>> documents=new HashMap<>();
+    for(Map.Entry<String,Map<String,SessionValue>> document:confirmedDocuments.entrySet()){
+      Map<String,ConfirmedFieldMapper.Value> values=new HashMap<>();
+      for(Map.Entry<String,SessionValue> entry:document.getValue().entrySet()){
+        SessionValue v=entry.getValue();
+        values.put(entry.getKey(),new ConfirmedFieldMapper.Value(v.value,v.sourceDocument,v.sourceLine,v.corrected));
+      }
+      documents.put(document.getKey(),values);
+    }
+    return ConfirmedFieldMapper.map(verifiedFieldMapping.forForm(formId),documents);
+  }
   boolean checklistShown=false;
   String language="en";
   static final boolean ALLOW_DEMO_CAPTURE=true;
@@ -96,7 +111,7 @@ public class MainActivity extends Activity {
     getWindow().setStatusBarColor(FOREST);getWindow().setNavigationBarColor(INK);
     root=new LinearLayout(this); root.setOrientation(1);root.setBackgroundColor(CREAM);setContentView(root);
     if(android.os.Build.VERSION.SDK_INT<31)showBrandedSplash();
-    try{guide=new JSONObject(new String(getAssets().open("guide.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");guidanceByLanguage=new JSONObject(new String(getAssets().open("active_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");fixedGuidanceByLanguage=new JSONObject(new String(getAssets().open("fixed_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");tourStrings=new JSONObject(new String(getAssets().open("tour_strings.json").readAllBytes(),StandardCharsets.UTF_8));uiStrings=new JSONObject(new String(getAssets().open("ui_strings.json").readAllBytes(),StandardCharsets.UTF_8));fieldNames=new JSONObject(new String(getAssets().open("field_names.json").readAllBytes(),StandardCharsets.UTF_8));officialText=new JSONObject(new String(getAssets().open("official_field_text.json").readAllBytes(),StandardCharsets.UTF_8));catalog=new FormCatalog(getAssets());fixedReferences=new FixedFormReference(getAssets());documentRequirements=new DocumentRequirements(getAssets());documentUi=new JSONObject(new String(getAssets().open("document_ui.json").readAllBytes(),StandardCharsets.UTF_8));localizedDocumentNames=new JSONObject(new String(getAssets().open("document_names_localized.json").readAllBytes(),StandardCharsets.UTF_8));intakeUi=new JSONObject(new String(getAssets().open("document_intake_ui.json").readAllBytes(),StandardCharsets.UTF_8));}catch(Exception e){android.util.Log.e("SevaMithra","Cannot load guide",e);}
+    try{guide=new JSONObject(new String(getAssets().open("guide.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");guidanceByLanguage=new JSONObject(new String(getAssets().open("active_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");fixedGuidanceByLanguage=new JSONObject(new String(getAssets().open("fixed_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");tourStrings=new JSONObject(new String(getAssets().open("tour_strings.json").readAllBytes(),StandardCharsets.UTF_8));uiStrings=new JSONObject(new String(getAssets().open("ui_strings.json").readAllBytes(),StandardCharsets.UTF_8));fieldNames=new JSONObject(new String(getAssets().open("field_names.json").readAllBytes(),StandardCharsets.UTF_8));officialText=new JSONObject(new String(getAssets().open("official_field_text.json").readAllBytes(),StandardCharsets.UTF_8));catalog=new FormCatalog(getAssets());fixedReferences=new FixedFormReference(getAssets());documentRequirements=new DocumentRequirements(getAssets());verifiedFieldMapping=new VerifiedFieldMapping(getAssets());documentUi=new JSONObject(new String(getAssets().open("document_ui.json").readAllBytes(),StandardCharsets.UTF_8));localizedDocumentNames=new JSONObject(new String(getAssets().open("document_names_localized.json").readAllBytes(),StandardCharsets.UTF_8));intakeUi=new JSONObject(new String(getAssets().open("document_intake_ui.json").readAllBytes(),StandardCharsets.UTF_8));}catch(Exception e){android.util.Log.e("SevaMithra","Cannot load guide",e);}
     try{voiceEngine=new IndicVoiceEngine(this);}catch(Exception e){android.util.Log.e("SevaMithra","Cannot initialize offline voice",e);}
     language=getPreferences(MODE_PRIVATE).getString("language","");
     Runnable open=()->{root.setGravity(Gravity.TOP);if(language.isEmpty())showLanguageScreen();else selectLanguage(language);};
@@ -358,6 +373,8 @@ public class MainActivity extends Activity {
       Map<String,SessionValue> saved=new HashMap<>();saved.put(numberKey,new SessionValue(number,expectedDocumentType,numberCandidate==null?-1:numberCandidate.line,numberCandidate==null||!number.equals(numberCandidate.value)));
       if(!dob.isEmpty())saved.put("date_of_birth",new SessionValue(dob,expectedDocumentType,dobCandidate==null?-1:dobCandidate.line,dobCandidate==null||!dob.equals(dobCandidate.value)));
       confirmedDocuments.put(expectedDocumentType,saved);clearDocumentBitmap();setSensitiveScreen(false);showDocumentCollection();
+      if(!confirmedFormValues().conflicts.isEmpty())new android.app.AlertDialog.Builder(this)
+        .setMessage(intakeTr("conflicting_details")).setPositiveButton(tr("close"),null).show();
     });
     Button recapture=button(intakeTr("try_again"),false);LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(-1,dp(62));rp.topMargin=dp(12);body.addView(recapture,rp);recapture.setOnClickListener(v->showCaptureGuide(expectedDocumentType));
   }

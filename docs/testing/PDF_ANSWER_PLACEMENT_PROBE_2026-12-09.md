@@ -6,6 +6,10 @@ I rendered ECI Form 6 page 1 and tested one synthetic Aadhaar-number placement o
 
 **Follow-up:** Replacing the single text string with 12 separately centered glyphs at the detected 19.29-point cell pitch produced a visually aligned synthetic Aadhaar row on the pinned PDF. The script now verifies the input SHA-256 before drawing. This is one field on one exact PDF, not a general answer-placement system; the synthetic all-zero value is deliberately not a real identity number.
 
+**Second probe:** The same vector-cell method places synthetic `RAVI KUMAR` into the applicant-name boxes and `01/01/1990` into the date-of-birth boxes. The DOB row needs a small white overlay inside each cell to hide printed placeholders while preserving the borders. I reopened and visually checked the generated two-page PDF. These are three inspected placements on one pinned revision; they are not a complete form or an Android export implementation. Text extraction from the output separates one-character cells, so visual inspection remains essential.
+
+**Form 8 probe:** On the separately SHA-256-pinned supplied Form 8, I placed a synthetic all-zero Aadhaar number into its 12 vector cells. The reopened two-page PDF renders with each digit centered in its own cell. The applicable Aadhaar/no-Aadhaar checkbox and other fields remain untouched; this tests only the answer row.
+
 Reproduce locally with `PYTHONPATH=<PyMuPDF installation> python tools/pdf_answer_probe.py`. The generated synthetic PDF and PNG are under `tmp/pdfs/` and are not personal data.
 
 ## Decision

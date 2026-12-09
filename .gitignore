@@ -17,6 +17,7 @@ local.properties
 **/node_modules/
 
 # Emulator, download, and generated evaluation data
+tmp/
 **/.mlkit-avd/
 **/.model-cache/
 florence-eval/results/
