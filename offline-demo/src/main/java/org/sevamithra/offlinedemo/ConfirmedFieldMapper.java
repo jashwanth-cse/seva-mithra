@@ -33,11 +33,20 @@ final class ConfirmedFieldMapper {
         Value candidate=fields.get(rule.semantic);if(candidate==null||candidate.text==null||candidate.text.trim().isEmpty())continue;
         // Only values tied to the reviewed source document are eligible.
         if(!source.equals(candidate.sourceDocument))continue;
-        distinct.putIfAbsent(candidate.text.trim(),candidate);
+        distinct.putIfAbsent(canonical(rule.semantic,candidate.text),candidate);
       }
       if(distinct.size()==1)ready.put(rule.fieldId,distinct.values().iterator().next());
       else if(distinct.size()>1)conflicts.add(rule.fieldId);
     }
     return new Result(ready,conflicts);
+  }
+  private static String canonical(String semantic,String text){
+    String clean=text.trim();
+    if(semantic.equals("date_of_birth")){
+      String[] parts=clean.split("[/.-]");
+      if(parts.length==3)try{return String.format(java.util.Locale.ROOT,"%04d-%02d-%02d",Integer.parseInt(parts[2]),Integer.parseInt(parts[1]),Integer.parseInt(parts[0]));}catch(NumberFormatException ignored){}
+    }
+    if(semantic.endsWith("_number"))return clean.toUpperCase(java.util.Locale.ROOT).replaceAll("[ -]","");
+    return clean.replaceAll("\\s+"," ").toUpperCase(java.util.Locale.ROOT);
   }
 }

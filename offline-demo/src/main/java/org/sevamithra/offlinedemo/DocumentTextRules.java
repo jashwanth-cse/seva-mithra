@@ -1,6 +1,7 @@
 package org.sevamithra.offlinedemo;
 
 import java.util.ArrayList;
+import java.text.Normalizer;
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -12,7 +13,7 @@ import java.util.regex.Pattern;
 
 /** Conservative candidate extraction. Format checks do not establish document authenticity. */
 final class DocumentTextRules {
-  static final String AADHAAR="aadhaar_card", PAN="pan_card";
+  static final String AADHAAR="aadhaar_card", PAN="pan_card", DL="driving_licence", VOTER="voter_id_card";
   static final class Candidate {
     final String field,value;
     final int line;
@@ -25,6 +26,10 @@ final class DocumentTextRules {
   }
   private static final Pattern PAN_NUMBER=Pattern.compile("(?<![A-Z0-9])[A-Z]{5}[0-9]{4}[A-Z](?![A-Z0-9])");
   private static final Pattern AADHAAR_NUMBER=Pattern.compile("(?<![0-9])(?:[0-9]{4}[ -]?){2}[0-9]{4}(?![0-9])");
+  private static final Pattern VIRTUAL_ID=Pattern.compile("(?<![0-9])(?:[0-9]{4}[ -]?){3}[0-9]{4}(?![0-9])");
+  private static final Pattern DL_NUMBER=Pattern.compile("(?<![A-Z0-9])[A-Z]{2}[ -]?[0-9]{2}[ -]?[0-9]{4}[ -]?[0-9]{7}(?![A-Z0-9])");
+  private static final Pattern EPIC_NUMBER=Pattern.compile("(?<![A-Z0-9])[A-Z]{3}[0-9]{7}(?![A-Z0-9])");
+  private static final Pattern NAME=Pattern.compile("^(?:NAME|NAME OF (?:HOLDER|ELECTOR|APPLICANT)|HOLDER.?S NAME)[ :.-]+(.+)$");
   private static final Pattern DATE=Pattern.compile("(?<![0-9])(?:[0-3]?[0-9])[/.-](?:[01]?[0-9])[/.-](?:19|20)[0-9]{2}(?![0-9])");
   private DocumentTextRules(){}
   static boolean validDateOfBirth(String value){
@@ -34,37 +39,80 @@ final class DocumentTextRules {
     catch(Exception ignored){return false;}
   }
 
+  static String numberKey(String type){
+    if(AADHAAR.equals(type))return "aadhaar_number";
+    if(PAN.equals(type))return "pan_number";
+    if(DL.equals(type))return "driving_licence_number";
+    if(VOTER.equals(type))return "epic_number";
+    return "";
+  }
+  static boolean validNumber(String type,String value){
+    if(value==null)return false;
+    String compact=value.toUpperCase(Locale.ROOT).replaceAll("[ -]","");
+    if(AADHAAR.equals(type))return compact.matches("[0-9]{12}");
+    if(PAN.equals(type))return compact.matches("[A-Z]{5}[0-9]{4}[A-Z]");
+    // Older state-issued cards can use other formats; their number remains user-reviewed.
+    if(DL.equals(type)||VOTER.equals(type))return compact.matches("[A-Z0-9]{6,20}")&&compact.matches(".*[A-Z].*")&&compact.matches(".*[0-9].*");
+    return false;
+  }
+  private static boolean evidence(String type,String text){
+    if(AADHAAR.equals(type))return text.contains("UIDAI")||text.contains("UNIQUE IDENTIFICATION AUTHORITY")||
+      (text.contains("AADHAAR")&&(text.contains("GOVERNMENT OF INDIA")||text.contains("DIGILOCKER")||text.contains("भारत सरकार")));
+    if(PAN.equals(type))return text.contains("INCOME TAX")&&(text.contains("PERMANENT ACCOUNT NUMBER")||text.contains("PAN CARD"));
+    if(DL.equals(type))return (text.contains("DRIVING LICENCE")||text.contains("DRIVING LICENSE"))&&
+      (text.contains("DL NO")||text.contains("LICENCE NO")||text.contains("LICENSE NO")||text.contains("GOVERNMENT OF"));
+    if(VOTER.equals(type))return text.contains("ELECTOR PHOTO IDENTITY CARD")||
+      (text.contains("EPIC NO")&&text.contains("ELECTION COMMISSION"));
+    return false;
+  }
+
   static Result analyze(String expected,List<String> rawLines){
-    if(!AADHAAR.equals(expected)&&!PAN.equals(expected))return new Result(expected,"unsupported_type",new LinkedHashMap<>());
+    if(numberKey(expected).isEmpty())return new Result(expected,"unsupported_type",new LinkedHashMap<>());
     if(rawLines==null||rawLines.isEmpty())return new Result(expected,"unreadable",new LinkedHashMap<>());
     List<String> lines=new ArrayList<>();StringBuilder all=new StringBuilder();
-    for(String line:rawLines){String upper=line==null?"":line.toUpperCase(Locale.ROOT);lines.add(upper);all.append(upper).append('\n');}
+    for(String line:rawLines){String upper=Normalizer.normalize(line==null?"":line,Normalizer.Form.NFKC).replace('\u00a0',' ').toUpperCase(Locale.ROOT);lines.add(upper);all.append(upper).append('\n');}
     String full=all.toString();
-    boolean identified=AADHAAR.equals(expected)?
-      (full.contains("AADHAAR")||full.contains("UIDAI")||full.contains("आधार")):
-      (full.contains("INCOME TAX")||full.contains("PERMANENT ACCOUNT NUMBER"));
-    if(!identified)return new Result(expected,"wrong_type_or_unreadable",new LinkedHashMap<>());
-    String field=AADHAAR.equals(expected)?"aadhaar_number":"pan_number";
-    Pattern pattern=AADHAAR.equals(expected)?AADHAAR_NUMBER:PAN_NUMBER;
+    boolean identified=evidence(expected,full);
+    if(!identified)for(String other:new String[]{AADHAAR,PAN,DL,VOTER})
+      if(!other.equals(expected)&&evidence(other,full))return new Result(expected,"wrong_type_or_unreadable",new LinkedHashMap<>());
+    String field=numberKey(expected);
+    Pattern pattern=AADHAAR.equals(expected)?AADHAAR_NUMBER:PAN.equals(expected)?PAN_NUMBER:DL.equals(expected)?DL_NUMBER:EPIC_NUMBER;
     List<Candidate> found=new ArrayList<>();
     for(int i=0;i<lines.size();i++){
+      // A 16-digit virtual ID must never be mistaken for a 12-digit Aadhaar number.
+      if(AADHAAR.equals(expected)&&(lines.get(i).contains("VID")||lines.get(i).contains("VIRTUAL ID")||VIRTUAL_ID.matcher(lines.get(i)).find()))continue;
       Matcher m=pattern.matcher(lines.get(i));
       while(m.find()){
-        String value=AADHAAR.equals(expected)?m.group().replaceAll("[ -]",""):m.group();
-        if(found.stream().noneMatch(c->c.value.equals(value)))found.add(new Candidate(field,value,i));
+        String value=m.group().replaceAll("[ -]","");
+        if(AADHAAR.equals(expected)&&m.end()<lines.get(i).length()&&lines.get(i).substring(m.end()).matches("[ -]+[0-9]{4}.*"))continue;
+        if(validNumber(expected,value)&&found.stream().noneMatch(c->c.value.equals(value)))found.add(new Candidate(field,value,i));
       }
     }
-    if(found.size()!=1)return new Result(expected,found.isEmpty()?"number_missing":"ambiguous_numbers",new LinkedHashMap<>());
-    Map<String,Candidate> values=new LinkedHashMap<>();values.put(field,found.get(0));
+    Map<String,Candidate> values=new LinkedHashMap<>();if(found.size()==1)values.put(field,found.get(0));
     // DOB is accepted only when its own OCR line names it. An issue/print date is not a DOB.
     List<Candidate> dates=new ArrayList<>();
     for(int i=0;i<lines.size();i++){
       String line=lines.get(i);
-      if(!(line.contains("DATE OF BIRTH")||line.matches(".*\\bDOB\\b.*")))continue;
-      Matcher m=DATE.matcher(line);
-      while(m.find())dates.add(new Candidate("date_of_birth",m.group(),i));
+      if(!(line.contains("DATE OF BIRTH")||line.matches(".*\\bD\\.?O\\.?B\\.?\\b.*")))continue;
+      for(int j=i;j<=Math.min(i+1,lines.size()-1);j++){
+        Matcher m=DATE.matcher(lines.get(j));
+        while(m.find())if(validDateOfBirth(m.group())&&dates.stream().noneMatch(c->c.value.equals(m.group())))dates.add(new Candidate("date_of_birth",m.group(),j));
+      }
     }
-    if(dates.size()==1&&validDateOfBirth(dates.get(0).value))values.put("date_of_birth",dates.get(0));
-    return new Result(expected,"needs_user_review",values);
+    if(dates.size()==1)values.put("date_of_birth",dates.get(0));
+    List<Candidate> names=new ArrayList<>();
+    for(int i=0;i<lines.size();i++){
+      Matcher m=NAME.matcher(lines.get(i));
+      if(m.matches()){
+        String name=m.group(1).trim();
+        if(name.length()>=2&&name.length()<=60&&name.matches("[\\p{L} .'-]+")&&names.stream().noneMatch(c->c.value.equals(name)))names.add(new Candidate("full_name",name,i));
+      }else if(lines.get(i).matches("NAME[: .-]*")&&i+1<lines.size()){
+        String name=lines.get(i+1).trim();
+        if(name.length()>=2&&name.length()<=60&&name.matches("[\\p{L} .'-]+")&&!name.equals("DATE OF BIRTH")&&names.stream().noneMatch(c->c.value.equals(name)))names.add(new Candidate("full_name",name,i+1));
+      }
+    }
+    if(names.size()==1)values.put("full_name",names.get(0));
+    String status=!identified?"type_unverified":found.isEmpty()?"number_missing":found.size()>1?"ambiguous_numbers":"needs_user_review";
+    return new Result(expected,status,values);
   }
 }

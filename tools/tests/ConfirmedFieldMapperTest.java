@@ -17,6 +17,8 @@ public final class ConfirmedFieldMapperTest {
     check(conflict.ready.isEmpty()&&conflict.conflicts.contains("eci-form-6-en-14"));
     pan.put("date_of_birth",new ConfirmedFieldMapper.Value("01/01/1990","pan_card",4,true));
     check(ConfirmedFieldMapper.map(Arrays.asList(dob),docs).ready.size()==1);
+    pan.put("date_of_birth",new ConfirmedFieldMapper.Value("1-1-1990","pan_card",4,true));
+    check(ConfirmedFieldMapper.map(Arrays.asList(dob),docs).conflicts.isEmpty());
     pan.put("date_of_birth",new ConfirmedFieldMapper.Value("03/01/1990","unknown_source",4,true));
     check(ConfirmedFieldMapper.map(Arrays.asList(dob),docs).ready.size()==1);
     aadhaar.put("date_of_birth",new ConfirmedFieldMapper.Value("  ","aadhaar_card",3,false));

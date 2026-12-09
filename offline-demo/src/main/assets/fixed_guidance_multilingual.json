@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "DRAFT_MACHINE_TRANSLATED_UNREVIEWED",
-  "sourceSha256": "11138a031b8912097b2ebec412444e667437c3942304e4be4d889d71d7de8c47",
+  "sourceSha256": "5871af51b69ea9951258e6f2432c99070314b6bd1eb002803e8551a5ac44eb8a",
   "note": "Static public form-guide text only. Native-speaker and form-expert review required.",
   "fields": {
     "eci-form-6-en-02": {
@@ -103,18 +103,18 @@
       "te": "మీ పుట్టిన తేదీని చూపించే జాబితా చేయబడిన పత్రాలలో ఒకదాన్ని ఎంచుకోండి. మీరు ఎంచుకున్న పత్రం యొక్క స్వీయ-ధృవీకరించబడిన కాపీని అటాచ్ చేయండి."
     },
     "eci-form-6-en-16": {
-      "en": "If none of the above proofs are available, write here the name of any other age proof you have. Verification may be required.",
+      "en": "If you do not have any proof from the list, write the name of the other age document you can provide. The election officer may ask you to come in person to verify it.",
       "hi": "यदि उपरोक्त में से कोई भी प्रमाण उपलब्ध नहीं है, तो आपके पास जो भी आयु प्रमाण है उसका नाम यहां लिखें। सत्यापन की आवश्यकता हो सकती है।",
       "ml": "മേൽപ്പറഞ്ഞ തെളിവുകളൊന്നും ലഭ്യമല്ലെങ്കിൽ, നിങ്ങളുടെ പക്കലുള്ള മറ്റേതെങ്കിലും പ്രായ തെളിവിൻ്റെ പേര് ഇവിടെ എഴുതുക. സ്ഥിരീകരണം ആവശ്യമായി വന്നേക്കാം.",
       "kn": "ಮೇಲಿನ ಯಾವುದೇ ಪುರಾವೆಗಳು ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೆ, ನಿಮ್ಮಲ್ಲಿರುವ ಯಾವುದೇ ವಯಸ್ಸಿನ ಪುರಾವೆಗಳ ಹೆಸರನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ. ಪರಿಶೀಲನೆ ಅಗತ್ಯವಿರಬಹುದು.",
       "te": "పై రుజువులు ఏవీ అందుబాటులో లేకుంటే, మీ వద్ద ఉన్న ఇతర వయస్సు రుజువు పేరును ఇక్కడ వ్రాయండి. ధృవీకరణ అవసరం కావచ్చు."
     },
     "eci-form-6-en-17": {
-      "en": "Write your usual address in each small box separately. Check if the **currently residing** address is correct by comparing it with Aadhaar or other address proof.",
-      "hi": "प्रत्येक छोटे बॉक्स में अपना सामान्य पता अलग से लिखें। आधार या अन्य पते के प्रमाण के साथ तुलना करके जांचें कि **वर्तमान में रहने वाला** पता सही है या नहीं।",
-      "ml": "ഓരോ ചെറിയ ബോക്സിലും നിങ്ങളുടെ സാധാരണ വിലാസം പ്രത്യേകം എഴുതുക. ആധാറുമായോ മറ്റ് വിലാസ തെളിവുമായോ താരതമ്യം ചെയ്ത് **നിലവിൽ താമസിക്കുന്ന** വിലാസം ശരിയാണോയെന്ന് പരിശോധിക്കുക.",
-      "kn": "ಪ್ರತಿ ಚಿಕ್ಕ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ನಿಮ್ಮ ಸಾಮಾನ್ಯ ವಿಳಾಸವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಬರೆಯಿರಿ. ಆಧಾರ್ ಅಥವಾ ಇತರ ವಿಳಾಸ ಪುರಾವೆಗಳೊಂದಿಗೆ ಹೋಲಿಸುವ ಮೂಲಕ **ಪ್ರಸ್ತುತ ವಾಸಿಸುವ** ವಿಳಾಸವು ಸರಿಯಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.",
-      "te": "ప్రతి చిన్న పెట్టెలో మీ సాధారణ చిరునామాను విడిగా వ్రాయండి. ఆధార్ లేదా ఇతర చిరునామా రుజువుతో పోల్చడం ద్వారా **ప్రస్తుతం నివసిస్తున్న** చిరునామా సరైనదేనా అని తనిఖీ చేయండి."
+      "en": "Write your usual address in each small box separately. Check if the currently residing address is correct by comparing it with Aadhaar or other address proof.",
+      "hi": "प्रत्येक छोटे बॉक्स में अपना सामान्य पता अलग से लिखें। आधार या अन्य पते के प्रमाण के साथ तुलना करके जांचें कि वर्तमान में रहने वाला पता सही है या नहीं।",
+      "ml": "ഓരോ ചെറിയ ബോക്സിലും നിങ്ങളുടെ സാധാരണ വിലാസം പ്രത്യേകം എഴുതുക. ആധാറുമായോ മറ്റ് വിലാസ തെളിവുമായോ താരതമ്യം ചെയ്ത് നിലവിൽ താമസിക്കുന്ന വിലാസം ശരിയാണോയെന്ന് പരിശോധിക്കുക.",
+      "kn": "ಪ್ರತಿ ಚಿಕ್ಕ ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ನಿಮ್ಮ ಸಾಮಾನ್ಯ ವಿಳಾಸವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಬರೆಯಿರಿ. ಆಧಾರ್ ಅಥವಾ ಇತರ ವಿಳಾಸ ಪುರಾವೆಗಳೊಂದಿಗೆ ಹೋಲಿಸುವ ಮೂಲಕ ಪ್ರಸ್ತುತ ವಾಸಿಸುವ ವಿಳಾಸವು ಸರಿಯಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.",
+      "te": "ప్రతి చిన్న పెట్టెలో మీ సాధారణ చిరునామాను విడిగా వ్రాయండి. ఆధార్ లేదా ఇతర చిరునామా రుజువుతో పోల్చడం ద్వారా ప్రస్తుతం నివసిస్తున్న చిరునామా సరైనదేనా అని తనిఖీ చేయండి."
     },
     "eci-form-6-en-18": {
       "en": "Select one proof corresponding to the address written above and attach the self-signed copy. The form says that the proof can be in your name or in the name of a parent/spouse/adult child who is a voter at the same address.",

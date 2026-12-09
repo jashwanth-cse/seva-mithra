@@ -39,7 +39,8 @@
     "review_again": "Review guidance again",
     "previous_short": "Back",
     "next_short": "Next",
-    "listen_short": "Listen"
+    "listen_short": "Listen",
+    "about": "About SevaMithra"
   },
   "ta": {
     "choose_language": "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",
@@ -81,7 +82,8 @@
     "review_again": "மீண்டும் பார்க்கவும்",
     "previous_short": "பின்",
     "next_short": "அடுத்து",
-    "listen_short": "கேள்"
+    "listen_short": "கேள்",
+    "about": "SevaMithra பற்றி"
   },
   "hi": {
     "choose_language": "अपनी भाषा चुनें",
@@ -120,7 +122,8 @@
     "review_again": "फिर से देखें",
     "previous_short": "पीछे",
     "next_short": "आगे",
-    "listen_short": "सुनें"
+    "listen_short": "सुनें",
+    "about": "SevaMithra के बारे में"
   },
   "ml": {
     "choose_language": "നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കൂ",
@@ -159,7 +162,8 @@
     "review_again": "വീണ്ടും കാണൂ",
     "previous_short": "പിന്നോട്ട്",
     "next_short": "അടുത്തത്",
-    "listen_short": "കേൾക്കൂ"
+    "listen_short": "കേൾക്കൂ",
+    "about": "SevaMithraയെക്കുറിച്ച്"
   },
   "kn": {
     "choose_language": "ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
@@ -198,7 +202,8 @@
     "review_again": "ಮತ್ತೆ ನೋಡಿ",
     "previous_short": "ಹಿಂದೆ",
     "next_short": "ಮುಂದೆ",
-    "listen_short": "ಕೇಳಿ"
+    "listen_short": "ಕೇಳಿ",
+    "about": "SevaMithra ಕುರಿತು"
   },
   "te": {
     "choose_language": "మీ భాషను ఎంచుకోండి",
@@ -237,6 +242,7 @@
     "review_again": "మళ్లీ చూడండి",
     "previous_short": "వెనక్కి",
     "next_short": "తర్వాత",
-    "listen_short": "వినండి"
+    "listen_short": "వినండి",
+    "about": "SevaMithra గురించి"
   }
 }

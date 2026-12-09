@@ -4,9 +4,10 @@
   "forms": [
     {"id":"eci-form-6-en-supplied","rules":[
       {"fieldId":"eci-form-6-en-12","semantic":"aadhaar_number","sources":["aadhaar_card"]},
-      {"fieldId":"eci-form-6-en-14","semantic":"date_of_birth","sources":["aadhaar_card","pan_card"]}
+      {"fieldId":"eci-form-6-en-14","semantic":"date_of_birth","sources":["aadhaar_card","pan_card","driving_licence"]}
     ]},
     {"id":"eci-form-8-en-supplied","rules":[
+      {"fieldId":"eci-form-8-en-02","semantic":"epic_number","sources":["voter_id_card"]},
       {"fieldId":"eci-form-8-en-03","semantic":"aadhaar_number","sources":["aadhaar_card"]}
     ]}
   ]
