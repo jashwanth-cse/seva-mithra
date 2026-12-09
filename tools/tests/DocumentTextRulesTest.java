@@ -23,7 +23,7 @@ public final class DocumentTextRulesTest {
     check(digilocker.values.get("date_of_birth").value.equals("01/02/1980"));
     check(digilocker.values.get("full_name").value.equals("RAVI KUMAR"));
     DocumentTextRules.Result masked=DocumentTextRules.analyze("aadhaar_card",Arrays.asList("UIDAI","Masked Aadhaar XXXX XXXX 1234","DOB: 01/02/1980"));
-    check(masked.status.equals("number_missing")&&masked.values.get("date_of_birth")!=null);
+    check(masked.status.equals("number_masked")&&masked.values.get("date_of_birth")!=null);
     check(DocumentTextRules.analyze("aadhaar_card",Arrays.asList("UIDAI","VID: 1234 5678 9012 3456")).values.get("aadhaar_number")==null);
     check(DocumentTextRules.analyze("aadhaar_card",Arrays.asList("1234 5678 9012")).status.equals("type_unverified"));
     check(DocumentTextRules.analyze("aadhaar_card",Arrays.asList("DRIVING LICENCE","DL No: TN0120201234567")).status.equals("wrong_type_or_unreadable"));

@@ -162,6 +162,9 @@ public class MainActivity extends Activity {
   String tourPhrase(String code,String key){try{return tourStrings.getJSONObject(code).getString(key);}catch(Exception e){return key.replace('_',' ');}}
   void finishLanguageSelection(String selected,boolean backToGuide){
     language=selected;getPreferences(MODE_PRIVATE).edit().putString("language",language).apply();
+    // A picker result can arrive while voice setup from a recreated Activity is still running.
+    // Keep the newly imported form on screen when that older setup finishes.
+    if(bitmap!=null&&!homeVisible&&!backToGuide)return;
     if(backToGuide)showAppScreen();
     else if(!getPreferences(MODE_PRIVATE).getBoolean("tourSeen",false)&&tourStrings!=null)showTourScreen(0);
     else showHomeScreen();
@@ -391,7 +394,7 @@ public class MainActivity extends Activity {
     Button original=button(intakeTr("view_original"),false);LinearLayout.LayoutParams op=new LinearLayout.LayoutParams(-1,dp(56));op.topMargin=dp(8);body.addView(original,op);
     original.setOnClickListener(v->{android.app.Dialog dialog=new android.app.Dialog(this);DocumentImagePreview large=new DocumentImagePreview(image.source);dialog.setContentView(large);dialog.show();android.view.Window w=dialog.getWindow();if(w!=null)w.setLayout(-1,(int)(getResources().getDisplayMetrics().heightPixels*0.72));});
     if(!result.status.equals("needs_user_review")){
-      String warningKey=result.status.equals("type_unverified")?"type_unverified":result.status.equals("ambiguous_numbers")?"ambiguous_numbers":"number_missing";
+      String warningKey=result.status.equals("type_unverified")?"type_unverified":result.status.equals("ambiguous_numbers")?"ambiguous_numbers":result.status.equals("number_masked")?"number_masked":"number_missing";
       TextView warning=label(intakeTr(warningKey),17,INK,false);warning.setPadding(0,dp(14),0,dp(8));body.addView(warning);
     }
     TextView numberLabel=label(intakeTr(numberKey),17,FOREST,true);numberLabel.setPadding(0,dp(16),0,dp(6));body.addView(numberLabel);

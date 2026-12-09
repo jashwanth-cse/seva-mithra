@@ -112,7 +112,9 @@ final class DocumentTextRules {
       }
     }
     if(names.size()==1)values.put("full_name",names.get(0));
-    String status=!identified?"type_unverified":found.isEmpty()?"number_missing":found.size()>1?"ambiguous_numbers":"needs_user_review";
+    boolean masked=AADHAAR.equals(expected)&&found.isEmpty()&&
+      (full.contains("MASKED AADHAAR")||full.matches("(?s).*[X*•]{4}[ -]*[X*•]{4}[ -]*[0-9]{4}.*"));
+    String status=!identified?"type_unverified":found.isEmpty()?(masked?"number_masked":"number_missing"):found.size()>1?"ambiguous_numbers":"needs_user_review";
     return new Result(expected,status,values);
   }
 }
