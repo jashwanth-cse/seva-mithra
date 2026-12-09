@@ -4,6 +4,8 @@ import android.content.res.AssetManager;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.nio.charset.StandardCharsets;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -21,7 +23,9 @@ final class DocumentRequirements {
   }
   private final JSONArray forms;
   DocumentRequirements(AssetManager assets) throws Exception {
-    JSONObject data=new JSONObject(new String(assets.open("document_requirements.json").readAllBytes(),StandardCharsets.UTF_8));
+    ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+    try(InputStream input=assets.open("document_requirements.json")){byte[] chunk=new byte[4096];int count;while((count=input.read(chunk))!=-1)bytes.write(chunk,0,count);}
+    JSONObject data=new JSONObject(new String(bytes.toByteArray(),StandardCharsets.UTF_8));
     if(data.getInt("schemaVersion")!=1)throw new IllegalArgumentException("Unknown requirement schema");
     forms=data.getJSONArray("forms");
   }

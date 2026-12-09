@@ -2,6 +2,8 @@
 
 Status: in progress, 8 December 2026. Scope is the seven PDFs currently in `sample_docs/` and `test forms/`; the request's count of six does not match the workspace.
 
+Implementation update: Phase B's ECI checklist is integrated. A limited Phase C–E path for Aadhaar/PAN image capture, conservative number extraction, and editable review is compiled and rule-tested, but has **not** been exercised on a phone. It does not satisfy the full document catalog or any autofill gate.
+
 ## Existing app integration
 
 The Android app is `offline-demo/`, a single Activity with local ML Kit OCR, an exact-PDF SHA-256 reference for five PDFs, a small OCR form catalog, field highlighting, PDF page rendering, and offline voice. The five fixed references locate **printed labels**, not the empty answer regions. All seven test PDFs have zero AcroForm widgets. No supporting-document OCR, session vault, or PDF filling exists yet. The current build allows screenshots for demonstrations. Sensitive document screens require a separate secure policy.

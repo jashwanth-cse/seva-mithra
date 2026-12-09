@@ -7,6 +7,7 @@ ASSETS = Path(__file__).resolve().parents[1] / "offline-demo/src/main/assets"
 rules = json.loads((ASSETS / "document_requirements.json").read_text(encoding="utf-8"))
 ui = json.loads((ASSETS / "document_ui.json").read_text(encoding="utf-8"))
 names = json.loads((ASSETS / "document_names_localized.json").read_text(encoding="utf-8"))
+intake = json.loads((ASSETS / "document_intake_ui.json").read_text(encoding="utf-8"))
 fixed = json.loads((ASSETS / "fixed_form_reference.json").read_text(encoding="utf-8"))
 assert rules["schemaVersion"] == 1
 assert rules["verifiedOn"] == "2026-12-08"
@@ -17,6 +18,8 @@ for lang in langs:
     assert len(ui[lang]["form8_purpose_choices"]) == 4
     assert ui[lang]["form8_purpose_title"]
     assert ui[lang]["other_route"]
+    for key in ("review_only", "capture_title", "take_photo", "choose_image", "check_details", "confirm", "wrong_type", "unreadable", "invalid"):
+        assert intake[lang][key]
 
 by_id = {fid: form for form in rules["forms"] for fid in form["ids"]}
 assert "eci-form-6-en-supplied" in by_id

@@ -10,6 +10,7 @@ import android.graphics.*;
 import android.graphics.pdf.PdfRenderer;
 import android.net.Uri;
 import android.view.View;
+import android.view.TextureView;
 import android.view.MotionEvent;
 import android.view.ScaleGestureDetector;
 import android.view.Gravity;
@@ -34,7 +35,7 @@ import java.security.MessageDigest;
 import java.util.*;
 
 public class MainActivity extends Activity {
-  static final int PICK=10;
+  static final int PICK=10,PICK_SUPPORT=11,CAMERA_PERMISSION=200;
   LinearLayout root;
   TextView status, fieldTitle;
   ProgressBar progress;
@@ -67,6 +68,16 @@ public class MainActivity extends Activity {
   DocumentRequirements documentRequirements;
   JSONObject documentUi;
   JSONObject localizedDocumentNames;
+  JSONObject intakeUi;
+  PrivateDocumentCamera privateCamera;
+  boolean cameraInterrupted=false;
+  Bitmap documentBitmap;
+  String expectedDocumentType="";
+  static class SessionValue {
+    final String value,sourceDocument;final int sourceLine;final boolean corrected;
+    SessionValue(String value,String sourceDocument,int sourceLine,boolean corrected){this.value=value;this.sourceDocument=sourceDocument;this.sourceLine=sourceLine;this.corrected=corrected;}
+  }
+  final Map<String,Map<String,SessionValue>> confirmedDocuments=new HashMap<>();
   boolean checklistShown=false;
   String language="en";
   static final boolean ALLOW_DEMO_CAPTURE=true;
@@ -85,7 +96,7 @@ public class MainActivity extends Activity {
     getWindow().setStatusBarColor(FOREST);getWindow().setNavigationBarColor(INK);
     root=new LinearLayout(this); root.setOrientation(1);root.setBackgroundColor(CREAM);setContentView(root);
     if(android.os.Build.VERSION.SDK_INT<31)showBrandedSplash();
-    try{guide=new JSONObject(new String(getAssets().open("guide.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");guidanceByLanguage=new JSONObject(new String(getAssets().open("active_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");fixedGuidanceByLanguage=new JSONObject(new String(getAssets().open("fixed_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");tourStrings=new JSONObject(new String(getAssets().open("tour_strings.json").readAllBytes(),StandardCharsets.UTF_8));uiStrings=new JSONObject(new String(getAssets().open("ui_strings.json").readAllBytes(),StandardCharsets.UTF_8));fieldNames=new JSONObject(new String(getAssets().open("field_names.json").readAllBytes(),StandardCharsets.UTF_8));officialText=new JSONObject(new String(getAssets().open("official_field_text.json").readAllBytes(),StandardCharsets.UTF_8));catalog=new FormCatalog(getAssets());fixedReferences=new FixedFormReference(getAssets());documentRequirements=new DocumentRequirements(getAssets());documentUi=new JSONObject(new String(getAssets().open("document_ui.json").readAllBytes(),StandardCharsets.UTF_8));localizedDocumentNames=new JSONObject(new String(getAssets().open("document_names_localized.json").readAllBytes(),StandardCharsets.UTF_8));}catch(Exception e){android.util.Log.e("SevaMithra","Cannot load guide",e);}
+    try{guide=new JSONObject(new String(getAssets().open("guide.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");guidanceByLanguage=new JSONObject(new String(getAssets().open("active_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");fixedGuidanceByLanguage=new JSONObject(new String(getAssets().open("fixed_guidance_multilingual.json").readAllBytes(),StandardCharsets.UTF_8)).getJSONObject("fields");tourStrings=new JSONObject(new String(getAssets().open("tour_strings.json").readAllBytes(),StandardCharsets.UTF_8));uiStrings=new JSONObject(new String(getAssets().open("ui_strings.json").readAllBytes(),StandardCharsets.UTF_8));fieldNames=new JSONObject(new String(getAssets().open("field_names.json").readAllBytes(),StandardCharsets.UTF_8));officialText=new JSONObject(new String(getAssets().open("official_field_text.json").readAllBytes(),StandardCharsets.UTF_8));catalog=new FormCatalog(getAssets());fixedReferences=new FixedFormReference(getAssets());documentRequirements=new DocumentRequirements(getAssets());documentUi=new JSONObject(new String(getAssets().open("document_ui.json").readAllBytes(),StandardCharsets.UTF_8));localizedDocumentNames=new JSONObject(new String(getAssets().open("document_names_localized.json").readAllBytes(),StandardCharsets.UTF_8));intakeUi=new JSONObject(new String(getAssets().open("document_intake_ui.json").readAllBytes(),StandardCharsets.UTF_8));}catch(Exception e){android.util.Log.e("SevaMithra","Cannot load guide",e);}
     try{voiceEngine=new IndicVoiceEngine(this);}catch(Exception e){android.util.Log.e("SevaMithra","Cannot initialize offline voice",e);}
     language=getPreferences(MODE_PRIVATE).getString("language","");
     Runnable open=()->{root.setGravity(Gravity.TOP);if(language.isEmpty())showLanguageScreen();else selectLanguage(language);};
@@ -169,6 +180,7 @@ public class MainActivity extends Activity {
   void showHomeScreen(){
     homeVisible=true;
     if(voiceEngine!=null)voiceEngine.stop();
+    closePrivateCamera();cameraInterrupted=false;clearDocumentBitmap();confirmedDocuments.clear();expectedDocumentType="";setSensitiveScreen(false);
     closePdf();if(bitmap!=null&&!bitmap.isRecycled())bitmap.recycle();bitmap=null;matches.clear();pageCache.clear();activeForm=null;fixedForm=null;fixedPurpose=0;pageNumber=0;pageCount=1;checklistShown=false;
     root.removeAllViews();root.setPadding(0,0,0,0);addHeader(false);
     LinearLayout body=new LinearLayout(this);body.setOrientation(1);body.setGravity(Gravity.CENTER);body.setPadding(dp(22),dp(16),dp(22),dp(22));root.addView(body,new LinearLayout.LayoutParams(-1,0,1));
@@ -202,6 +214,13 @@ public class MainActivity extends Activity {
   }
   String tr(String key){try{return uiStrings.getJSONObject(language).getString(key);}catch(Exception e){return key;}}
   String docTr(String key){try{return documentUi.getJSONObject(language).getString(key);}catch(Exception e){return key;}}
+  String intakeTr(String key){try{return intakeUi.getJSONObject(language).getString(key);}catch(Exception e){return key;}}
+  void setSensitiveScreen(boolean sensitive){
+    if(sensitive||!ALLOW_DEMO_CAPTURE)getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+    else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
+  }
+  void closePrivateCamera(){if(privateCamera!=null){privateCamera.stop();privateCamera=null;}}
+  void clearDocumentBitmap(){if(documentBitmap!=null&&!documentBitmap.isRecycled())documentBitmap.recycle();documentBitmap=null;}
   String localizedDocName(String category,String id){try{return localizedDocumentNames.getJSONObject(category).getJSONObject(id).getString(language);}catch(Exception e){return id.replace('_',' ');}}
   String documentPurpose(){if(fixedPurpose==1)return "shift";if(fixedPurpose==2)return "correct";if(fixedPurpose==3)return "replace";if(fixedPurpose==4)return "disability";return "";}
   void maybeShowChecklist(){
@@ -239,7 +258,121 @@ public class MainActivity extends Activity {
       });
     }
     Button manual=button(docTr("manual"),true);LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(-1,dp(66));mp.topMargin=dp(8);body.addView(manual,mp);manual.setOnClickListener(v->showAppScreen());
-    Button assist=button(docTr("assist"),false);LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(-1,dp(66));ap.topMargin=dp(12);body.addView(assist,ap);assist.setOnClickListener(v->new android.app.AlertDialog.Builder(this).setMessage(docTr("assist_unavailable")).setPositiveButton(docTr("continue"),(d,w)->showAppScreen()).setNegativeButton(tr("close"),null).show());
+    Button assist=button(docTr("assist"),false);LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(-1,dp(66));ap.topMargin=dp(12);body.addView(assist,ap);assist.setOnClickListener(v->{if(list.isEmpty())new android.app.AlertDialog.Builder(this).setMessage(docTr("assist_unavailable")).setPositiveButton(docTr("continue"),(d,w)->showAppScreen()).show();else showDocumentCollection();});
+  }
+  void showDocumentCollection(){
+    closePrivateCamera();clearDocumentBitmap();setSensitiveScreen(false);homeVisible=false;
+    root.removeAllViews();root.setPadding(0,0,0,0);addHeader(true);
+    ScrollView scroll=new ScrollView(this);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+    LinearLayout body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(18),dp(20),dp(18),dp(24));scroll.addView(body);
+    TextView title=label(docTr("title"),27,FOREST,true);body.addView(title);
+    TextView note=label(intakeTr("review_only"),18,INK,false);note.setPadding(0,dp(10),0,dp(18));body.addView(note);
+    String formId=fixedForm!=null?fixedForm.id:(activeForm!=null?activeForm.id:null);
+    Set<String> options=new LinkedHashSet<>();if(documentRequirements!=null)for(DocumentRequirements.Requirement r:documentRequirements.forForm(formId,documentPurpose()))options.addAll(r.options);
+    boolean supported=false;
+    for(String type:new String[]{DocumentTextRules.AADHAAR,DocumentTextRules.PAN})if(options.contains(type)){
+      supported=true;String label=type.equals(DocumentTextRules.AADHAAR)?intakeTr("add_aadhaar"):intakeTr("add_pan");
+      Button add=button(label,false);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,dp(72));p.bottomMargin=dp(4);body.addView(add,p);add.setOnClickListener(v->showCaptureGuide(type));
+      if(confirmedDocuments.containsKey(type)){TextView confirmed=label("✓  "+intakeTr("confirmed"),16,FOREST,false);LinearLayout.LayoutParams state=new LinearLayout.LayoutParams(-1,-2);state.bottomMargin=dp(12);body.addView(confirmed,state);}
+    }
+    if(!supported){TextView unavailable=label(intakeTr("not_available"),18,INK,false);body.addView(unavailable);}
+    Button manual=button(docTr("manual"),true);LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(-1,dp(66));mp.topMargin=dp(20);body.addView(manual,mp);manual.setOnClickListener(v->showAppScreen());
+  }
+  void showCaptureGuide(String type){
+    if(!DocumentTextRules.AADHAAR.equals(type)&&!DocumentTextRules.PAN.equals(type)){showDocumentCollection();return;}
+    expectedDocumentType=type;closePrivateCamera();clearDocumentBitmap();setSensitiveScreen(true);homeVisible=false;
+    root.removeAllViews();root.setPadding(0,0,0,0);addHeader(true);
+    ScrollView scroll=new ScrollView(this);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+    LinearLayout body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(18),dp(18),dp(18),dp(24));scroll.addView(body);
+    TextView title=label(intakeTr("capture_title"),27,FOREST,true);body.addView(title);
+    TextView instruction=label(intakeTr("capture_hint"),18,INK,false);instruction.setPadding(0,dp(10),0,dp(16));body.addView(instruction);
+    LinearLayout sample=new LinearLayout(this);sample.setOrientation(1);sample.setPadding(dp(20),dp(20),dp(20),dp(20));sample.setBackground(shape(0xFFDBEAF4,0xFF9DB5C4));body.addView(sample,new LinearLayout.LayoutParams(-1,-2));
+    TextView mark=label(intakeTr("sample"),14,INK,true);mark.setGravity(Gravity.CENTER);sample.addView(mark);
+    TextView doc=label(localizedDocName("documents",type),22,INK,true);doc.setPadding(0,dp(16),0,dp(12));sample.addView(doc);
+    TextView sampleName=label("SAMPLE NAME",17,INK,false);sample.addView(sampleName);
+    TextView number=label(type.equals(DocumentTextRules.AADHAAR)?"XXXX XXXX XXXX":"XXXXX0000X",22,INK,true);number.setGravity(Gravity.CENTER);number.setPadding(dp(12),dp(12),dp(12),dp(12));number.setBackground(shape(0xFFF5FAFF,0xFFC62828));LinearLayout.LayoutParams np=new LinearLayout.LayoutParams(-1,-2);np.topMargin=dp(18);sample.addView(number,np);
+    Button listen=button("▶  "+tr("listen_short"),false);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(58));lp.topMargin=dp(14);body.addView(listen,lp);listen.setOnClickListener(v->{if(voiceEngine!=null&&voiceEngine.isInstalled(language))voiceEngine.speakDynamic(language,intakeTr("capture_hint"),(success,error)->{});});
+    Button cameraButton=button(intakeTr("take_photo"),true);LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-1,dp(68));cp.topMargin=dp(22);body.addView(cameraButton,cp);cameraButton.setOnClickListener(v->{if(checkSelfPermission(android.Manifest.permission.CAMERA)!=android.content.pm.PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{android.Manifest.permission.CAMERA},CAMERA_PERMISSION);else showPrivateCameraScreen();});
+    Button choose=button(intakeTr("choose_image"),false);LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(-1,dp(68));ip.topMargin=dp(12);body.addView(choose,ip);choose.setOnClickListener(v->{Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT);intent.setType("image/*");intent.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(intent,PICK_SUPPORT);});
+  }
+  @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grantResults){
+    super.onRequestPermissionsResult(requestCode,permissions,grantResults);
+    if(requestCode==CAMERA_PERMISSION){if(grantResults.length>0&&grantResults[0]==android.content.pm.PackageManager.PERMISSION_GRANTED)showPrivateCameraScreen();else new android.app.AlertDialog.Builder(this).setMessage(intakeTr("not_available")).setPositiveButton(tr("close"),null).show();}
+  }
+  void showPrivateCameraScreen(){
+    cameraInterrupted=false;setSensitiveScreen(true);root.removeAllViews();root.setPadding(0,0,0,0);addHeader(true);
+    TextView title=label(intakeTr("capture_hint"),19,FOREST,true);title.setPadding(dp(18),dp(10),dp(18),dp(10));root.addView(title);
+    TextureView preview=new TextureView(this);root.addView(preview,new LinearLayout.LayoutParams(-1,0,1));
+    Button shutter=button(intakeTr("take_photo"),true);LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,dp(76));sp.setMargins(dp(18),dp(12),dp(18),dp(18));root.addView(shutter,sp);
+    privateCamera=new PrivateDocumentCamera(this,new PrivateDocumentCamera.Callback(){
+      public void captured(byte[] jpeg){runOnUiThread(()->{if(cameraInterrupted||isFinishing()){Arrays.fill(jpeg,(byte)0);return;}try{BitmapFactory.Options bounds=new BitmapFactory.Options();bounds.inJustDecodeBounds=true;BitmapFactory.decodeByteArray(jpeg,0,jpeg.length,bounds);int sample=1;while(Math.max(bounds.outWidth,bounds.outHeight)/sample>2400)sample*=2;BitmapFactory.Options options=new BitmapFactory.Options();options.inSampleSize=sample;options.inPreferredConfig=Bitmap.Config.RGB_565;Bitmap image=BitmapFactory.decodeByteArray(jpeg,0,jpeg.length,options);Arrays.fill(jpeg,(byte)0);closePrivateCamera();clearDocumentBitmap();documentBitmap=image;processSupportingDocument();}catch(Exception e){Arrays.fill(jpeg,(byte)0);closePrivateCamera();showCaptureGuide(expectedDocumentType);}});}
+      public void failed(String reason){runOnUiThread(()->{closePrivateCamera();showCaptureGuide(expectedDocumentType);new android.app.AlertDialog.Builder(MainActivity.this).setMessage(intakeTr("unreadable")).setPositiveButton(tr("close"),null).show();});}
+    });
+    privateCamera.start(preview);shutter.setOnClickListener(v->{shutter.setEnabled(false);if(privateCamera!=null)privateCamera.takePhoto();});
+  }
+  void processSupportingDocument(){
+    if(documentBitmap==null){showCaptureGuide(expectedDocumentType);return;}
+    setSensitiveScreen(true);root.removeAllViews();root.setPadding(0,0,0,0);addHeader(true);
+    ProgressBar spinner=new ProgressBar(this);spinner.setIndeterminateTintList(ColorStateList.valueOf(FOREST));LinearLayout.LayoutParams pp=new LinearLayout.LayoutParams(dp(56),dp(56));pp.gravity=Gravity.CENTER;pp.topMargin=dp(72);root.addView(spinner,pp);
+    TextView reading=label(intakeTr("reading"),20,INK,true);reading.setGravity(Gravity.CENTER);root.addView(reading);
+    com.google.mlkit.vision.text.TextRecognizer recognizer=TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+    recognizer.process(InputImage.fromBitmap(documentBitmap,0)).addOnSuccessListener(text->{
+      recognizer.close();ArrayList<String> lines=new ArrayList<>();ArrayList<Rect> boxes=new ArrayList<>();
+      for(Text.TextBlock block:text.getTextBlocks())for(Text.Line line:block.getLines()){lines.add(line.getText());boxes.add(line.getBoundingBox());}
+      DocumentTextRules.Result result=DocumentTextRules.analyze(expectedDocumentType,lines);
+      if(result.status.equals("wrong_type_or_unreadable")||result.status.equals("unreadable")||result.status.equals("unsupported_type")){
+        String warning=result.status.equals("wrong_type_or_unreadable")?intakeTr("wrong_type"):intakeTr("unreadable");showCaptureGuide(expectedDocumentType);new android.app.AlertDialog.Builder(this).setMessage(warning).setPositiveButton(tr("close"),null).show();
+      }else showDocumentReview(result,boxes);
+    }).addOnFailureListener(error->{recognizer.close();showCaptureGuide(expectedDocumentType);new android.app.AlertDialog.Builder(this).setMessage(intakeTr("unreadable")).setPositiveButton(tr("close"),null).show();});
+  }
+  void showDocumentReview(DocumentTextRules.Result result,List<Rect> boxes){
+    setSensitiveScreen(true);root.removeAllViews();root.setPadding(0,0,0,0);addHeader(true);
+    ScrollView scroll=new ScrollView(this);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+    LinearLayout body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(18),dp(18),dp(18),dp(24));scroll.addView(body);
+    TextView title=label(intakeTr("check_details"),27,FOREST,true);body.addView(title);
+    TextView hint=label(intakeTr("check_hint"),18,INK,false);hint.setPadding(0,dp(8),0,dp(12));body.addView(hint);
+    String numberKey=expectedDocumentType.equals(DocumentTextRules.AADHAAR)?"aadhaar_number":"pan_number";
+    DocumentTextRules.Candidate numberCandidate=result.values.get(numberKey);
+    Rect numberBox=numberCandidate!=null&&numberCandidate.line<boxes.size()?boxes.get(numberCandidate.line):null;
+    DocumentImagePreview image=new DocumentImagePreview(numberBox);body.addView(image,new LinearLayout.LayoutParams(-1,dp(205)));
+    Button original=button(intakeTr("view_original"),false);LinearLayout.LayoutParams op=new LinearLayout.LayoutParams(-1,dp(56));op.topMargin=dp(8);body.addView(original,op);
+    original.setOnClickListener(v->{android.app.Dialog dialog=new android.app.Dialog(this);DocumentImagePreview large=new DocumentImagePreview(numberBox);dialog.setContentView(large);dialog.show();android.view.Window w=dialog.getWindow();if(w!=null)w.setLayout(-1,(int)(getResources().getDisplayMetrics().heightPixels*0.72));});
+    if(!result.status.equals("needs_user_review")){
+      TextView warning=label(intakeTr(result.status.equals("ambiguous_numbers")?"ambiguous_numbers":"number_missing"),17,INK,false);warning.setPadding(0,dp(14),0,dp(8));body.addView(warning);
+    }
+    TextView numberLabel=label(intakeTr(numberKey),17,FOREST,true);numberLabel.setPadding(0,dp(16),0,dp(6));body.addView(numberLabel);
+    EditText numberInput=new EditText(this);numberInput.setSingleLine(true);numberInput.setTextSize(20);numberInput.setSaveEnabled(false);numberInput.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+    numberInput.setInputType(expectedDocumentType.equals(DocumentTextRules.AADHAAR)?android.text.InputType.TYPE_CLASS_NUMBER|android.text.InputType.TYPE_NUMBER_VARIATION_PASSWORD:android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+    numberInput.setText(numberCandidate==null?"":numberCandidate.value);body.addView(numberInput,new LinearLayout.LayoutParams(-1,dp(62)));
+    Button toggle=button(intakeTr("show"),false);LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(-1,dp(54));tp.topMargin=dp(6);body.addView(toggle,tp);
+    toggle.setOnClickListener(v->{boolean hidden=numberInput.getTransformationMethod()!=null;numberInput.setTransformationMethod(hidden?null:new android.text.method.PasswordTransformationMethod());toggle.setText(intakeTr(hidden?"hide":"show"));});
+    TextView dobLabel=label(intakeTr("date_of_birth"),17,FOREST,true);dobLabel.setPadding(0,dp(18),0,dp(6));body.addView(dobLabel);
+    EditText dobInput=new EditText(this);dobInput.setSingleLine(true);dobInput.setTextSize(20);dobInput.setSaveEnabled(false);dobInput.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);dobInput.setInputType(android.text.InputType.TYPE_CLASS_DATETIME|android.text.InputType.TYPE_DATETIME_VARIATION_DATE);
+    DocumentTextRules.Candidate dobCandidate=result.values.get("date_of_birth");dobInput.setText(dobCandidate==null?"":dobCandidate.value);body.addView(dobInput,new LinearLayout.LayoutParams(-1,dp(62)));
+    Button confirm=button(intakeTr("confirm"),true);LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-1,dp(66));cp.topMargin=dp(22);body.addView(confirm,cp);
+    confirm.setOnClickListener(v->{
+      String number=numberInput.getText().toString().trim().toUpperCase(Locale.ROOT).replace(" ","");
+      boolean valid=expectedDocumentType.equals(DocumentTextRules.AADHAAR)?number.matches("[0-9]{12}"):number.matches("[A-Z]{5}[0-9]{4}[A-Z]");
+      if(!valid){numberInput.setError(intakeTr("invalid"));return;}
+      String dob=dobInput.getText().toString().trim();if(!dob.isEmpty()&&!DocumentTextRules.validDateOfBirth(dob)){dobInput.setError(intakeTr("invalid"));return;}
+      Map<String,SessionValue> saved=new HashMap<>();saved.put(numberKey,new SessionValue(number,expectedDocumentType,numberCandidate==null?-1:numberCandidate.line,numberCandidate==null||!number.equals(numberCandidate.value)));
+      if(!dob.isEmpty())saved.put("date_of_birth",new SessionValue(dob,expectedDocumentType,dobCandidate==null?-1:dobCandidate.line,dobCandidate==null||!dob.equals(dobCandidate.value)));
+      confirmedDocuments.put(expectedDocumentType,saved);clearDocumentBitmap();setSensitiveScreen(false);showDocumentCollection();
+    });
+    Button recapture=button(intakeTr("try_again"),false);LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(-1,dp(62));rp.topMargin=dp(12);body.addView(recapture,rp);recapture.setOnClickListener(v->showCaptureGuide(expectedDocumentType));
+  }
+  final class DocumentImagePreview extends View {
+    final Rect source;
+    final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
+    DocumentImagePreview(Rect source){super(MainActivity.this);this.source=source;setBackground(shape(Color.WHITE,0xFFDCE7DE));}
+    @Override protected void onDraw(Canvas canvas){super.onDraw(canvas);if(documentBitmap==null||documentBitmap.isRecycled())return;
+      float scale=Math.min((float)getWidth()/documentBitmap.getWidth(),(float)getHeight()/documentBitmap.getHeight());
+      float left=(getWidth()-documentBitmap.getWidth()*scale)/2f,top=(getHeight()-documentBitmap.getHeight()*scale)/2f;
+      paint.setColor(Color.WHITE);paint.setStyle(Paint.Style.FILL);
+      canvas.drawBitmap(documentBitmap,null,new RectF(left,top,left+documentBitmap.getWidth()*scale,top+documentBitmap.getHeight()*scale),paint);
+      if(source!=null){paint.setColor(0xFFD62828);paint.setStrokeWidth(dp(3));paint.setStyle(Paint.Style.STROKE);
+        canvas.drawRoundRect(new RectF(left+source.left*scale,top+source.top*scale,left+source.right*scale,top+source.bottom*scale),dp(4),dp(4),paint);paint.setStyle(Paint.Style.FILL);}
+    }
   }
   String name(String id){if(fixedForm!=null&&fixedForm.byId.containsKey(id))return fixedForm.byId.get(id).title(language);try{return fieldNames.getJSONObject(id).getString(language);}catch(Exception ignored){}try{String type=officialText.getJSONObject("fields").getJSONObject(id).getString("type");return officialText.getJSONObject("types").getJSONObject(type).getString(language);}catch(Exception e){return id.replace('_',' ');}}
   String matchName(Match m){return m.dynamicField==null?name(m.id):DynamicFormGuide.title(m.dynamicField,language);}
@@ -270,11 +403,13 @@ public class MainActivity extends Activity {
     next=button(tr("next_short")+"  ›",true);LinearLayout.LayoutParams nextParams=new LinearLayout.LayoutParams(0,dp(72),1);nextParams.leftMargin=dp(8);bottom.addView(next,nextParams);next.setOnClickListener(v->{if(matches.isEmpty())return;if(cursor+1<matches.size()){cursor++;showMatch();}else if(pageNumber+1<pageCount)openPage(pageNumber+1);else showCompletionScreen();});next.setContentDescription(tr("next"));
     if(!matches.isEmpty()){for(Match m:matches)m.guidance=matchGuidance(m);setBusy(false);showMatch();if(matches.get(0).dynamicField!=null)message(tr("dynamic_notice"));}else{setBusy(false);guidanceText.setText(tr("working"));}
   }
-  @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(req==PICK&&result==RESULT_OK&&data!=null&&!busy)try{
+  @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);
+    if(req==PICK_SUPPORT){if(result==RESULT_OK&&data!=null&&data.getData()!=null)try{clearDocumentBitmap();documentBitmap=decodePhoto(data.getData());processSupportingDocument();}catch(Exception e){showCaptureGuide(expectedDocumentType);new android.app.AlertDialog.Builder(this).setMessage(intakeTr("unreadable")).setPositiveButton(tr("close"),null).show();}return;}
+    if(req==PICK&&result==RESULT_OK&&data!=null&&!busy)try{
       long importStart=System.nanoTime();
       Uri uri=data.getData();if(uri==null)throw new IOException("No document selected");
       String mime=getContentResolver().getType(uri);if(mime==null)throw new IOException("Unknown document type");
-      activeForm=null;fixedForm=null;fixedPurpose=0;checklistShown=false;pageNumber=0;sourceName=mime.equals("application/pdf")?"selected-pdf":"selected-image";
+      closePrivateCamera();clearDocumentBitmap();confirmedDocuments.clear();setSensitiveScreen(false);activeForm=null;fixedForm=null;fixedPurpose=0;checklistShown=false;pageNumber=0;sourceName=mime.equals("application/pdf")?"selected-pdf":"selected-image";
       if(mime.equals("application/pdf")){
         closePdf();pdfDescriptor=getContentResolver().openFileDescriptor(uri,"r");
         if(pdfDescriptor==null)throw new IOException("Unreadable PDF");
@@ -445,7 +580,9 @@ public class MainActivity extends Activity {
   void saveError(Throwable e){try{log.put("status","error");log.put("errorType",e.getClass().getSimpleName());saveLog();}catch(Exception ignored){}}
   void saveLog(){try(FileOutputStream f=openFileOutput("offline-run.json",MODE_PRIVATE)){f.write(log.toString(2).getBytes(StandardCharsets.UTF_8));}catch(Exception ignored){}}
   @Override public void onBackPressed(){if(busy)return;if(!homeVisible&&!language.isEmpty())showHomeScreen();else super.onBackPressed();}
-  @Override protected void onDestroy(){closePdf();if(voiceEngine!=null)voiceEngine.release();super.onDestroy();}
+  @Override protected void onPause(){if(privateCamera!=null){cameraInterrupted=true;closePrivateCamera();}super.onPause();}
+  @Override protected void onResume(){super.onResume();if(cameraInterrupted&&!expectedDocumentType.isEmpty()){cameraInterrupted=false;root.post(()->showCaptureGuide(expectedDocumentType));}}
+  @Override protected void onDestroy(){closePrivateCamera();clearDocumentBitmap();confirmedDocuments.clear();closePdf();if(voiceEngine!=null)voiceEngine.release();super.onDestroy();}
   class PageView extends View {
     Paint paint=new Paint(3);ScaleGestureDetector detector;float zoom=1,panX=0,panY=0,lastX,lastY;
     PageView(){super(MainActivity.this);detector=new ScaleGestureDetector(MainActivity.this,new ScaleGestureDetector.SimpleOnScaleGestureListener(){@Override public boolean onScale(ScaleGestureDetector d){zoom=Math.max(1,Math.min(5,zoom*d.getScaleFactor()));invalidate();return true;}});}
